@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FishEye spike harness</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../../dist/d3-hypertree-light.css">
+    <style>
+        html, body { margin: 0; font-family: system-ui, sans-serif; background: #f6f6f8; }
+        header { padding: 0.75rem 1rem; background: #fff; border-bottom: 1px solid #ddd; }
+        #tree { width: min(900px, 100vw); height: min(900px, 70vh); margin: 1rem auto; background: #fff; }
+        pre { max-width: 900px; margin: 1rem auto; padding: 1rem; background: #fff; overflow: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>FishEye spike</strong> —
+        <code>?mode=exp2|exp3|exp4|exp5|graph|all</code>
+        (serve repo root: <code>npm run spike:serve</code>)
+    </header>
+    <div id="tree"></div>
+    <pre id="out">Running…</pre>
+    <script type="importmap">
+    {
+        "imports": {
+            "d3-hypertree": "/dist/d3-hypertree.mjs",
+            "d3-hypertree/meta": "/dist/d3-hypertree-meta.mjs",
+            "d3-hypertree/math": "/dist/d3-hypertree-math.mjs",
+            "d3": "/node_modules/d3/src/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="/docs/spike/dist/harness/main.js"></script>
+    <script type="module">
+        await window.spikeReady
+        document.getElementById('out').textContent = JSON.stringify(window.spikeResults, null, 2)
+    </script>
+</body>
+</html>
