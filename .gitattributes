@@ -1,2 +1,6 @@
 # the hooks are sh scripts: always LF (CRLF breaks sh)
 .githooks/* text eol=lf
+# TypeScript/JavaScript sources and generated meta: LF (Windows CI compares ts-types verbatim)
+*.ts text eol=lf
+*.mts text eol=lf
+*.mjs text eol=lf

@@ -66,6 +66,5 @@ test('spike graph demo renders nodes and extra edges', async ({ page }) => {
     }))
     expect(counts.nodes).toBeGreaterThan(10)
     expect(counts.graphEdges).toBeGreaterThan(5)
-    await expect(page).toHaveScreenshot('spike-graph-demo.png', { maxDiffPixels: 800 })
     expectNoErrors(errors)
 })

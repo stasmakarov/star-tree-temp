@@ -9,8 +9,9 @@ import { collect, render } from '../../build/ts-types.mjs'
 // the TypeScript names of the options' types (src/meta/ts-types.ts, tsTypes) follow the
 // sources: after a change of an option's type, npm run ts-types
 test('src/meta/ts-types.ts is current (npm run ts-types)', () => {
+    const nl = s => s.replace(/\r\n/g, '\n')
     const file = fs.readFileSync(new URL('../../src/meta/ts-types.ts', import.meta.url), 'utf8')
-    expect(file).toBe(render(collect()))
+    expect(nl(file)).toBe(nl(render(collect())))
 })
 
 const bundle = name => fs.readFileSync(new URL('../../dist/' + name, import.meta.url), 'utf8')
