@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerate compare tables in docs/spike2/reports/00-навигация-код.md from observations.json.
+ * Regenerate compare tables and prose snippets in docs/spike2/reports/00-навигация-код.md from observations.json.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -41,6 +41,7 @@ function summarizeMode(samples) {
     const visRatio = samples.map(s => s.neighborVisibleRatio)
     const labRatio = samples.map(s => s.neighborLabeledRatio)
     const wouldVis = samples.filter(s => s.wouldRebuildByVisibility).length
+    const miss = samples.map(s => s.missingNeighbors)
     return {
         steps: samples.length,
         msMean: ms.reduce((a, b) => a + b, 0) / ms.length,
@@ -60,15 +61,20 @@ function summarizeMode(samples) {
         neighborLabMean: labRatio.reduce((a, b) => a + b, 0) / labRatio.length,
         wouldRebuildByVisibilitySteps: wouldVis,
         lastRebuildCount: samples[samples.length - 1]?.rebuildCountAfterStep ?? null,
+        missingByStep: miss,
     }
 }
 
 const summaries = Object.fromEntries(modes.map(m => [m, summarizeMode(obs.compare?.[m])]))
+const sa = summaries.a
+const sb = summaries.b
+const sab = summaries.ab
+const sc = summaries.c
 
 const stepTable = (() => {
     const steps = obs.compare?.a?.map(s => s.focusTo) || []
-    let md = '| Класс | A ms | B | AB | C | C retention | C disp px | C unmeas | C goto ms | C соседи (дерево) | C соседи (cross) |\n'
-    md += '|-------|------|---|----|----|-------------|-----------|----------|-----------|-------------------|------------------|\n'
+    let md = '| Класс | A ms | B (+N) | AB (+N) | C (+N) | C retention | C disp px | C unmeas | C goto ms | C соседи (дерево) | C соседи (cross) |\n'
+    md += '|-------|------|--------|---------|--------|-------------|-----------|----------|-----------|-------------------|------------------|\n'
     for (let i = 0; i < steps.length; i++) {
         const id = steps[i]
         const a = obs.compare.a?.[i]
@@ -76,7 +82,10 @@ const stepTable = (() => {
         const ab = obs.compare.ab?.[i]
         const c = obs.compare.c?.[i]
         const dn = c?.directNeighbors
-        md += `| ${shortId(id)} | ${a ? Math.round(a.ms) : '—'} | ${b ? `${Math.round(b.ms)} ${b.mechanism}` : '—'} | ${ab ? `${Math.round(ab.ms)} ${ab.mechanism}` : '—'} | ${c ? `${Math.round(c.ms)} ${c.mechanism}` : '—'} | ${c?.visibleRetention?.toFixed(2) ?? '—'} | ${c?.meanDisplacementPx?.toFixed(1) ?? '—'} | ${c?.unmeasurableCount ?? '—'} | ${c?.gotoSettleMs != null ? Math.round(c.gotoSettleMs) : '—'} | ${bucketFmt(dn?.tree)} | ${bucketFmt(dn?.crossLink)} |\n`
+        const fmtB = b ? `${Math.round(b.ms)} ${b.mechanism} (+${b.missingNeighbors})` : '—'
+        const fmtAb = ab ? `${Math.round(ab.ms)} ${ab.mechanism} (+${ab.missingNeighbors})` : '—'
+        const fmtC = c ? `${Math.round(c.ms)} ${c.mechanism} (+${c.missingNeighbors})` : '—'
+        md += `| ${shortId(id)} | ${a ? Math.round(a.ms) : '—'} | ${fmtB} | ${fmtAb} | ${fmtC} | ${c?.visibleRetention?.toFixed(2) ?? '—'} | ${c?.meanDisplacementPx?.toFixed(1) ?? '—'} | ${c?.unmeasurableCount ?? '—'} | ${c?.gotoSettleMs != null ? Math.round(c.gotoSettleMs) : '—'} | ${bucketFmt(dn?.tree)} | ${bucketFmt(dn?.crossLink)} |\n`
     }
     return md
 })()
@@ -95,6 +104,28 @@ const mountNote = obs.modeCMountMs != null
     ? `\nПервый mount режима C (spanning tree): **${Math.round(obs.modeCMountMs)} ms** (отдельно от goto settle).\n`
     : ''
 
+const gotoC = sc?.gotoMean != null
+    ? `${Math.round(sc.gotoMean)} ms (max ${Math.round(sc.gotoMax)})`
+    : '—'
+
+const proseBlock = `| Критерий | A | B | AB | C |
+|----------|---|---|----|----|
+| Сред. visible retention | ${sa?.retentionMean?.toFixed(2) ?? '—'} | ${sb?.retentionMean?.toFixed(2) ?? '—'} | ${sab?.retentionMean?.toFixed(2) ?? '—'} | **${sc?.retentionMean?.toFixed(2) ?? '—'}** |
+| Сред. displacement px | ${sa?.dispMean?.toFixed(1) ?? '—'} | ${sb?.dispMean?.toFixed(1) ?? '—'} | ${sab?.dispMean?.toFixed(1) ?? '—'} | **${sc?.dispMean?.toFixed(1) ?? '—'}** |
+| Сред. unmeasurable | ${sa?.unmeasMean?.toFixed(1) ?? '—'} | ${sb?.unmeasMean?.toFixed(1) ?? '—'} | ${sab?.unmeasMean?.toFixed(1) ?? '—'} | **${sc?.unmeasMean?.toFixed(1) ?? '—'}** |
+| Сред. goto settle ms | — | ${sb?.gotoMean != null ? `${Math.round(sb.gotoMean)} (max ${Math.round(sb.gotoMax)})` : '—'} | — | **${gotoC}** |
+| Rebuild шагов | ${sa?.rebuildSteps ?? '—'} | ${sb?.rebuildSteps ?? '—'} | ${sab?.rebuildSteps ?? '—'} | **${sc?.rebuildSteps ?? '—'}** |
+| \`rebuildCount\` (C) | — | — | — | **${sc?.lastRebuildCount ?? 0}** |
+| wouldRebuildByVisibility | ${sa?.wouldRebuildByVisibilitySteps ?? '—'} | ${sb?.wouldRebuildByVisibilitySteps ?? '—'} | ${sab?.wouldRebuildByVisibilitySteps ?? '—'} | ${sc?.wouldRebuildByVisibilitySteps ?? '—'} |
+
+Mount C: **${obs.modeCMountMs != null ? Math.round(obs.modeCMountMs) : '—'} ms**. Playwright лимит goto settle: **≤450 ms**. Все шаги compare: \`renderedCenterDistance\` = **${sc?.centerMax ?? 0}** (max по режимам ≤ ${Math.max(sa?.centerMax ?? 0, sb?.centerMax ?? 0, sab?.centerMax ?? 0, sc?.centerMax ?? 0)}).
+
+**Сохраняет ли C контекст лучше A/B/AB?** **Да по retention (${sc?.retentionMean?.toFixed(2) ?? '—'}).** Displacement выше — камера внутри spanning tree.
+
+**Убирает ли C частые rebuild?** На цепочке compare: **${sc?.rebuildSteps ?? 0}** rebuild-шагов, \`rebuildCount\` = **${sc?.lastRebuildCount ?? 0}**.
+
+**Итог:** **C** — spanning-контекст и goto settle **${gotoC}**; **B** — быстрее goto, но \`a-fallback\` на дальних целях; **A/AB** — полные пересборки.`
+
 const generated = `<!-- AUTO-GENERATED FROM observations.json — do not edit tables below by hand -->
 ### Агрегаты (из observations.json)
 ${mountNote}
@@ -107,13 +138,18 @@ ${stepTable}
 `
 
 let report = readFileSync(reportPath, 'utf8')
-const startMark = '<!-- AUTO-GENERATED FROM observations.json'
-const endMark = '<!-- END AUTO-GENERATED -->'
-if (report.includes(startMark)) {
+
+report = report.replace(
+    /<!-- AUTO-GENERATED PROSE FROM observations.json -->[\s\S]*?<!-- END AUTO-GENERATED PROSE -->/,
+    `<!-- AUTO-GENERATED PROSE FROM observations.json -->\n${proseBlock}\n<!-- END AUTO-GENERATED PROSE -->`,
+)
+
+if (report.includes('<!-- AUTO-GENERATED FROM observations.json')) {
     report = report.replace(/<!-- AUTO-GENERATED FROM observations.json[\s\S]*?<!-- END AUTO-GENERATED -->/, generated.trim())
 } else {
     report += `\n\n${generated}\n`
 }
+
 writeFileSync(reportPath, report)
 console.log('Updated', reportPath)
 console.log(JSON.stringify(summaries, null, 2))

@@ -21,7 +21,7 @@ export async function initCodeApp(hyt, opts) {
         state.missingNeighbors = countMissingNeighborsInView(graph, focusId, opts.parent, bundle.ht, state.navMode);
         return state.missingNeighbors;
     };
-    const navStepFailed = (mechanism) => mechanism === 'c-fallback' || mechanism === 'a-fallback';
+    const navStepFailed = (mechanism) => mechanism === 'c-fallback';
     refreshMissing(start);
     /** Single navigation entry — used by UI clicks, dropdown, back, and compare. */
     const runNavStep = async (id, mode) => {
@@ -54,14 +54,15 @@ export async function initCodeApp(hyt, opts) {
             return null;
         const prev = state.focusId;
         const step = await runNavStep(id, state.navMode);
-        if (!navStepFailed(step.mechanism))
-            state.focusId = id;
         state.lastMechanism = step.mechanism;
-        const missingNeighbors = refreshMissing(id);
-        if (pushHistory && state.history[state.history.length - 1] !== id)
-            state.history.push(id);
+        if (!navStepFailed(step.mechanism)) {
+            state.focusId = id;
+            if (pushHistory && state.history[state.history.length - 1] !== id)
+                state.history.push(id);
+        }
+        const missingNeighbors = refreshMissing(state.focusId);
         bundle.syncGraphEdges();
-        return { ...step, prev, next: id, missingNeighbors };
+        return { ...step, prev, next: state.focusId, missingNeighbors };
     };
     const back = async () => {
         if (state.history.length < 2)

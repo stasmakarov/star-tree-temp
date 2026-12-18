@@ -79,6 +79,7 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
             rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
             gotoSettleMs: result.gotoSettleMs ?? null,
             unmeasurableCount: continuity.unmeasurableCount,
+            centerMeasuredBy: result.centerMeasuredBy ?? null,
         });
         snapshotBefore = snapshotAfter;
     }

@@ -45,6 +45,7 @@ export interface NavSample {
     rebuildCountAfterStep: number | null
     gotoSettleMs: number | null
     unmeasurableCount: number | null
+    centerMeasuredBy: 'direct' | 'fallback' | null
 }
 
 export function measureView(ht: any) {
@@ -142,6 +143,7 @@ export async function runCompareSequence(
             rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
             gotoSettleMs: result.gotoSettleMs ?? null,
             unmeasurableCount: continuity.unmeasurableCount,
+            centerMeasuredBy: result.centerMeasuredBy ?? null,
         })
         snapshotBefore = snapshotAfter
     }

@@ -88,7 +88,14 @@ export function directNeighborIds(graph, focusId) {
     }
     return [...s].sort();
 }
-/** Direct neighbor lacks both a visible caption and a rendered disk circle. */
+const MIN_SHOWN_DISK_PX = 2;
+let lastCircleResolveMethod = null;
+export function takeCircleResolveMethod() {
+    const m = lastCircleResolveMethod;
+    lastCircleResolveMethod = null;
+    return m;
+}
+/** Direct neighbor lacks visible caption and lacks a disk ≥ 2 px on screen. */
 export function isNeighborShownInView(treeParent, ht, neighborId) {
     return isCaptionVisible(treeParent, ht, neighborId) || isNodeDiskVisible(treeParent, ht, neighborId);
 }
@@ -182,8 +189,9 @@ export function nodeByGraphId(ht, id) {
     });
     return found;
 }
-/** Circle for a graphId via hypertree mergeId (1-based index into #nodes circle list). */
+/** Circle for a graphId: `__data__` match → `mergeId` on datum → optional weak fallbacks (logged). */
 export function nodeCircleForGraphId(svg, ht, targetGraphId) {
+    lastCircleResolveMethod = null;
     const n = nodeByGraphId(ht, targetGraphId);
     if (!n)
         return null;
@@ -198,15 +206,22 @@ export function nodeCircleForGraphId(svg, ht, targetGraphId) {
             return true;
         return graphIdOfNode(datum) === targetGraphId;
     });
-    if (byDatum)
+    if (byDatum) {
+        lastCircleResolveMethod = 'datum';
         return byDatum;
+    }
     const mergeId = n.mergeId;
     if (typeof mergeId === 'number') {
         const byMerge = circles.find(c => c.__data__?.mergeId === mergeId);
-        if (byMerge)
+        if (byMerge) {
+            lastCircleResolveMethod = 'mergeId';
             return byMerge;
-        if (mergeId >= 1 && mergeId <= circles.length)
+        }
+        if (mergeId >= 1 && mergeId <= circles.length) {
+            console.warn('[spike2] circle resolve mergeIndex fallback for', targetGraphId);
+            lastCircleResolveMethod = 'mergeIndex';
             return circles[mergeId - 1];
+        }
     }
     if (!n.precalc?.label)
         return null;
@@ -225,6 +240,10 @@ export function nodeCircleForGraphId(svg, ht, targetGraphId) {
             bestD = d;
             best = c;
         }
+    }
+    if (best) {
+        console.warn('[spike2] circle resolve labelProximity fallback for', targetGraphId);
+        lastCircleResolveMethod = 'labelProximity';
     }
     return best;
 }
@@ -256,12 +275,19 @@ export function renderedCenterDistance(ht, treeRoot, targetGraphId) {
     return Math.hypot(nx - cx, ny - cy) / norm;
 }
 /** DOM check after layout settles (measurement uses circle+label association). */
+export function centerMeasuredByFromResolve(m) {
+    if (m === null)
+        return null;
+    return (m === 'mergeIndex' || m === 'labelProximity') ? 'fallback' : 'direct';
+}
 export function measureRenderedFocus(ht, treeRoot, targetGraphId) {
     const centerDistance = renderedCenterDistance(ht, treeRoot, targetGraphId);
+    const resolveMethod = takeCircleResolveMethod();
     return {
         centerGraphId: centerGraphId(ht),
         targetGraphId,
         centerDistance,
+        centerMeasuredBy: centerMeasuredByFromResolve(resolveMethod),
         starNearTarget: centerDistance !== null && centerDistance < RENDERED_CENTER_THRESHOLD,
     };
 }
@@ -278,9 +304,18 @@ export function isCaptionVisible(treeRoot, ht, graphId) {
         return false;
     return [...svg.querySelectorAll('text.caption')].some(t => t.textContent === label);
 }
-export function isNodeDiskVisible(treeRoot, ht, graphId) {
+export function nodeDiskDiameterPx(treeRoot, ht, graphId) {
     const svg = treeRoot.querySelector('svg');
     if (!svg)
-        return false;
-    return nodeCircleForGraphId(svg, ht, graphId) !== null;
+        return null;
+    const circle = nodeCircleForGraphId(svg, ht, graphId);
+    takeCircleResolveMethod();
+    if (!circle)
+        return null;
+    const b = circle.getBoundingClientRect();
+    return Math.min(b.width, b.height);
+}
+export function isNodeDiskVisible(treeRoot, ht, graphId) {
+    const d = nodeDiskDiameterPx(treeRoot, ht, graphId);
+    return d !== null && d >= MIN_SHOWN_DISK_PX;
 }

@@ -64,8 +64,7 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         return state.missingNeighbors
     }
 
-    const navStepFailed = (mechanism: NavMechanism) =>
-        mechanism === 'c-fallback' || mechanism === 'a-fallback'
+    const navStepFailed = (mechanism: NavMechanism) => mechanism === 'c-fallback'
 
     refreshMissing(start)
 
@@ -96,12 +95,14 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         if (!graph.vertices.some(v => v.id === id)) return null
         const prev = state.focusId
         const step = await runNavStep(id, state.navMode)
-        if (!navStepFailed(step.mechanism)) state.focusId = id
         state.lastMechanism = step.mechanism
-        const missingNeighbors = refreshMissing(id)
-        if (pushHistory && state.history[state.history.length - 1] !== id) state.history.push(id)
+        if (!navStepFailed(step.mechanism)) {
+            state.focusId = id
+            if (pushHistory && state.history[state.history.length - 1] !== id) state.history.push(id)
+        }
+        const missingNeighbors = refreshMissing(state.focusId)
         bundle.syncGraphEdges()
-        return { ...step, prev, next: id, missingNeighbors }
+        return { ...step, prev, next: state.focusId, missingNeighbors }
     }
 
     const back = async () => {

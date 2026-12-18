@@ -111,6 +111,43 @@ test('spike2 interactive: click neighbor, back, sync, stem hidden', async ({ pag
     expectNoErrors(errors)
 })
 
+const assertFocusSynced = async (page, targetId) => {
+    await page.waitForFunction(
+        ({ id }) => window.spike2.getFocusId() === id && window.spike2.getCenterGraphId() === id,
+        { id: targetId },
+        { timeout: 30_000 },
+    )
+    expect(await page.evaluate(() => document.getElementById('focus').value)).toBe(targetId)
+    const d = await page.evaluate((id) => window.spike2.measureRenderedFocus(id).centerDistance, targetId)
+    expect(d).toBeLessThan(0.05)
+}
+
+const navFocusDropdown = async (page, targetId) => {
+    await page.selectOption('#focus', targetId)
+    await assertFocusSynced(page, targetId)
+}
+
+test('spike2 nav b: dropdown stays synced through a-fallback hops', async ({ page }) => {
+    test.setTimeout(90_000)
+    const errors = collectErrors(page)
+    await openSpike2(page, 'mode=code&nav=b')
+    await navFocusDropdown(page, REFL)
+    await navFocusDropdown(page, EQUALS)
+    expect(await page.evaluate(() => window.spike2.getLastMechanism())).toBe('a-fallback')
+    await navFocusDropdown(page, CONCURRENT)
+    expectNoErrors(errors)
+})
+
+test('spike2 nav ab: dropdown stays synced through a-fallback hops', async ({ page }) => {
+    test.setTimeout(90_000)
+    const errors = collectErrors(page)
+    await openSpike2(page, 'mode=code&nav=ab')
+    await navFocusDropdown(page, REFL)
+    await navFocusDropdown(page, EQUALS)
+    await navFocusDropdown(page, CONCURRENT)
+    expectNoErrors(errors)
+})
+
 test('spike2 nav ab: center matches after hybrid step', async ({ page }) => {
     test.setTimeout(120_000)
     const errors = collectErrors(page)

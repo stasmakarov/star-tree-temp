@@ -90,7 +90,19 @@ export function directNeighborIds(graph: Graph, focusId: string): string[] {
     return [...s].sort()
 }
 
-/** Direct neighbor lacks both a visible caption and a rendered disk circle. */
+const MIN_SHOWN_DISK_PX = 2
+
+export type CircleResolveMethod = 'datum' | 'mergeId' | 'mergeIndex' | 'labelProximity' | null
+
+let lastCircleResolveMethod: CircleResolveMethod = null
+
+export function takeCircleResolveMethod(): CircleResolveMethod {
+    const m = lastCircleResolveMethod
+    lastCircleResolveMethod = null
+    return m
+}
+
+/** Direct neighbor lacks visible caption and lacks a disk ≥ 2 px on screen. */
 export function isNeighborShownInView(treeParent: HTMLElement, ht: any, neighborId: string): boolean {
     return isCaptionVisible(treeParent, ht, neighborId) || isNodeDiskVisible(treeParent, ht, neighborId)
 }
@@ -190,8 +202,9 @@ export function nodeByGraphId(ht: any, id: string): any | null {
     return found
 }
 
-/** Circle for a graphId via hypertree mergeId (1-based index into #nodes circle list). */
+/** Circle for a graphId: `__data__` match → `mergeId` on datum → optional weak fallbacks (logged). */
 export function nodeCircleForGraphId(svg: SVGSVGElement, ht: any, targetGraphId: string): SVGCircleElement | null {
+    lastCircleResolveMethod = null
     const n = nodeByGraphId(ht, targetGraphId)
     if (!n) return null
     const circles = [...svg.querySelectorAll('#nodes circle')] as SVGCircleElement[]
@@ -203,13 +216,23 @@ export function nodeCircleForGraphId(svg: SVGSVGElement, ht: any, targetGraphId:
         if (datum === n) return true
         return graphIdOfNode(datum) === targetGraphId
     })
-    if (byDatum) return byDatum
+    if (byDatum) {
+        lastCircleResolveMethod = 'datum'
+        return byDatum
+    }
 
     const mergeId = n.mergeId
     if (typeof mergeId === 'number') {
         const byMerge = circles.find(c => (c as any).__data__?.mergeId === mergeId)
-        if (byMerge) return byMerge
-        if (mergeId >= 1 && mergeId <= circles.length) return circles[mergeId - 1]
+        if (byMerge) {
+            lastCircleResolveMethod = 'mergeId'
+            return byMerge
+        }
+        if (mergeId >= 1 && mergeId <= circles.length) {
+            console.warn('[spike2] circle resolve mergeIndex fallback for', targetGraphId)
+            lastCircleResolveMethod = 'mergeIndex'
+            return circles[mergeId - 1]
+        }
     }
 
     if (!n.precalc?.label) return null
@@ -224,6 +247,10 @@ export function nodeCircleForGraphId(svg: SVGSVGElement, ht: any, targetGraphId:
         const b = c.getBoundingClientRect()
         const d = Math.hypot(b.x + b.width / 2 - lcx, b.y + b.height / 2 - lcy)
         if (d < bestD) { bestD = d; best = c }
+    }
+    if (best) {
+        console.warn('[spike2] circle resolve labelProximity fallback for', targetGraphId)
+        lastCircleResolveMethod = 'labelProximity'
     }
     return best
 }
@@ -258,17 +285,25 @@ export interface RenderedFocusCheck {
     centerGraphId: string | null
     targetGraphId: string
     centerDistance: number | null
+    centerMeasuredBy: 'direct' | 'fallback' | null
     /** Legacy alias kept for harness — use centerDistance vs threshold in reports. */
     starNearTarget: boolean
 }
 
 /** DOM check after layout settles (measurement uses circle+label association). */
+export function centerMeasuredByFromResolve(m: CircleResolveMethod): 'direct' | 'fallback' | null {
+    if (m === null) return null
+    return (m === 'mergeIndex' || m === 'labelProximity') ? 'fallback' : 'direct'
+}
+
 export function measureRenderedFocus(ht: any, treeRoot: HTMLElement, targetGraphId: string): RenderedFocusCheck {
     const centerDistance = renderedCenterDistance(ht, treeRoot, targetGraphId)
+    const resolveMethod = takeCircleResolveMethod()
     return {
         centerGraphId: centerGraphId(ht),
         targetGraphId,
         centerDistance,
+        centerMeasuredBy: centerMeasuredByFromResolve(resolveMethod),
         starNearTarget: centerDistance !== null && centerDistance < RENDERED_CENTER_THRESHOLD,
     }
 }
@@ -284,8 +319,17 @@ export function isCaptionVisible(treeRoot: HTMLElement, ht: any, graphId: string
     return [...svg.querySelectorAll('text.caption')].some(t => t.textContent === label)
 }
 
-export function isNodeDiskVisible(treeRoot: HTMLElement, ht: any, graphId: string): boolean {
+export function nodeDiskDiameterPx(treeRoot: HTMLElement, ht: any, graphId: string): number | null {
     const svg = treeRoot.querySelector('svg')
-    if (!svg) return false
-    return nodeCircleForGraphId(svg as SVGSVGElement, ht, graphId) !== null
+    if (!svg) return null
+    const circle = nodeCircleForGraphId(svg as SVGSVGElement, ht, graphId)
+    takeCircleResolveMethod()
+    if (!circle) return null
+    const b = circle.getBoundingClientRect()
+    return Math.min(b.width, b.height)
+}
+
+export function isNodeDiskVisible(treeRoot: HTMLElement, ht: any, graphId: string): boolean {
+    const d = nodeDiskDiameterPx(treeRoot, ht, graphId)
+    return d !== null && d >= MIN_SHOWN_DISK_PX
 }

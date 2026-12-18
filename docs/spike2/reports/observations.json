@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T18:02:59.059Z",
+  "generatedAt": "2026-12-18T23:33:07.793Z",
   "vertexCount": 47,
-  "modeCMountMs": 21.100000001490116,
+  "modeCMountMs": 21,
   "compare": {
     "a": [
       {
@@ -29,7 +29,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -37,7 +38,7 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 232.10000000149012,
+        "ms": 232,
         "visibleEdgePaths": 5,
         "visibleLabels": 3,
         "centerJumpPx": 0,
@@ -56,7 +57,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -64,7 +66,7 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 232.80000000074506,
+        "ms": 232.30000000074506,
         "visibleEdgePaths": 26,
         "visibleLabels": 11,
         "centerJumpPx": 0,
@@ -83,7 +85,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -91,7 +94,7 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 232.70000000298023,
+        "ms": 232.5,
         "visibleEdgePaths": 16,
         "visibleLabels": 8,
         "centerJumpPx": 0,
@@ -110,7 +113,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -118,7 +122,7 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 232.5,
+        "ms": 232.69999999925494,
         "visibleEdgePaths": 9,
         "visibleLabels": 5,
         "centerJumpPx": 0,
@@ -137,7 +141,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       }
     ],
     "b": [
@@ -147,7 +152,7 @@
         "mechanism": "b-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 383,
+        "ms": 382.80000000074506,
         "visibleEdgePaths": 18,
         "visibleLabels": 8,
         "centerJumpPx": 0,
@@ -165,8 +170,9 @@
         "neighborLabeledRatio": 0.6666666666666666,
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
-        "gotoSettleMs": 111.10000000149012,
-        "unmeasurableCount": 0
+        "gotoSettleMs": 111.09999999776483,
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -174,7 +180,7 @@
         "mechanism": "b-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 366,
+        "ms": 365.79999999701977,
         "visibleEdgePaths": 5,
         "visibleLabels": 8,
         "centerJumpPx": 0,
@@ -192,8 +198,9 @@
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
-        "gotoSettleMs": 112.10000000149012,
-        "unmeasurableCount": 0
+        "gotoSettleMs": 112.09999999776483,
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -201,7 +208,7 @@
         "mechanism": "b-goto",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 366.19999999925494,
+        "ms": 366.1000000014901,
         "visibleEdgePaths": 13,
         "visibleLabels": 8,
         "centerJumpPx": 0,
@@ -219,8 +226,9 @@
         "neighborLabeledRatio": 0.4,
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
-        "gotoSettleMs": 112,
-        "unmeasurableCount": 0
+        "gotoSettleMs": 112.10000000149012,
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -228,7 +236,7 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 232.90000000223517,
+        "ms": 232.60000000149012,
         "visibleEdgePaths": 16,
         "visibleLabels": 8,
         "centerJumpPx": 0,
@@ -247,7 +255,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -255,7 +264,7 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 233.10000000149012,
+        "ms": 232.89999999850988,
         "visibleEdgePaths": 9,
         "visibleLabels": 5,
         "centerJumpPx": 0,
@@ -274,7 +283,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       }
     ],
     "ab": [
@@ -284,7 +294,7 @@
         "mechanism": "b-rebuild",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 516.4000000022352,
+        "ms": 516.3999999985099,
         "visibleEdgePaths": 29,
         "visibleLabels": 10,
         "centerJumpPx": 0,
@@ -303,7 +313,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -311,7 +322,7 @@
         "mechanism": "b-rebuild",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 516.0999999977648,
+        "ms": 516,
         "visibleEdgePaths": 5,
         "visibleLabels": 3,
         "centerJumpPx": 0,
@@ -330,7 +341,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -338,7 +350,7 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 233,
+        "ms": 232.90000000223517,
         "visibleEdgePaths": 26,
         "visibleLabels": 11,
         "centerJumpPx": 0,
@@ -357,7 +369,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -365,7 +378,7 @@
         "mechanism": "b-rebuild",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 599.5999999977648,
+        "ms": 599.3999999985099,
         "visibleEdgePaths": 16,
         "visibleLabels": 8,
         "centerJumpPx": 0,
@@ -384,7 +397,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -392,7 +406,7 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 233,
+        "ms": 232.69999999925494,
         "visibleEdgePaths": 9,
         "visibleLabels": 5,
         "centerJumpPx": 0,
@@ -411,7 +425,8 @@
         "directNeighbors": null,
         "rebuildCountAfterStep": null,
         "gotoSettleMs": null,
-        "unmeasurableCount": 0
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       }
     ],
     "c": [
@@ -421,7 +436,7 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 645.3999999985099,
+        "ms": 643.7999999970198,
         "visibleEdgePaths": 99,
         "visibleLabels": 36,
         "centerJumpPx": 0,
@@ -509,8 +524,9 @@
           ]
         },
         "rebuildCountAfterStep": 0,
-        "gotoSettleMs": 431.5,
-        "unmeasurableCount": 0
+        "gotoSettleMs": 429.19999999925494,
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -518,7 +534,7 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 648.9000000022352,
+        "ms": 647.8999999985099,
         "visibleEdgePaths": 99,
         "visibleLabels": 36,
         "centerJumpPx": 0,
@@ -564,8 +580,9 @@
           ]
         },
         "rebuildCountAfterStep": 0,
-        "gotoSettleMs": 435.3999999985099,
-        "unmeasurableCount": 0
+        "gotoSettleMs": 434.19999999925494,
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -573,7 +590,7 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 649.3000000007451,
+        "ms": 648.8999999985099,
         "visibleEdgePaths": 99,
         "visibleLabels": 36,
         "centerJumpPx": 0,
@@ -667,8 +684,9 @@
           ]
         },
         "rebuildCountAfterStep": 0,
-        "gotoSettleMs": 435.6000000014901,
-        "unmeasurableCount": 0
+        "gotoSettleMs": 445.20000000298023,
+        "unmeasurableCount": 0,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -676,7 +694,7 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 648.6999999992549,
+        "ms": 648.8000000007451,
         "visibleEdgePaths": 93,
         "visibleLabels": 33,
         "centerJumpPx": 0,
@@ -753,7 +771,8 @@
         },
         "rebuildCountAfterStep": 0,
         "gotoSettleMs": 435.1000000014901,
-        "unmeasurableCount": 3
+        "unmeasurableCount": 3,
+        "centerMeasuredBy": "direct"
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -770,7 +789,7 @@
         "renderedCenterDistance": 0,
         "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
-        "missingNeighbors": 0,
+        "missingNeighbors": 1,
         "centerLabel": "ConcurrentUtils",
         "visibleRetention": 0.72,
         "meanDisplacementPx": 470.2999051057585,
@@ -819,8 +838,9 @@
           ]
         },
         "rebuildCountAfterStep": 0,
-        "gotoSettleMs": 435.1000000014901,
-        "unmeasurableCount": 5
+        "gotoSettleMs": 434.8999999985099,
+        "unmeasurableCount": 5,
+        "centerMeasuredBy": "direct"
       }
     ]
   }

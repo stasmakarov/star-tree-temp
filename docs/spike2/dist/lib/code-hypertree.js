@@ -2,7 +2,7 @@ import { projectCodeFocus, edgesForProjection, edgeRoleRelativeToFocus } from '.
 import { buildPersistentSpanningTree, canonicalSpanningTreeRoot, } from '../graph/persistent-spanning-projection.js';
 import { createGraphEdgeLayer } from '@spike/graph-edge-layer';
 import { ensureSpike2EdgeMarkers } from './graph-edge-markers.js';
-import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, settleRenderedLayout, SESSION_TREE_ROOT, } from './focus-semantics.js';
+import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, settleRenderedLayout, SESSION_TREE_ROOT, takeCircleResolveMethod, centerMeasuredByFromResolve, } from './focus-semantics.js';
 import { RENDERED_CENTER_THRESHOLD } from './context-metrics.js';
 const ROLE_STROKE = {
     outgoing: '#2a9d8f',
@@ -11,11 +11,14 @@ const ROLE_STROKE = {
 };
 const FADED_STROKE = '#c8c8c8';
 function stepResult(mechanism, ms, ht, treeParent, targetId, extra) {
+    const renderedCenterDistanceVal = renderedCenterDistance(ht, treeParent, targetId);
+    const centerMeasuredBy = centerMeasuredByFromResolve(takeCircleResolveMethod());
     return {
         mechanism,
         ms,
         centerMatchesTarget: verifyCenterOnTarget(ht, targetId),
-        renderedCenterDistance: renderedCenterDistance(ht, treeParent, targetId),
+        renderedCenterDistance: renderedCenterDistanceVal,
+        centerMeasuredBy,
         ...extra,
     };
 }

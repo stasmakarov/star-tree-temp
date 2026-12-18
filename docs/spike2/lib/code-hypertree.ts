@@ -15,6 +15,8 @@ import {
     renderedCenterDistance,
     settleRenderedLayout,
     SESSION_TREE_ROOT,
+    takeCircleResolveMethod,
+    centerMeasuredByFromResolve,
 } from './focus-semantics.js'
 import { RENDERED_CENTER_THRESHOLD } from './context-metrics.js'
 
@@ -34,6 +36,7 @@ export interface NavStepResult {
     centerMatchesTarget: boolean | null
     renderedCenterDistance: number | null
     rebuildReason?: string
+    centerMeasuredBy?: 'direct' | 'fallback' | null
 }
 
 export interface CodeHypertreeBundle {
@@ -66,11 +69,14 @@ function stepResult(
     targetId: string,
     extra?: { rebuildReason?: string, gotoSettleMs?: number },
 ): NavStepResult {
+    const renderedCenterDistanceVal = renderedCenterDistance(ht, treeParent, targetId)
+    const centerMeasuredBy = centerMeasuredByFromResolve(takeCircleResolveMethod())
     return {
         mechanism,
         ms,
         centerMatchesTarget: verifyCenterOnTarget(ht, targetId),
-        renderedCenterDistance: renderedCenterDistance(ht, treeParent, targetId),
+        renderedCenterDistance: renderedCenterDistanceVal,
+        centerMeasuredBy,
         ...extra,
     }
 }
