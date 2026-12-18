@@ -7,25 +7,32 @@ export function projectCodeFocus(graph, focusId) {
     const ids = vertexSet(graph);
     if (!ids.has(focusId))
         throw new Error(`focus ${focusId} not in graph`);
-    const callees = [];
-    const callers = [];
+    const calleeSet = new Set();
+    const callerSet = new Set();
     for (const e of graph.edges) {
         if (e.kind !== 'calls' || !e.directed)
             continue;
         if (e.from === focusId && ids.has(e.to))
-            callees.push(e.to);
+            calleeSet.add(e.to);
         else if (e.to === focusId && ids.has(e.from))
-            callers.push(e.from);
+            callerSet.add(e.from);
     }
-    callees.sort();
-    callers.sort();
-    const uniq = (a) => [...new Set(a)];
-    const calleeList = uniq(callees);
-    const callerList = uniq(callers);
     const byId = new Map(graph.vertices.map(v => [v.id, v]));
+    function neighborRoleFor(id) {
+        const isCaller = callerSet.has(id);
+        const isCallee = calleeSet.has(id);
+        if (isCaller && isCallee)
+            return 'both';
+        if (isCaller)
+            return 'caller';
+        return 'callee';
+    }
     function childNode(id, neighborRole) {
         const v = byId.get(id);
-        const prefix = neighborRole === 'caller' ? '← ' : neighborRole === 'callee' ? '→ ' : '';
+        const prefix = neighborRole === 'caller' ? '← '
+            : neighborRole === 'callee' ? '→ '
+                : neighborRole === 'both' ? '↔ '
+                    : '';
         return {
             name: id,
             data: {
@@ -36,10 +43,11 @@ export function projectCodeFocus(graph, focusId) {
             },
         };
     }
-    const children = [
-        ...callerList.map(id => childNode(id, 'caller')),
-        ...calleeList.map(id => childNode(id, 'callee')),
-    ];
+    const neighborIds = [...new Set([...callerSet, ...calleeSet])].sort();
+    const children = neighborIds.map(id => childNode(id, neighborRoleFor(id)));
+    const callerOnlyCount = neighborIds.filter(id => neighborRoleFor(id) === 'caller').length;
+    const calleeOnlyCount = neighborIds.filter(id => neighborRoleFor(id) === 'callee').length;
+    const mutualCount = neighborIds.filter(id => neighborRoleFor(id) === 'both').length;
     const focusVertex = byId.get(focusId);
     const d3Root = {
         name: focusId,
@@ -51,11 +59,13 @@ export function projectCodeFocus(graph, focusId) {
         },
         children: children.length ? children : undefined,
     };
-    const vertexIds = [focusId, ...callerList, ...calleeList];
-    if (calleeList.length >= 5)
-        notes.push(`focus has ${calleeList.length} direct callees`);
-    if (callerList.length >= 5)
-        notes.push(`focus has ${callerList.length} direct callers`);
+    const vertexIds = [focusId, ...neighborIds];
+    if (calleeOnlyCount + mutualCount >= 5)
+        notes.push(`focus has ${calleeSet.size} direct callees`);
+    if (callerOnlyCount + mutualCount >= 5)
+        notes.push(`focus has ${callerSet.size} direct callers`);
+    if (mutualCount > 0)
+        notes.push(`${mutualCount} mutual 2-cycle neighbor(s) with focus (↔)`);
     return { d3Root, focusId, vertexIds, notes };
 }
 export function edgesForProjection(graph, vertexIds) {
