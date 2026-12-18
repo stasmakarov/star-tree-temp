@@ -1,0 +1,106 @@
+{
+  "a": [
+    {
+      "step": "nav-0-org.apache.commons.lang3.builder.ToStringStyle",
+      "mode": "a",
+      "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
+      "ms": 34.799999999813735,
+      "visibleEdgePaths": 11,
+      "visibleLabels": 12,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
+      "mode": "a",
+      "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
+      "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "ms": 17.09999999962747,
+      "visibleEdgePaths": 0,
+      "visibleLabels": 4,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "mode": "a",
+      "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "ms": 39.80000000074506,
+      "visibleEdgePaths": 24,
+      "visibleLabels": 15,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
+      "mode": "a",
+      "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "ms": 25.299999999813735,
+      "visibleEdgePaths": 10,
+      "visibleLabels": 9,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "mode": "a",
+      "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "ms": 33.09999999962747,
+      "visibleEdgePaths": 9,
+      "visibleLabels": 7,
+      "centerJumpPx": 0
+    }
+  ],
+  "b": [
+    {
+      "step": "nav-0-org.apache.commons.lang3.builder.ToStringStyle",
+      "mode": "b",
+      "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
+      "ms": 418.20000000018626,
+      "visibleEdgePaths": 18,
+      "visibleLabels": 10,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
+      "mode": "b",
+      "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
+      "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "ms": 249.09999999962747,
+      "visibleEdgePaths": 5,
+      "visibleLabels": 10,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "mode": "b",
+      "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "ms": 183.29999999981374,
+      "visibleEdgePaths": 13,
+      "visibleLabels": 10,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
+      "mode": "a-fallback",
+      "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "ms": 31.899999999441206,
+      "visibleEdgePaths": 16,
+      "visibleLabels": 9,
+      "centerJumpPx": 0
+    },
+    {
+      "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "mode": "a-fallback",
+      "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "ms": 33,
+      "visibleEdgePaths": 9,
+      "visibleLabels": 7,
+      "centerJumpPx": 0
+    }
+  ]
+}

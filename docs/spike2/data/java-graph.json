@@ -1,0 +1,943 @@
+{
+  "vertices": [
+    {
+      "id": "org.apache.commons.lang3.builder.AbstractSupplier",
+      "label": "AbstractSupplier"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.Builder",
+      "label": "Builder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.CompareToBuilder",
+      "label": "CompareToBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.Diff",
+      "label": "Diff"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.DiffBuilder",
+      "label": "DiffBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.DiffExclude",
+      "label": "DiffExclude"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.DiffResult",
+      "label": "DiffResult"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.Diffable",
+      "label": "Diffable"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "label": "EqualsBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.EqualsExclude",
+      "label": "EqualsExclude"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "label": "HashCodeBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.HashCodeExclude",
+      "label": "HashCodeExclude"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.IDKey",
+      "label": "IDKey"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
+      "label": "MultilineRecursiveToStringStyle"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
+      "label": "RecursiveToStringStyle"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.Reflection",
+      "label": "Reflection"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "label": "ReflectionDiffBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "label": "ReflectionToStringBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "label": "StandardToStringStyle"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "label": "ToStringBuilder"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.ToStringExclude",
+      "label": "ToStringExclude"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.ToStringStyle",
+      "label": "ToStringStyle"
+    },
+    {
+      "id": "org.apache.commons.lang3.builder.ToStringSummary",
+      "label": "ToStringSummary"
+    },
+    {
+      "id": "org.apache.commons.lang3.compare.ComparableUtils",
+      "label": "ComparableUtils"
+    },
+    {
+      "id": "org.apache.commons.lang3.compare.ObjectToStringComparator",
+      "label": "ObjectToStringComparator"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.AbstractCircuitBreaker",
+      "label": "AbstractCircuitBreaker"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "label": "AbstractConcurrentInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.AbstractFutureProxy",
+      "label": "AbstractFutureProxy"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "label": "AtomicInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "label": "AtomicSafeInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "label": "BackgroundInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.BasicThreadFactory",
+      "label": "BasicThreadFactory"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.CallableBackgroundInitializer",
+      "label": "CallableBackgroundInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.CircuitBreaker",
+      "label": "CircuitBreaker"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.CircuitBreakingException",
+      "label": "CircuitBreakingException"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.Computable",
+      "label": "Computable"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "label": "ConcurrentException"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "label": "ConcurrentInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.ConcurrentRuntimeException",
+      "label": "ConcurrentRuntimeException"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "label": "ConcurrentUtils"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.ConstantInitializer",
+      "label": "ConstantInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.EventCountCircuitBreaker",
+      "label": "EventCountCircuitBreaker"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.FutureTasks",
+      "label": "FutureTasks"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.LazyInitializer",
+      "label": "LazyInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.Memoizer",
+      "label": "Memoizer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.MultiBackgroundInitializer",
+      "label": "MultiBackgroundInitializer"
+    },
+    {
+      "id": "org.apache.commons.lang3.concurrent.ThresholdCircuitBreaker",
+      "label": "ThresholdCircuitBreaker"
+    }
+  ],
+  "edges": [
+    {
+      "id": "calls-0",
+      "from": "org.apache.commons.lang3.builder.CompareToBuilder",
+      "to": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-1",
+      "from": "org.apache.commons.lang3.builder.CompareToBuilder",
+      "to": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-2",
+      "from": "org.apache.commons.lang3.builder.CompareToBuilder",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-3",
+      "from": "org.apache.commons.lang3.builder.CompareToBuilder",
+      "to": "org.apache.commons.lang3.builder.Reflection",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-4",
+      "from": "org.apache.commons.lang3.builder.CompareToBuilder",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-5",
+      "from": "org.apache.commons.lang3.builder.Diff",
+      "to": "org.apache.commons.lang3.builder.Diffable",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-6",
+      "from": "org.apache.commons.lang3.builder.Diff",
+      "to": "org.apache.commons.lang3.builder.DiffBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-7",
+      "from": "org.apache.commons.lang3.builder.Diff",
+      "to": "org.apache.commons.lang3.builder.DiffResult",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-8",
+      "from": "org.apache.commons.lang3.builder.DiffBuilder",
+      "to": "org.apache.commons.lang3.builder.Diffable",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-9",
+      "from": "org.apache.commons.lang3.builder.DiffBuilder",
+      "to": "org.apache.commons.lang3.builder.DiffResult",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-10",
+      "from": "org.apache.commons.lang3.builder.DiffBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-11",
+      "from": "org.apache.commons.lang3.builder.DiffBuilder",
+      "to": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-12",
+      "from": "org.apache.commons.lang3.builder.DiffBuilder",
+      "to": "org.apache.commons.lang3.builder.Diff",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-13",
+      "from": "org.apache.commons.lang3.builder.DiffBuilder",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-14",
+      "from": "org.apache.commons.lang3.builder.DiffExclude",
+      "to": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-15",
+      "from": "org.apache.commons.lang3.builder.DiffResult",
+      "to": "org.apache.commons.lang3.builder.Diffable",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-16",
+      "from": "org.apache.commons.lang3.builder.DiffResult",
+      "to": "org.apache.commons.lang3.builder.DiffBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-17",
+      "from": "org.apache.commons.lang3.builder.DiffResult",
+      "to": "org.apache.commons.lang3.builder.Diff",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-18",
+      "from": "org.apache.commons.lang3.builder.DiffResult",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-19",
+      "from": "org.apache.commons.lang3.builder.DiffResult",
+      "to": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-20",
+      "from": "org.apache.commons.lang3.builder.Diffable",
+      "to": "org.apache.commons.lang3.builder.DiffResult",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-21",
+      "from": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "to": "org.apache.commons.lang3.builder.EqualsExclude",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-22",
+      "from": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-23",
+      "from": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "to": "org.apache.commons.lang3.builder.IDKey",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-24",
+      "from": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-25",
+      "from": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "to": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-26",
+      "from": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "to": "org.apache.commons.lang3.builder.Reflection",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-27",
+      "from": "org.apache.commons.lang3.builder.EqualsExclude",
+      "to": "org.apache.commons.lang3.builder.EqualsBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-28",
+      "from": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "to": "org.apache.commons.lang3.builder.HashCodeExclude",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-29",
+      "from": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-30",
+      "from": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "to": "org.apache.commons.lang3.builder.IDKey",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-31",
+      "from": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "to": "org.apache.commons.lang3.builder.Reflection",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-32",
+      "from": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-33",
+      "from": "org.apache.commons.lang3.builder.HashCodeExclude",
+      "to": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-34",
+      "from": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-35",
+      "from": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-36",
+      "from": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-37",
+      "from": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-38",
+      "from": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-39",
+      "from": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-40",
+      "from": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-41",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.Diffable",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-42",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.DiffResult",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-43",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.DiffBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-44",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-45",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.Diff",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-46",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-47",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-48",
+      "from": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
+      "to": "org.apache.commons.lang3.builder.DiffExclude",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-49",
+      "from": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringExclude",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-50",
+      "from": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringSummary",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-51",
+      "from": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-52",
+      "from": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-53",
+      "from": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-54",
+      "from": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-55",
+      "from": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-56",
+      "from": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-57",
+      "from": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-58",
+      "from": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-59",
+      "from": "org.apache.commons.lang3.builder.ToStringExclude",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-60",
+      "from": "org.apache.commons.lang3.builder.ToStringStyle",
+      "to": "org.apache.commons.lang3.builder.ToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-61",
+      "from": "org.apache.commons.lang3.builder.ToStringStyle",
+      "to": "org.apache.commons.lang3.builder.StandardToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-62",
+      "from": "org.apache.commons.lang3.builder.ToStringSummary",
+      "to": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-63",
+      "from": "org.apache.commons.lang3.builder.ToStringSummary",
+      "to": "org.apache.commons.lang3.builder.ToStringStyle",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-64",
+      "from": "org.apache.commons.lang3.concurrent.AbstractCircuitBreaker",
+      "to": "org.apache.commons.lang3.concurrent.CircuitBreaker",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-65",
+      "from": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "to": "org.apache.commons.lang3.builder.AbstractSupplier",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-66",
+      "from": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-67",
+      "from": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-68",
+      "from": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-69",
+      "from": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "to": "org.apache.commons.lang3.concurrent.LazyInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-70",
+      "from": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "to": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-71",
+      "from": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-72",
+      "from": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-73",
+      "from": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-74",
+      "from": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "to": "org.apache.commons.lang3.concurrent.AtomicInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-75",
+      "from": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "to": "org.apache.commons.lang3.concurrent.LazyInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-76",
+      "from": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "to": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-77",
+      "from": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-78",
+      "from": "org.apache.commons.lang3.concurrent.AtomicSafeInitializer",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-79",
+      "from": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-80",
+      "from": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-81",
+      "from": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-82",
+      "from": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-83",
+      "from": "org.apache.commons.lang3.concurrent.BasicThreadFactory",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-84",
+      "from": "org.apache.commons.lang3.concurrent.CallableBackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-85",
+      "from": "org.apache.commons.lang3.concurrent.CallableBackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-86",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-87",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-88",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentRuntimeException",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-89",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentRuntimeException",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-90",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-91",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-92",
+      "from": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentRuntimeException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-93",
+      "from": "org.apache.commons.lang3.concurrent.ConstantInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-94",
+      "from": "org.apache.commons.lang3.concurrent.ConstantInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-95",
+      "from": "org.apache.commons.lang3.concurrent.EventCountCircuitBreaker",
+      "to": "org.apache.commons.lang3.concurrent.CircuitBreaker",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-96",
+      "from": "org.apache.commons.lang3.concurrent.EventCountCircuitBreaker",
+      "to": "org.apache.commons.lang3.concurrent.AbstractCircuitBreaker",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-97",
+      "from": "org.apache.commons.lang3.concurrent.EventCountCircuitBreaker",
+      "to": "org.apache.commons.lang3.concurrent.CircuitBreakingException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-98",
+      "from": "org.apache.commons.lang3.concurrent.LazyInitializer",
+      "to": "org.apache.commons.lang3.concurrent.AbstractConcurrentInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-99",
+      "from": "org.apache.commons.lang3.concurrent.LazyInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-100",
+      "from": "org.apache.commons.lang3.concurrent.LazyInitializer",
+      "to": "org.apache.commons.lang3.builder.Builder",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-101",
+      "from": "org.apache.commons.lang3.concurrent.Memoizer",
+      "to": "org.apache.commons.lang3.concurrent.Computable",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-102",
+      "from": "org.apache.commons.lang3.concurrent.Memoizer",
+      "to": "org.apache.commons.lang3.concurrent.FutureTasks",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-103",
+      "from": "org.apache.commons.lang3.concurrent.MultiBackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-104",
+      "from": "org.apache.commons.lang3.concurrent.MultiBackgroundInitializer",
+      "to": "org.apache.commons.lang3.concurrent.ConcurrentException",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-105",
+      "from": "org.apache.commons.lang3.concurrent.ThresholdCircuitBreaker",
+      "to": "org.apache.commons.lang3.concurrent.CircuitBreaker",
+      "directed": true,
+      "kind": "calls"
+    },
+    {
+      "id": "calls-106",
+      "from": "org.apache.commons.lang3.concurrent.ThresholdCircuitBreaker",
+      "to": "org.apache.commons.lang3.concurrent.AbstractCircuitBreaker",
+      "directed": true,
+      "kind": "calls"
+    }
+  ]
+}
