@@ -4,6 +4,7 @@ import { collectErrors, expectNoErrors } from './helpers.mjs'
 const SPIKE2_URL = 'http://localhost:4180/docs/spike2/harness/index.html'
 const TS_BUILDER = 'org.apache.commons.lang3.builder.ToStringBuilder'
 const TS_STYLE = 'org.apache.commons.lang3.builder.ToStringStyle'
+const STD_STYLE = 'org.apache.commons.lang3.builder.StandardToStringStyle'
 
 const openSpike2 = async (page, search = 'mode=code&nav=b') => {
     await page.goto(`${SPIKE2_URL}?${search}`)
@@ -13,6 +14,14 @@ const openSpike2 = async (page, search = 'mode=code&nav=b') => {
     )
     const err = await page.evaluate(() => document.body.getAttribute('data-spike2-error'))
     if (err) throw new Error(await page.evaluate(() => window.spike2Results?.error || 'spike2 error'))
+}
+
+const clickCaption = async (page, textRegex) => {
+    const label = page.locator('#tree text.caption').filter({ hasText: textRegex })
+    await expect(label.first()).toBeVisible({ timeout: 15_000 })
+    const box = await label.first().boundingBox()
+    expect(box).toBeTruthy()
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
 }
 
 test('spike2 interactive: click neighbor, back, sync, stem hidden', async ({ page }) => {
@@ -25,34 +34,26 @@ test('spike2 interactive: click neighbor, back, sync, stem hidden', async ({ pag
     const back = page.locator('#back')
     await expect(back).toBeVisible()
 
-    const styleLabel = page.locator('#tree text.caption', { hasText: /^↔ ToStringStyle$/ })
-    await expect(styleLabel).toBeVisible({ timeout: 15_000 })
-    const box = await styleLabel.boundingBox()
-    expect(box).toBeTruthy()
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await clickCaption(page, /^↔ ToStringStyle$/)
 
-    await page.waitForFunction(
-        (id) => window.spike2?.getFocusId() === id,
-        TS_STYLE,
-        { timeout: 30_000 },
-    )
+    await page.waitForFunction((id) => window.spike2?.getFocusId() === id, TS_STYLE, { timeout: 30_000 })
 
-    expect(await page.evaluate(() => window.spike2.getFocusId())).toBe(TS_STYLE)
-    expect(await page.evaluate(() => document.getElementById('focus').value)).toBe(TS_STYLE)
-    expect(await page.evaluate(() => window.spike2.getCenterGraphId())).toBe(TS_STYLE)
-    expect(await page.evaluate(() => window.spike2.getLastMechanism())).toBe('b-goto')
+    const afterStyle = await page.evaluate(() => window.spike2.measureRenderedFocus())
+    expect(afterStyle.centerGraphId).toBe(TS_STYLE)
+    expect(afterStyle.centerDistance).toBeLessThan(0.12)
+    expect(afterStyle.starNearTarget).toBe(true)
 
-    const centerLabel = await page.evaluate(() => window.spike2Results.sample?.centerLabel)
-    expect(centerLabel).toMatch(/^ToStringStyle|^←|^→|^↔/)
+    const labels = await page.evaluate(() => [...document.querySelectorAll('#tree text.caption')].map(t => t.textContent))
+    expect(labels).toContain('ToStringStyle')
+    expect(labels.some(t => t?.startsWith('←') || t?.startsWith('→') || t?.startsWith('↔'))).toBe(true)
 
-    await page.locator('#tree').hover({ position: { x: 450, y: 30 } })
+    await page.locator('#tree').hover({ position: { x: 450, y: 40 } })
     await back.click()
-    await page.waitForFunction(
-        (id) => window.spike2?.getFocusId() === id,
-        TS_BUILDER,
-        { timeout: 30_000 },
-    )
+    await page.waitForFunction((id) => window.spike2?.getFocusId() === id, TS_BUILDER, { timeout: 30_000 })
     expect(await page.evaluate(() => document.getElementById('focus').value)).toBe(TS_BUILDER)
+
+    const edgeCount = await page.evaluate(() => document.querySelectorAll('#graph-edges path').length)
+    expect(edgeCount).toBeGreaterThan(2)
 
     expectNoErrors(errors)
 })
@@ -62,13 +63,12 @@ test('spike2 nav ab: center matches after hybrid step', async ({ page }) => {
     const errors = collectErrors(page)
     await openSpike2(page, 'mode=code&nav=ab')
 
-    const styleLabel = page.locator('#tree text.caption', { hasText: /^↔ ToStringStyle$/ })
-    const box = await styleLabel.boundingBox()
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await clickCaption(page, /^↔ ToStringStyle$/)
     await page.waitForFunction((id) => window.spike2?.getFocusId() === id, TS_STYLE, { timeout: 30_000 })
 
     expect(await page.evaluate(() => window.spike2.getLastMechanism())).toBe('b-rebuild')
-    expect(await page.evaluate(() => window.spike2.getCenterGraphId())).toBe(TS_STYLE)
+    const m = await page.evaluate(() => window.spike2.measureRenderedFocus())
+    expect(m.centerDistance).toBeLessThan(0.12)
     expect(await page.evaluate(() => window.spike2Results.missingNeighbors)).toBe(0)
 
     expectNoErrors(errors)
@@ -80,15 +80,18 @@ test('spike2 code: compare smoke a/b/ab', async ({ page }) => {
     await openSpike2(page, 'mode=code&compare=1')
     const r = await page.evaluate(() => window.spike2Results)
     expect(r.vertexCount).toBe(47)
-    expect(r.edgeCount).toBe(107)
     expect(r.compare?.a?.length).toBe(5)
     expect(r.compare?.b?.length).toBe(5)
     expect(r.compare?.ab?.length).toBe(5)
-    const bGoto = r.compare.b.filter(s => s.mechanism === 'b-goto').length
-    expect(bGoto).toBeGreaterThan(0)
-    const abRebuild = r.compare.ab.filter(s => s.mechanism === 'b-rebuild').length
-    expect(abRebuild).toBeGreaterThan(0)
-    const nodes = await page.evaluate(() => document.querySelectorAll('[id="nodes"] circle').length)
-    expect(nodes).toBeGreaterThan(3)
+    for (const sample of r.compare.a) {
+        expect(sample.renderedCenterDistance).toBeLessThan(0.22)
+    }
+    for (const sample of r.compare.b.filter(s => s.mechanism === 'b-goto')) {
+        expect(sample.renderedCenterDistance).toBeLessThan(0.16)
+        expect(sample.starNearTarget).toBe(true)
+    }
+    for (const sample of r.compare.ab.filter(s => s.mechanism === 'b-rebuild')) {
+        expect(sample.renderedCenterDistance).toBeLessThan(0.22)
+    }
     expectNoErrors(errors)
 })

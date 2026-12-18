@@ -8,6 +8,7 @@ import {
     type NavMode,
     visibleGraphIds,
     centerGraphId,
+    measureRenderedFocus,
 } from './focus-semantics.js'
 
 export interface CodeAppOptions {
@@ -51,25 +52,22 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
     }
     refreshMissing(start)
 
+    /** Single navigation entry — used by UI clicks, dropdown, back, and compare. */
+    const runNavStep = async (id: string, mode: NavMode): Promise<NavStepResult> => {
+        if (mode === 'a') return bundle.reloadFocusA(id)
+        if (mode === 'ab') return bundle.gotoHybridAb(id)
+        return bundle.gotoPureB(id)
+    }
+
     const navigate = async (id: string, pushHistory = true): Promise<NavigateResult | null> => {
         if (!graph.vertices.some(v => v.id === id)) return null
         const prev = state.focusId
-        let step: NavStepResult
-
-        if (state.navMode === 'a') {
-            step = await bundle.reloadFocusA(id)
-        } else if (state.navMode === 'ab') {
-            step = await bundle.gotoHybridAb(id)
-        } else {
-            step = await bundle.gotoPureB(id)
-        }
-
+        const step = await runNavStep(id, state.navMode)
         state.focusId = id
         state.lastMechanism = step.mechanism
         const missingNeighbors = refreshMissing(id)
         if (pushHistory && state.history[state.history.length - 1] !== id) state.history.push(id)
         bundle.syncGraphEdges()
-
         return { ...step, prev, next: id, missingNeighbors }
     }
 
@@ -86,16 +84,16 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         const steps = seq.slice(1)
 
         async function resetStart() {
-            await bundle.reloadFocusA(seq[0])
+            const step = await bundle.reloadFocusA(seq[0])
             state.focusId = seq[0]
             state.history = [seq[0]]
+            state.lastMechanism = step.mechanism
             refreshMissing(seq[0])
         }
 
         const runMode = async (mode: NavMode) => {
-            state.navMode = mode
             await resetStart()
-            return runCompareSequence(bundle, graph, bundle.ht, steps, mode, seq[0])
+            return runCompareSequence((targetId) => runNavStep(targetId, mode), bundle.ht, graph, opts.parent, steps, mode, seq[0])
         }
 
         compare = {
@@ -111,9 +109,11 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         bundle,
         navigate,
         back,
+        runNavStep,
         refreshMissing,
         measureView: () => measureView(bundle.ht),
         getCenterGraphId: () => centerGraphId(bundle.ht),
+        measureRenderedFocus: (targetId: string) => measureRenderedFocus(bundle.ht, opts.parent, targetId),
         compare,
     }
 }

@@ -1,7 +1,7 @@
 import { createCodeHypertree } from './code-hypertree.js';
 import { COMPARE_SEQUENCE, loadJavaGraph } from './load-java-graph.js';
 import { measureView, runCompareSequence } from './nav-compare.js';
-import { countMissingNeighbors, visibleGraphIds, centerGraphId, } from './focus-semantics.js';
+import { countMissingNeighbors, visibleGraphIds, centerGraphId, measureRenderedFocus, } from './focus-semantics.js';
 export async function initCodeApp(hyt, opts) {
     const graph = opts.graph ?? await loadJavaGraph();
     const start = opts.startFocus || 'org.apache.commons.lang3.builder.ToStringBuilder';
@@ -19,20 +19,19 @@ export async function initCodeApp(hyt, opts) {
         return state.missingNeighbors;
     };
     refreshMissing(start);
+    /** Single navigation entry — used by UI clicks, dropdown, back, and compare. */
+    const runNavStep = async (id, mode) => {
+        if (mode === 'a')
+            return bundle.reloadFocusA(id);
+        if (mode === 'ab')
+            return bundle.gotoHybridAb(id);
+        return bundle.gotoPureB(id);
+    };
     const navigate = async (id, pushHistory = true) => {
         if (!graph.vertices.some(v => v.id === id))
             return null;
         const prev = state.focusId;
-        let step;
-        if (state.navMode === 'a') {
-            step = await bundle.reloadFocusA(id);
-        }
-        else if (state.navMode === 'ab') {
-            step = await bundle.gotoHybridAb(id);
-        }
-        else {
-            step = await bundle.gotoPureB(id);
-        }
+        const step = await runNavStep(id, state.navMode);
         state.focusId = id;
         state.lastMechanism = step.mechanism;
         const missingNeighbors = refreshMissing(id);
@@ -53,15 +52,15 @@ export async function initCodeApp(hyt, opts) {
         const seq = [...COMPARE_SEQUENCE];
         const steps = seq.slice(1);
         async function resetStart() {
-            await bundle.reloadFocusA(seq[0]);
+            const step = await bundle.reloadFocusA(seq[0]);
             state.focusId = seq[0];
             state.history = [seq[0]];
+            state.lastMechanism = step.mechanism;
             refreshMissing(seq[0]);
         }
         const runMode = async (mode) => {
-            state.navMode = mode;
             await resetStart();
-            return runCompareSequence(bundle, graph, bundle.ht, steps, mode, seq[0]);
+            return runCompareSequence((targetId) => runNavStep(targetId, mode), bundle.ht, graph, opts.parent, steps, mode, seq[0]);
         };
         compare = {
             a: await runMode('a'),
@@ -75,9 +74,11 @@ export async function initCodeApp(hyt, opts) {
         bundle,
         navigate,
         back,
+        runNavStep,
         refreshMissing,
         measureView: () => measureView(bundle.ht),
         getCenterGraphId: () => centerGraphId(bundle.ht),
+        measureRenderedFocus: (targetId) => measureRenderedFocus(bundle.ht, opts.parent, targetId),
         compare,
     };
 }

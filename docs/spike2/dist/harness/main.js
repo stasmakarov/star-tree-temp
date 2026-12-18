@@ -93,6 +93,7 @@ async function main() {
             getLastMechanism: () => app.state.lastMechanism,
             getCenterGraphId: () => app.getCenterGraphId(),
             getMissingNeighbors: () => app.state.missingNeighbors,
+            measureRenderedFocus: (id) => app.measureRenderedFocus(id ?? app.state.focusId),
             navigate: navigateWrap,
             back: backWrap,
         };

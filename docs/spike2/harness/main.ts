@@ -11,6 +11,7 @@ declare global {
             getLastMechanism: () => string | null
             getCenterGraphId: () => string | null
             getMissingNeighbors: () => number
+            measureRenderedFocus: (id?: string) => import('../lib/focus-semantics.js').RenderedFocusCheck
             navigate: (id: string) => Promise<NavigateResult | null>
             back: () => Promise<NavigateResult | null>
         }
@@ -118,6 +119,7 @@ async function main() {
             getLastMechanism: () => app.state.lastMechanism,
             getCenterGraphId: () => app.getCenterGraphId(),
             getMissingNeighbors: () => app.state.missingNeighbors,
+            measureRenderedFocus: (id?: string) => app.measureRenderedFocus(id ?? app.state.focusId),
             navigate: navigateWrap,
             back: backWrap,
         }

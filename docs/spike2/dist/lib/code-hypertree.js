@@ -1,11 +1,20 @@
 import { projectCodeFocus, edgesForProjection, edgeRoleRelativeToFocus } from '../graph/code-focus-projection.js';
-import { createGraphEdgeLayer, ensureGraphEdgeMarker } from '@spike/graph-edge-layer';
-import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, } from './focus-semantics.js';
+import { createGraphEdgeLayer } from '@spike/graph-edge-layer';
+import { ensureSpike2EdgeMarkers } from './graph-edge-markers.js';
+import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, } from './focus-semantics.js';
 const ROLE_STROKE = {
     outgoing: '#2a9d8f',
     incoming: '#e76f51',
     internal: '#888888',
 };
+function stepResult(mechanism, ms, ht, treeParent, targetId) {
+    return {
+        mechanism,
+        ms,
+        centerMatchesTarget: verifyCenterOnTarget(ht, targetId),
+        renderedCenterDistance: renderedCenterDistance(ht, treeParent, targetId),
+    };
+}
 export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeClick) {
     let currentFocus = focusId;
     let nodeClickHandler = onNodeClick;
@@ -25,11 +34,21 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         strokeWidth: (edge) => {
             const fromId = edge.source?.data?.data?.graphId || '';
             const toId = edge.target?.data?.data?.graphId || '';
-            return edgeRoleRelativeToFocus(currentFocus, fromId, toId) === 'internal' ? 0.003 : 0.005;
+            return edgeRoleRelativeToFocus(currentFocus, fromId, toId) === 'internal' ? 0.004 : 0.007;
         },
     };
     const layer = createGraphEdgeLayer(edgeState);
-    const stack = hyt.defaultLayers().slice().filter(s => !(typeof s === 'object' && s && s.name === 'stem-arc'));
+    const stack = hyt.defaultLayers().slice()
+        .filter(s => !(typeof s === 'object' && s && s.name === 'stem-arc'))
+        .map(s => {
+        if (typeof s === 'object' && s && s.name === 'center-node') {
+            return {
+                ...s,
+                options: { ...s.options, hidden: false, hideOnDrag: false },
+            };
+        }
+        return s;
+    });
     const linkIdx = stack.findIndex(s => typeof s === 'object' && s && s.name === 'link-arcs');
     stack.splice(linkIdx >= 0 ? linkIdx + 1 : stack.length, 0, (ctx) => {
         layer.bindView(ctx);
@@ -44,14 +63,15 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
     };
     const makeModel = (fid) => ({
         view: { renderer: 'svg' },
-        navigation: { start: { type: 'fit' } },
+        navigation: { start: { type: 'fit' }, origin: 'center' },
         interaction: {
             click: {
                 action: 'none',
                 onClick: (node) => {
                     const id = graphIdOf(node);
-                    if (id && nodeClickHandler)
-                        nodeClickHandler(id);
+                    if (!id || !nodeClickHandler)
+                        return;
+                    void Promise.resolve().then(() => nodeClickHandler(id));
                 },
             },
         },
@@ -75,7 +95,7 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
     await ht.initPromise;
     const svg = parent.querySelector('svg');
     if (svg)
-        ensureGraphEdgeMarker(svg);
+        ensureSpike2EdgeMarkers(svg);
     const nodeByGraphId = (id) => {
         if (!ht.data)
             return null;
@@ -89,77 +109,91 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         return found;
     };
     edgeState.resolveNode = id => nodeByGraphId(id);
+    const flushView = () => {
+        ht.update?.transformation?.();
+        ht.unitdisk?.frame?.();
+    };
     const syncGraphEdges = () => {
-        ht.unitdisk?.frame?.('transform');
+        flushView();
         layer.update.data();
         layer.update.transformation();
+        layer.update.style();
     };
+    const afterPointerFrame = () => {
+        requestAnimationFrame(() => {
+            syncGraphEdges();
+        });
+    };
+    parent.addEventListener('pointerup', afterPointerFrame);
+    parent.addEventListener('pointerleave', afterPointerFrame);
     syncGraphEdges();
     const reloadFocusA = async (fid) => {
         currentFocus = fid;
         const t0 = performance.now();
+        ht.api.clearSelection();
         await ht.api.setModel(makeModel(fid));
         ht.update?.data?.();
         syncGraphEdges();
         await waitHypertreeIdle(ht);
-        const ms = performance.now() - t0;
-        return {
-            mechanism: 'a',
-            ms,
-            centerMatchesTarget: verifyCenterOnTarget(ht, fid),
-        };
+        flushView();
+        await new Promise(r => setTimeout(r, 100));
+        flushView();
+        return stepResult('a', performance.now() - t0, ht, parent, fid);
     };
-    const runGotoSemantics = async (graphId) => {
+    const runGotoOnly = async (graphId) => {
         const n = nodeByGraphId(graphId);
         if (!n)
             throw new Error('node missing');
+        ht.api.clearSelection();
         await ht.api.gotoNode(n);
         await waitHypertreeIdle(ht);
+        flushView();
+    };
+    const applySemanticsAndSync = (graphId) => {
         currentFocus = graphId;
         applyFocusSemantics(ht, graph, graphId);
+        flushView();
         syncGraphEdges();
-        return { centerMatchesTarget: verifyCenterOnTarget(ht, graphId) };
+        requestAnimationFrame(() => syncGraphEdges());
     };
     const gotoPureB = async (graphId) => {
         const t0 = performance.now();
         const n = nodeByGraphId(graphId);
-        if (!n || graphId === currentFocus) {
-            if (!n) {
-                const r = await reloadFocusA(graphId);
-                return { ...r, mechanism: 'a-fallback', ms: performance.now() - t0 };
-            }
-            return { mechanism: 'b-goto', ms: 0, centerMatchesTarget: verifyCenterOnTarget(ht, graphId) };
+        if (!n) {
+            await reloadFocusA(graphId);
+            return { ...stepResult('a-fallback', performance.now() - t0, ht, parent, graphId), mechanism: 'a-fallback' };
         }
-        const { centerMatchesTarget } = await runGotoSemantics(graphId);
-        return { mechanism: 'b-goto', ms: performance.now() - t0, centerMatchesTarget };
+        if (graphId === currentFocus) {
+            return stepResult('b-goto', 0, ht, parent, graphId);
+        }
+        await runGotoOnly(graphId);
+        applySemanticsAndSync(graphId);
+        return stepResult('b-goto', performance.now() - t0, ht, parent, graphId);
     };
     const gotoHybridAb = async (graphId) => {
         const t0 = performance.now();
         const n = nodeByGraphId(graphId);
         if (!n) {
-            const r = await reloadFocusA(graphId);
-            return { ...r, mechanism: 'a-fallback', ms: performance.now() - t0 };
+            await reloadFocusA(graphId);
+            return { ...stepResult('a-fallback', performance.now() - t0, ht, parent, graphId), mechanism: 'a-fallback' };
         }
         if (graphId === currentFocus) {
-            return { mechanism: 'b-goto', ms: 0, centerMatchesTarget: verifyCenterOnTarget(ht, graphId) };
+            return stepResult('b-goto', 0, ht, parent, graphId);
         }
-        await ht.api.gotoNode(n);
-        await waitHypertreeIdle(ht);
+        await runGotoOnly(graphId);
+        ht.api.clearSelection();
         await ht.api.setModel(makeModel(graphId));
         currentFocus = graphId;
         ht.update?.data?.();
         syncGraphEdges();
         await waitHypertreeIdle(ht);
-        return {
-            mechanism: 'b-rebuild',
-            ms: performance.now() - t0,
-            centerMatchesTarget: verifyCenterOnTarget(ht, graphId),
-        };
+        return stepResult('b-rebuild', performance.now() - t0, ht, parent, graphId);
     };
     const setNodeClickHandler = (h) => { nodeClickHandler = h; };
     return {
         ht,
         graph,
+        parent,
         getFocusId: () => currentFocus,
         layer,
         reloadFocusA,
