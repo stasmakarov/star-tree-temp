@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { collectErrors, expectNoErrors } from './helpers.mjs'
+
+const OBS_PATH = join(process.cwd(), '..', 'docs', 'spike2', 'reports', 'observations.json')
 
 const SPIKE2_URL = 'http://localhost:4180/docs/spike2/harness/index.html'
 const TS_BUILDER = 'org.apache.commons.lang3.builder.ToStringBuilder'
@@ -74,15 +78,15 @@ test('spike2 nav ab: center matches after hybrid step', async ({ page }) => {
     expectNoErrors(errors)
 })
 
-test('spike2 code: compare smoke a/b/ab', async ({ page }) => {
-    test.setTimeout(300_000)
+test('spike2 code: compare smoke a/b/ab/c', async ({ page }) => {
+    test.setTimeout(400_000)
     const errors = collectErrors(page)
     await openSpike2(page, 'mode=code&compare=1')
     const r = await page.evaluate(() => window.spike2Results)
     expect(r.vertexCount).toBe(47)
-    expect(r.compare?.a?.length).toBe(5)
-    expect(r.compare?.b?.length).toBe(5)
-    expect(r.compare?.ab?.length).toBe(5)
+    for (const mode of ['a', 'b', 'ab', 'c']) {
+        expect(r.compare?.[mode]?.length).toBe(5)
+    }
     for (const sample of r.compare.a) {
         expect(sample.renderedCenterDistance).toBeLessThan(0.22)
     }
@@ -93,5 +97,34 @@ test('spike2 code: compare smoke a/b/ab', async ({ page }) => {
     for (const sample of r.compare.ab.filter(s => s.mechanism === 'b-rebuild')) {
         expect(sample.renderedCenterDistance).toBeLessThan(0.22)
     }
+    for (const sample of r.compare.c) {
+        expect(sample.renderedCenterDistance).toBeLessThan(0.25)
+    }
+    expect(r.compare.c.filter(s => s.rebuildReason).length).toBeLessThanOrEqual(4)
+
+    writeFileSync(OBS_PATH, JSON.stringify({
+        generatedAt: new Date().toISOString(),
+        vertexCount: r.vertexCount,
+        compare: r.compare,
+    }, null, 2))
+
+    expectNoErrors(errors)
+})
+
+test('spike2 nav c: context snapshot after chain clicks', async ({ page }) => {
+    test.setTimeout(180_000)
+    const errors = collectErrors(page)
+    await openSpike2(page, 'mode=code&nav=c')
+
+    await clickCaption(page, /^↔ ToStringStyle$/)
+    await page.waitForFunction((id) => window.spike2?.getFocusId() === id, TS_STYLE, { timeout: 30_000 })
+    const snap1 = await page.evaluate(() => window.spike2.getContextSnapshot())
+    expect(snap1.navMode).toBe('c')
+
+    const edges = await page.evaluate(() => document.querySelectorAll('#graph-edges path').length)
+    expect(edges).toBeGreaterThan(2)
+    expect(snap1.directNeighbors).toBeTruthy()
+    expect(snap1.rebuildCount).toBeLessThanOrEqual(3)
+
     expectNoErrors(errors)
 })

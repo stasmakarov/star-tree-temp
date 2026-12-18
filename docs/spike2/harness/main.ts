@@ -12,6 +12,7 @@ declare global {
             getCenterGraphId: () => string | null
             getMissingNeighbors: () => number
             measureRenderedFocus: (id?: string) => import('../lib/focus-semantics.js').RenderedFocusCheck
+            getContextSnapshot: () => ReturnType<Awaited<ReturnType<typeof initCodeApp>>['getContextSnapshot']>
             navigate: (id: string) => Promise<NavigateResult | null>
             back: () => Promise<NavigateResult | null>
         }
@@ -20,7 +21,7 @@ declare global {
 
 function parseNav(p: URLSearchParams): NavMode {
     const v = p.get('nav')
-    if (v === 'a' || v === 'ab' || v === 'b') return v
+    if (v === 'a' || v === 'ab' || v === 'b' || v === 'c') return v
     return 'b'
 }
 
@@ -69,14 +70,22 @@ async function main() {
     if (!parent) throw new Error('#tree missing')
 
     try {
-        const app = await initCodeApp(hyt, { parent, autorunCompare: autorun })
+        const app = await initCodeApp(hyt, {
+            parent,
+            autorunCompare: autorun,
+            startLayout: nav === 'c' && !autorun ? 'persistent' : 'hop',
+        })
         app.state.navMode = nav
 
         const navSel = document.getElementById('nav-mode') as HTMLSelectElement | null
         if (navSel) {
             navSel.value = nav
-            navSel.onchange = () => {
+            navSel.onchange = async () => {
                 app.state.navMode = navSel.value as NavMode
+                if (app.state.navMode === 'c') {
+                    await app.bundle.ensurePersistentLoaded()
+                    app.state.lastMechanism = 'c-goto'
+                }
                 app.refreshMissing(app.state.focusId)
                 syncChrome(app)
             }
@@ -120,6 +129,7 @@ async function main() {
             getCenterGraphId: () => app.getCenterGraphId(),
             getMissingNeighbors: () => app.state.missingNeighbors,
             measureRenderedFocus: (id?: string) => app.measureRenderedFocus(id ?? app.state.focusId),
+            getContextSnapshot: () => app.getContextSnapshot(),
             navigate: navigateWrap,
             back: backWrap,
         }

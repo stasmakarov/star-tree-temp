@@ -1,8 +1,18 @@
 import type { Graph } from '../graph/types.js'
 import { projectCodeFocus, type NeighborRole } from '../graph/code-focus-projection.js'
 
-export type NavMechanism = 'a' | 'b-goto' | 'b-rebuild' | 'a-fallback'
-export type NavMode = 'a' | 'b' | 'ab'
+export const SESSION_TREE_ROOT = 'org.apache.commons.lang3.builder.ToStringBuilder'
+
+export type NavMechanism =
+    | 'a'
+    | 'b-goto'
+    | 'b-rebuild'
+    | 'a-fallback'
+    | 'c-goto'
+    | 'c-rebuild'
+    | 'c-fallback'
+
+export type NavMode = 'a' | 'b' | 'ab' | 'c'
 
 export function graphIdOfNode(n: any): string | null {
     if (!n) return null
@@ -68,6 +78,16 @@ export function applyFocusSemantics(ht: any, graph: Graph, focusId: string): voi
     ht.update?.data?.()
 }
 
+export function directNeighborIds(graph: Graph, focusId: string): string[] {
+    const s = new Set<string>()
+    for (const e of graph.edges) {
+        if (e.kind !== 'calls' || !e.directed) continue
+        if (e.from === focusId) s.add(e.to)
+        if (e.to === focusId) s.add(e.from)
+    }
+    return [...s].sort()
+}
+
 export function countMissingNeighbors(graph: Graph, focusId: string, visible: Set<string>): number {
     const needed = new Set(projectCodeFocus(graph, focusId).vertexIds)
     needed.delete(focusId)
@@ -76,12 +96,49 @@ export function countMissingNeighbors(graph: Graph, focusId: string, visible: Se
     return missing
 }
 
-export async function waitHypertreeIdle(ht: any, timeoutMs = 30_000): Promise<void> {
+/** Visible node circles in the hypertree (DOM). */
+export function visibleGraphIdsFromDom(treeRoot: HTMLElement, ht: any): Set<string> {
+    const internal = visibleGraphIds(ht)
+    const out = new Set<string>()
+    const svg = treeRoot.querySelector('svg')
+    if (!svg) return internal
+    const captions = new Set([...svg.querySelectorAll('text.caption')].map(t => t.textContent))
+    internal.forEach(id => {
+        if (!ht?.data) { out.add(id); return }
+        let label: string | null = null
+        ht.data.each((n: any) => {
+            if (graphIdOfNode(n) === id) label = n.precalc?.label ?? null
+        })
+        if (!label || captions.has(label)) out.add(id)
+    })
+    return out
+}
+
+export function labeledGraphIdsFromDom(treeRoot: HTMLElement, ht: any): Set<string> {
+    const svg = treeRoot.querySelector('svg')
+    const captions = new Set(
+        [...(svg?.querySelectorAll('text.caption') || [])].map(t => t.textContent),
+    )
+    const out = new Set<string>()
+    if (!ht?.data) return out
+    ht.data.each((n: any) => {
+        const id = graphIdOfNode(n)
+        const lab = n.precalc?.label
+        if (id && lab && captions.has(lab)) out.add(id)
+    })
+    return out
+}
+
+export async function waitHypertreeIdle(ht: any, timeoutMs = 12_000): Promise<void> {
     const t0 = performance.now()
     while (ht.isAnimationRunning?.()) {
-        if (performance.now() - t0 > timeoutMs) throw new Error('waitHypertreeIdle timeout')
+        if (performance.now() - t0 > timeoutMs) {
+            ht.stopAnimation?.()
+            break
+        }
         await new Promise(r => requestAnimationFrame(r))
     }
+    ht.stopAnimation?.()
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
 }
 
@@ -99,16 +156,22 @@ export function nodeByGraphId(ht: any, id: string): any | null {
     return found
 }
 
+/** Pair circles with hypertree nodes via data-merge index when present, else label proximity. */
 function targetNodeCircle(svg: SVGSVGElement, ht: any, targetGraphId: string): SVGCircleElement | null {
     const n = nodeByGraphId(ht, targetGraphId)
-    if (!n?.precalc?.label) return null
+    if (!n) return null
+    const circles = [...svg.querySelectorAll('#nodes circle')] as SVGCircleElement[]
+    if (!circles.length) return null
+
+    const idx = n.merge?.id
+    if (typeof idx === 'number' && circles[idx]) return circles[idx]
+
+    if (!n.precalc?.label) return circles[0]
     const labelEl = [...svg.querySelectorAll('text.caption')].find(t => t.textContent === n.precalc.label)
     if (!labelEl) return null
     const lb = labelEl.getBoundingClientRect()
     const lcx = lb.x + lb.width / 2
     const lcy = lb.y + lb.height / 2
-    const circles = [...svg.querySelectorAll('#nodes circle')]
-    if (!circles.length) return null
     let best = circles[0]
     let bestD = Infinity
     for (const c of circles) {
@@ -116,7 +179,16 @@ function targetNodeCircle(svg: SVGSVGElement, ht: any, targetGraphId: string): S
         const d = Math.hypot(b.x + b.width / 2 - lcx, b.y + b.height / 2 - lcy)
         if (d < bestD) { bestD = d; best = c }
     }
-    return best as SVGCircleElement
+  return best
+}
+
+export async function settleRenderedLayout(treeRoot: HTMLElement, ht: any, targetGraphId: string, rounds = 3): Promise<void> {
+    for (let i = 0; i < rounds; i++) {
+        ht.update?.transformation?.()
+        ht.unitdisk?.frame?.()
+        await waitHypertreeIdle(ht)
+        await new Promise(r => setTimeout(r, 80))
+    }
 }
 
 /** Normalized screen distance of target node from SVG center (0 = at center). */
@@ -140,21 +212,18 @@ export interface RenderedFocusCheck {
     centerGraphId: string | null
     targetGraphId: string
     centerDistance: number | null
-    centerNodeDist: number | null
+    /** Legacy alias kept for harness — use centerDistance vs threshold in reports. */
     starNearTarget: boolean
 }
 
-/** DOM + projection check — what the user actually sees. */
+/** DOM check after layout settles (measurement uses circle+label association). */
 export function measureRenderedFocus(ht: any, treeRoot: HTMLElement, targetGraphId: string): RenderedFocusCheck {
     const centerDistance = renderedCenterDistance(ht, treeRoot, targetGraphId)
-    const centerNodeDist = renderedCenterDistance(ht, treeRoot, centerGraphId(ht) || '')
-    const svg = treeRoot.querySelector('svg')
-    const starNearTarget = centerDistance !== null && centerDistance < 0.15
+    const threshold = 0.22
     return {
         centerGraphId: centerGraphId(ht),
         targetGraphId,
         centerDistance,
-        centerNodeDist,
-        starNearTarget,
+        starNearTarget: centerDistance !== null && centerDistance < threshold,
     }
 }

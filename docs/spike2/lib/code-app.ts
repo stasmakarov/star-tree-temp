@@ -9,13 +9,23 @@ import {
     visibleGraphIds,
     centerGraphId,
     measureRenderedFocus,
+    labeledGraphIdsFromDom,
+    visibleGraphIdsFromDom,
 } from './focus-semantics.js'
+import {
+    analyzeDirectNeighbors,
+    captureContextSnapshot,
+    probeVisibilityRebuild,
+    RENDERED_CENTER_THRESHOLD,
+} from './context-metrics.js'
 
 export interface CodeAppOptions {
     parent: HTMLElement
     graph?: Graph
     startFocus?: string
     autorunCompare?: boolean
+    /** `persistent` for mode C harness (single mount with spanning tree). */
+    startLayout?: 'hop' | 'persistent'
 }
 
 export interface CodeAppState {
@@ -36,7 +46,9 @@ export interface NavigateResult extends NavStepResult {
 export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: CodeAppOptions) {
     const graph = opts.graph ?? await loadJavaGraph()
     const start = opts.startFocus || 'org.apache.commons.lang3.builder.ToStringBuilder'
-    const bundle = await createCodeHypertree(hyt, opts.parent, graph, start)
+    const bundle = await createCodeHypertree(hyt, opts.parent, graph, start, undefined, {
+        startLayout: opts.startLayout ?? 'hop',
+    })
     const state: CodeAppState = {
         bundle,
         focusId: start,
@@ -56,6 +68,7 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
     const runNavStep = async (id: string, mode: NavMode): Promise<NavStepResult> => {
         if (mode === 'a') return bundle.reloadFocusA(id)
         if (mode === 'ab') return bundle.gotoHybridAb(id)
+        if (mode === 'c') return bundle.gotoPersistentC(id)
         return bundle.gotoPureB(id)
     }
 
@@ -78,28 +91,45 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         return navigate(id, false)
     }
 
-    let compare: { a: unknown[], b: unknown[], ab: unknown[] } | null = null
+    let compare: { a: unknown[], b: unknown[], ab: unknown[], c: unknown[] } | null = null
     if (opts.autorunCompare) {
         const seq = [...COMPARE_SEQUENCE]
         const steps = seq.slice(1)
 
-        async function resetStart() {
-            const step = await bundle.reloadFocusA(seq[0])
-            state.focusId = seq[0]
-            state.history = [seq[0]]
-            state.lastMechanism = step.mechanism
+        async function resetStart(mode: NavMode) {
+            if (mode === 'c') {
+                await bundle.resetModeCForCompare(seq[0])
+                state.focusId = seq[0]
+                state.history = [seq[0]]
+                state.lastMechanism = 'c-goto'
+            } else {
+                const step = await bundle.reloadFocusA(seq[0])
+                state.focusId = seq[0]
+                state.history = [seq[0]]
+                state.lastMechanism = step.mechanism
+            }
             refreshMissing(seq[0])
         }
 
         const runMode = async (mode: NavMode) => {
-            await resetStart()
-            return runCompareSequence((targetId) => runNavStep(targetId, mode), bundle.ht, graph, opts.parent, steps, mode, seq[0])
+            await resetStart(mode)
+            return runCompareSequence(
+                (targetId) => runNavStep(targetId, mode),
+                bundle.ht,
+                graph,
+                opts.parent,
+                steps,
+                mode,
+                seq[0],
+                bundle,
+            )
         }
 
         compare = {
             a: await runMode('a'),
             b: await runMode('b'),
             ab: await runMode('ab'),
+            c: await runMode('c'),
         }
     }
 
@@ -114,6 +144,26 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         measureView: () => measureView(bundle.ht),
         getCenterGraphId: () => centerGraphId(bundle.ht),
         measureRenderedFocus: (targetId: string) => measureRenderedFocus(bundle.ht, opts.parent, targetId),
+        getContextSnapshot: () => {
+            const focusId = state.focusId
+            const snap = captureContextSnapshot(bundle.ht, opts.parent)
+            const visible = visibleGraphIdsFromDom(opts.parent, bundle.ht)
+            const labeled = labeledGraphIdsFromDom(opts.parent, bundle.ht)
+            const probe = probeVisibilityRebuild(graph, focusId, labeled, visible)
+            const directNeighbors = state.navMode === 'c'
+                ? analyzeDirectNeighbors(graph, focusId, bundle.ht, opts.parent, bundle.getPersistent())
+                : null
+            return {
+                navMode: state.navMode,
+                focusId,
+                mechanism: state.lastMechanism,
+                rebuildCount: bundle.getRebuildCount(),
+                renderedCenterThreshold: RENDERED_CENTER_THRESHOLD,
+                snapshot: snap,
+                wouldRebuildByVisibility: probe,
+                directNeighbors,
+            }
+        },
         compare,
     }
 }

@@ -89,3 +89,4 @@ test/playwright-report/
 # the development notes and the performance results: not versioned here (since
 # 2026-12-04; in our checkout docs/dev is a link to where they are kept)
 docs/dev
+test-results/

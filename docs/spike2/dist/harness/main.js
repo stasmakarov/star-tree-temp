@@ -2,7 +2,7 @@ import * as hyt from 'd3-hypertree';
 import { initCodeApp } from '../lib/code-app.js';
 function parseNav(p) {
     const v = p.get('nav');
-    if (v === 'a' || v === 'ab' || v === 'b')
+    if (v === 'a' || v === 'ab' || v === 'b' || v === 'c')
         return v;
     return 'b';
 }
@@ -48,13 +48,21 @@ async function main() {
     if (!parent)
         throw new Error('#tree missing');
     try {
-        const app = await initCodeApp(hyt, { parent, autorunCompare: autorun });
+        const app = await initCodeApp(hyt, {
+            parent,
+            autorunCompare: autorun,
+            startLayout: nav === 'c' && !autorun ? 'persistent' : 'hop',
+        });
         app.state.navMode = nav;
         const navSel = document.getElementById('nav-mode');
         if (navSel) {
             navSel.value = nav;
-            navSel.onchange = () => {
+            navSel.onchange = async () => {
                 app.state.navMode = navSel.value;
+                if (app.state.navMode === 'c') {
+                    await app.bundle.ensurePersistentLoaded();
+                    app.state.lastMechanism = 'c-goto';
+                }
                 app.refreshMissing(app.state.focusId);
                 syncChrome(app);
             };
@@ -94,6 +102,7 @@ async function main() {
             getCenterGraphId: () => app.getCenterGraphId(),
             getMissingNeighbors: () => app.state.missingNeighbors,
             measureRenderedFocus: (id) => app.measureRenderedFocus(id ?? app.state.focusId),
+            getContextSnapshot: () => app.getContextSnapshot(),
             navigate: navigateWrap,
             back: backWrap,
         };

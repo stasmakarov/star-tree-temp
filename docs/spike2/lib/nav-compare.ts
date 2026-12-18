@@ -1,12 +1,23 @@
 import type { Graph } from '../graph/types.js'
-import type { NavStepResult } from './code-hypertree.js'
+import type { CodeHypertreeBundle, NavStepResult } from './code-hypertree.js'
 import {
     countMissingNeighbors,
     type NavMechanism,
     type NavMode,
     visibleGraphIds,
     measureRenderedFocus,
+    labeledGraphIdsFromDom,
+    visibleGraphIdsFromDom,
 } from './focus-semantics.js'
+import {
+    analyzeDirectNeighbors,
+    captureContextSnapshot,
+    continuityBetween,
+    probeVisibilityRebuild,
+    RENDERED_CENTER_THRESHOLD,
+    type DirectNeighborSummary,
+    type VisibilityRebuildProbe,
+} from './context-metrics.js'
 
 export interface NavSample {
     step: string
@@ -21,9 +32,18 @@ export interface NavSample {
     centerGraphId: string | null
     centerMatchesTarget: boolean
     renderedCenterDistance: number | null
+    renderedCenterThreshold: number
     starNearTarget: boolean
     missingNeighbors: number
     centerLabel: string | null
+    rebuildReason?: string
+    visibleRetention: number | null
+    meanDisplacementPx: number | null
+    wouldRebuildByVisibility: boolean
+    neighborVisibleRatio: number
+    neighborLabeledRatio: number
+    directNeighbors: DirectNeighborSummary | null
+    rebuildCountAfterStep: number | null
 }
 
 export function measureView(ht: any) {
@@ -61,9 +81,11 @@ export async function runCompareSequence(
     sequence: string[],
     mode: NavMode,
     initialFocus: string,
+    bundle?: CodeHypertreeBundle,
 ): Promise<NavSample[]> {
     const samples: NavSample[] = []
     const svg = treeParent.querySelector('svg') as SVGSVGElement | null
+    let snapshotBefore = captureContextSnapshot(ht, treeParent)
 
     for (let i = 0; i < sequence.length; i++) {
         const step = sequence[i]
@@ -80,7 +102,17 @@ export async function runCompareSequence(
             ? jumpPx(centerBefore, after.centerPos, svg)
             : null
 
+        const visible = visibleGraphIdsFromDom(treeParent, ht)
+        const labeled = labeledGraphIdsFromDom(treeParent, ht)
         const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht))
+        const snapshotAfter = captureContextSnapshot(ht, treeParent)
+        const continuity = continuityBetween(snapshotBefore, snapshotAfter, treeParent)
+        const visibilityProbe: VisibilityRebuildProbe = probeVisibilityRebuild(graph, step, labeled, visible)
+
+        let directNeighbors: DirectNeighborSummary | null = null
+        if (mode === 'c' && bundle) {
+            directNeighbors = analyzeDirectNeighbors(graph, step, ht, treeParent, bundle.getPersistent())
+        }
 
         samples.push({
             step: `nav-${i}-${step}`,
@@ -95,10 +127,20 @@ export async function runCompareSequence(
             centerGraphId: after.centerGraphId,
             centerMatchesTarget: result.centerMatchesTarget === true,
             renderedCenterDistance: result.renderedCenterDistance,
+            renderedCenterThreshold: RENDERED_CENTER_THRESHOLD,
             starNearTarget: rendered.starNearTarget,
             missingNeighbors: missing,
             centerLabel: after.centerLabel,
+            rebuildReason: result.rebuildReason,
+            visibleRetention: continuity.visibleRetention,
+            meanDisplacementPx: continuity.meanDisplacementPx,
+            wouldRebuildByVisibility: visibilityProbe.wouldRebuildByVisibility,
+            neighborVisibleRatio: visibilityProbe.neighborVisibleRatio,
+            neighborLabeledRatio: visibilityProbe.neighborLabeledRatio,
+            directNeighbors,
+            rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
         })
+        snapshotBefore = snapshotAfter
     }
     return samples
 }

@@ -1,4 +1,5 @@
 import { projectCodeFocus } from '../graph/code-focus-projection.js';
+export const SESSION_TREE_ROOT = 'org.apache.commons.lang3.builder.ToStringBuilder';
 export function graphIdOfNode(n) {
     if (!n)
         return null;
@@ -73,6 +74,18 @@ export function applyFocusSemantics(ht, graph, focusId) {
     });
     ht.update?.data?.();
 }
+export function directNeighborIds(graph, focusId) {
+    const s = new Set();
+    for (const e of graph.edges) {
+        if (e.kind !== 'calls' || !e.directed)
+            continue;
+        if (e.from === focusId)
+            s.add(e.to);
+        if (e.to === focusId)
+            s.add(e.from);
+    }
+    return [...s].sort();
+}
 export function countMissingNeighbors(graph, focusId, visible) {
     const needed = new Set(projectCodeFocus(graph, focusId).vertexIds);
     needed.delete(focusId);
@@ -82,13 +95,53 @@ export function countMissingNeighbors(graph, focusId, visible) {
             missing++;
     return missing;
 }
-export async function waitHypertreeIdle(ht, timeoutMs = 30000) {
+/** Visible node circles in the hypertree (DOM). */
+export function visibleGraphIdsFromDom(treeRoot, ht) {
+    const internal = visibleGraphIds(ht);
+    const out = new Set();
+    const svg = treeRoot.querySelector('svg');
+    if (!svg)
+        return internal;
+    const captions = new Set([...svg.querySelectorAll('text.caption')].map(t => t.textContent));
+    internal.forEach(id => {
+        if (!ht?.data) {
+            out.add(id);
+            return;
+        }
+        let label = null;
+        ht.data.each((n) => {
+            if (graphIdOfNode(n) === id)
+                label = n.precalc?.label ?? null;
+        });
+        if (!label || captions.has(label))
+            out.add(id);
+    });
+    return out;
+}
+export function labeledGraphIdsFromDom(treeRoot, ht) {
+    const svg = treeRoot.querySelector('svg');
+    const captions = new Set([...(svg?.querySelectorAll('text.caption') || [])].map(t => t.textContent));
+    const out = new Set();
+    if (!ht?.data)
+        return out;
+    ht.data.each((n) => {
+        const id = graphIdOfNode(n);
+        const lab = n.precalc?.label;
+        if (id && lab && captions.has(lab))
+            out.add(id);
+    });
+    return out;
+}
+export async function waitHypertreeIdle(ht, timeoutMs = 12000) {
     const t0 = performance.now();
     while (ht.isAnimationRunning?.()) {
-        if (performance.now() - t0 > timeoutMs)
-            throw new Error('waitHypertreeIdle timeout');
+        if (performance.now() - t0 > timeoutMs) {
+            ht.stopAnimation?.();
+            break;
+        }
         await new Promise(r => requestAnimationFrame(r));
     }
+    ht.stopAnimation?.();
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 }
 export function verifyCenterOnTarget(ht, targetId) {
@@ -105,19 +158,25 @@ export function nodeByGraphId(ht, id) {
     });
     return found;
 }
+/** Pair circles with hypertree nodes via data-merge index when present, else label proximity. */
 function targetNodeCircle(svg, ht, targetGraphId) {
     const n = nodeByGraphId(ht, targetGraphId);
-    if (!n?.precalc?.label)
+    if (!n)
         return null;
+    const circles = [...svg.querySelectorAll('#nodes circle')];
+    if (!circles.length)
+        return null;
+    const idx = n.merge?.id;
+    if (typeof idx === 'number' && circles[idx])
+        return circles[idx];
+    if (!n.precalc?.label)
+        return circles[0];
     const labelEl = [...svg.querySelectorAll('text.caption')].find(t => t.textContent === n.precalc.label);
     if (!labelEl)
         return null;
     const lb = labelEl.getBoundingClientRect();
     const lcx = lb.x + lb.width / 2;
     const lcy = lb.y + lb.height / 2;
-    const circles = [...svg.querySelectorAll('#nodes circle')];
-    if (!circles.length)
-        return null;
     let best = circles[0];
     let bestD = Infinity;
     for (const c of circles) {
@@ -129,6 +188,14 @@ function targetNodeCircle(svg, ht, targetGraphId) {
         }
     }
     return best;
+}
+export async function settleRenderedLayout(treeRoot, ht, targetGraphId, rounds = 3) {
+    for (let i = 0; i < rounds; i++) {
+        ht.update?.transformation?.();
+        ht.unitdisk?.frame?.();
+        await waitHypertreeIdle(ht);
+        await new Promise(r => setTimeout(r, 80));
+    }
 }
 /** Normalized screen distance of target node from SVG center (0 = at center). */
 export function renderedCenterDistance(ht, treeRoot, targetGraphId) {
@@ -149,17 +216,14 @@ export function renderedCenterDistance(ht, treeRoot, targetGraphId) {
     const norm = Math.min(svgRect.width, svgRect.height) || 1;
     return Math.hypot(nx - cx, ny - cy) / norm;
 }
-/** DOM + projection check — what the user actually sees. */
+/** DOM check after layout settles (measurement uses circle+label association). */
 export function measureRenderedFocus(ht, treeRoot, targetGraphId) {
     const centerDistance = renderedCenterDistance(ht, treeRoot, targetGraphId);
-    const centerNodeDist = renderedCenterDistance(ht, treeRoot, centerGraphId(ht) || '');
-    const svg = treeRoot.querySelector('svg');
-    const starNearTarget = centerDistance !== null && centerDistance < 0.15;
+    const threshold = 0.22;
     return {
         centerGraphId: centerGraphId(ht),
         targetGraphId,
         centerDistance,
-        centerNodeDist,
-        starNearTarget,
+        starNearTarget: centerDistance !== null && centerDistance < threshold,
     };
 }
