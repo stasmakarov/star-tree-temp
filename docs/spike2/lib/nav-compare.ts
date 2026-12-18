@@ -1,23 +1,40 @@
+import type { Graph } from '../graph/types.js'
+import type { CodeHypertreeBundle } from './code-hypertree.js'
+import {
+    centerGraphId,
+    countMissingNeighbors,
+    type NavMechanism,
+    type NavMode,
+    visibleGraphIds,
+    graphIdOfNode,
+} from './focus-semantics.js'
+
 export interface NavSample {
     step: string
-    mode: 'a' | 'b' | 'a-fallback'
+    navMode: NavMode
+    mechanism: NavMechanism
     focusFrom: string
     focusTo: string
     ms: number
     visibleEdgePaths: number
     visibleLabels: number
     centerJumpPx: number | null
-    notes?: string
+    centerGraphId: string | null
+    centerMatchesTarget: boolean
+    missingNeighbors: number
+    centerLabel: string | null
 }
 
 export function measureView(ht: any) {
-    const cache = ht.unitdisk?.cache
+    const cache = ht.unitdisk?.cache ?? ht.state?.transformation?.cache
     const nodes = cache?.unculledNodes?.filter((n: any) => !n.isOut) || []
     const center = cache?.centerNode
     const labels = nodes.filter((n: any) => n.precalc?.label && n.flags).length
     const edges = document.querySelectorAll('#graph-edges path').length
     return {
         centerPos: center?.cache ? { x: center.cache.re, y: center.cache.im } : null,
+        centerGraphId: graphIdOfNode(center),
+        centerLabel: center?.precalc?.label ?? null,
         visibleEdgePaths: edges,
         visibleLabels: labels,
         visibleNodes: nodes.length,
@@ -32,16 +49,33 @@ export function jumpPx(before: { x: number, y: number } | null, after: { x: numb
     return Math.hypot((after.x - before.x) * scale, (after.y - before.y) * scale)
 }
 
+async function runStep(
+    bundle: CodeHypertreeBundle,
+    graph: Graph,
+    ht: any,
+    step: string,
+    mode: NavMode,
+): Promise<{ mechanism: NavMechanism, ms: number, centerMatchesTarget: boolean | null }> {
+    if (mode === 'a') {
+        const r = await bundle.reloadFocusA(step)
+        return r
+    }
+    if (mode === 'ab') {
+        return bundle.gotoHybridAb(step)
+    }
+    return bundle.gotoPureB(step)
+}
+
 export async function runCompareSequence(
-    bundle: { reloadFocusA: (id: string) => Promise<number>, gotoFocusB: (id: string) => Promise<{ mode: 'b' | 'a-fallback', ms: number }> },
+    bundle: CodeHypertreeBundle,
+    graph: Graph,
     ht: any,
     sequence: string[],
-    mode: 'a' | 'b',
+    mode: NavMode,
     initialFocus: string,
 ): Promise<NavSample[]> {
     const samples: NavSample[] = []
     const svg = document.querySelector('#tree svg') as SVGSVGElement | null
-    let lastCenter: { x: number, y: number } | null = null
 
     for (let i = 0; i < sequence.length; i++) {
         const step = sequence[i]
@@ -49,34 +83,31 @@ export async function runCompareSequence(
         const before = measureView(ht)
         const centerBefore = before.centerPos
 
-        let focusTo = step
-        let ms = 0
-        let used: NavSample['mode'] = mode
-        if (mode === 'a') {
-            ms = await bundle.reloadFocusA(step)
-        } else {
-            const r = await bundle.gotoFocusB(step)
-            ms = r.ms
-            used = r.mode === 'b' ? 'b' : 'a-fallback'
-        }
+        const { mechanism, ms, centerMatchesTarget } = await runStep(bundle, graph, ht, step, mode)
 
-        await new Promise(r => setTimeout(r, 400))
+        await new Promise(r => setTimeout(r, 200))
         const after = measureView(ht)
         const jump = centerBefore && after.centerPos
             ? jumpPx(centerBefore, after.centerPos, svg)
-            : jumpPx(lastCenter, after.centerPos, svg)
+            : null
+
+        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht))
 
         samples.push({
             step: `nav-${i}-${step}`,
-            mode: used,
+            navMode: mode,
+            mechanism,
             focusFrom,
-            focusTo,
+            focusTo: step,
             ms,
             visibleEdgePaths: after.visibleEdgePaths,
             visibleLabels: after.visibleLabels,
             centerJumpPx: jump,
+            centerGraphId: after.centerGraphId,
+            centerMatchesTarget: centerMatchesTarget === true,
+            missingNeighbors: missing,
+            centerLabel: after.centerLabel,
         })
-        lastCenter = after.centerPos
     }
     return samples
 }

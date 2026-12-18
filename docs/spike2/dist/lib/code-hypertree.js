@@ -1,5 +1,6 @@
 import { projectCodeFocus, edgesForProjection, edgeRoleRelativeToFocus } from '../graph/code-focus-projection.js';
 import { createGraphEdgeLayer, ensureGraphEdgeMarker } from '@spike/graph-edge-layer';
+import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, } from './focus-semantics.js';
 const ROLE_STROKE = {
     outgoing: '#2a9d8f',
     incoming: '#e76f51',
@@ -28,7 +29,7 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         },
     };
     const layer = createGraphEdgeLayer(edgeState);
-    const stack = hyt.defaultLayers().slice();
+    const stack = hyt.defaultLayers().slice().filter(s => !(typeof s === 'object' && s && s.name === 'stem-arc'));
     const linkIdx = stack.findIndex(s => typeof s === 'object' && s && s.name === 'link-arcs');
     stack.splice(linkIdx >= 0 ? linkIdx + 1 : stack.length, 0, (ctx) => {
         layer.bindView(ctx);
@@ -45,11 +46,13 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         view: { renderer: 'svg' },
         navigation: { start: { type: 'fit' } },
         interaction: {
-            click: { action: 'select' },
-            onClick: (node) => {
-                const id = graphIdOf(node);
-                if (id && nodeClickHandler)
-                    nodeClickHandler(id);
+            click: {
+                action: 'none',
+                onClick: (node) => {
+                    const id = graphIdOf(node);
+                    if (id && nodeClickHandler)
+                        nodeClickHandler(id);
+                },
             },
         },
         data: {
@@ -98,23 +101,72 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         await ht.api.setModel(makeModel(fid));
         ht.update?.data?.();
         syncGraphEdges();
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await waitHypertreeIdle(ht);
         const ms = performance.now() - t0;
-        return ms;
+        return {
+            mechanism: 'a',
+            ms,
+            centerMatchesTarget: verifyCenterOnTarget(ht, fid),
+        };
     };
-    const gotoFocusB = async (graphId) => {
+    const runGotoSemantics = async (graphId) => {
+        const n = nodeByGraphId(graphId);
+        if (!n)
+            throw new Error('node missing');
+        await ht.api.gotoNode(n);
+        await waitHypertreeIdle(ht);
+        currentFocus = graphId;
+        applyFocusSemantics(ht, graph, graphId);
+        syncGraphEdges();
+        return { centerMatchesTarget: verifyCenterOnTarget(ht, graphId) };
+    };
+    const gotoPureB = async (graphId) => {
         const t0 = performance.now();
         const n = nodeByGraphId(graphId);
-        const inProjection = !!n;
-        if (inProjection && graphId !== currentFocus) {
-            await ht.api.gotoNode(n);
-            currentFocus = graphId;
-            syncGraphEdges();
-            return { mode: 'b', ms: performance.now() - t0 };
+        if (!n || graphId === currentFocus) {
+            if (!n) {
+                const r = await reloadFocusA(graphId);
+                return { ...r, mechanism: 'a-fallback', ms: performance.now() - t0 };
+            }
+            return { mechanism: 'b-goto', ms: 0, centerMatchesTarget: verifyCenterOnTarget(ht, graphId) };
         }
-        await reloadFocusA(graphId);
-        return { mode: 'a-fallback', ms: performance.now() - t0 };
+        const { centerMatchesTarget } = await runGotoSemantics(graphId);
+        return { mechanism: 'b-goto', ms: performance.now() - t0, centerMatchesTarget };
+    };
+    const gotoHybridAb = async (graphId) => {
+        const t0 = performance.now();
+        const n = nodeByGraphId(graphId);
+        if (!n) {
+            const r = await reloadFocusA(graphId);
+            return { ...r, mechanism: 'a-fallback', ms: performance.now() - t0 };
+        }
+        if (graphId === currentFocus) {
+            return { mechanism: 'b-goto', ms: 0, centerMatchesTarget: verifyCenterOnTarget(ht, graphId) };
+        }
+        await ht.api.gotoNode(n);
+        await waitHypertreeIdle(ht);
+        await ht.api.setModel(makeModel(graphId));
+        currentFocus = graphId;
+        ht.update?.data?.();
+        syncGraphEdges();
+        await waitHypertreeIdle(ht);
+        return {
+            mechanism: 'b-rebuild',
+            ms: performance.now() - t0,
+            centerMatchesTarget: verifyCenterOnTarget(ht, graphId),
+        };
     };
     const setNodeClickHandler = (h) => { nodeClickHandler = h; };
-    return { ht, graph, focusId: currentFocus, layer, reloadFocusA, gotoFocusB, nodeByGraphId, syncGraphEdges, setNodeClickHandler };
+    return {
+        ht,
+        graph,
+        getFocusId: () => currentFocus,
+        layer,
+        reloadFocusA,
+        gotoPureB,
+        gotoHybridAb,
+        nodeByGraphId,
+        syncGraphEdges,
+        setNodeClickHandler,
+    };
 }

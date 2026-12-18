@@ -22,9 +22,10 @@ npm run spike:serve    # http://localhost:4180
 | Параметр | Значение |
 |----------|----------|
 | `mode=code` | обязателен |
-| `nav=a` | навигация через `setModel` (вариант A) |
-| `nav=b` | `gotoNode` без rebuild, fallback на A (вариант B) |
-| `compare=1` | автоматический прогон одной цепочки кликов для A и B |
+| `nav=a` | `setModel` rebuild на каждый шаг |
+| `nav=b` | `gotoNode` + пересчёт подписей/рёбер, без rebuild; `+N не показано` в шапке |
+| `nav=ab` | `gotoNode`, затем `setModel` (`b-rebuild`) |
+| `compare=1` | прогон цепочки для a, b и ab → `reports/observations.json` |
 
 ## Данные
 
