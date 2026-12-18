@@ -137,22 +137,64 @@ test('spike2 code: compare smoke a/b/ab/c', async ({ page }) => {
     for (const mode of ['a', 'b', 'ab', 'c']) {
         expect(r.compare?.[mode]?.length).toBe(5)
     }
-    for (const sample of r.compare.a) {
-        expect(sample.renderedCenterDistance).toBeLessThan(0.22)
-    }
-    for (const sample of r.compare.b.filter(s => s.mechanism === 'b-goto')) {
-        expect(sample.renderedCenterDistance).toBeLessThan(0.16)
-        expect(sample.starNearTarget).toBe(true)
-    }
-    for (const sample of r.compare.ab.filter(s => s.mechanism === 'b-rebuild')) {
-        expect(sample.renderedCenterDistance).toBeLessThan(0.22)
+    expect(r.navMode).toBe('c')
+    expect(r.focusId).toBe(r.centerGraphId)
+    expect(r.sample.visibleNodes).toBeGreaterThanOrEqual(30)
+
+    for (const sample of [...r.compare.a, ...r.compare.b, ...r.compare.ab, ...r.compare.c]) {
+        expect(sample.renderedCenterDistance).toBeLessThan(0.05)
     }
     for (const sample of r.compare.c.filter(s => s.mechanism === 'c-goto')) {
-        expect(sample.renderedCenterDistance).toBeLessThan(0.05)
-        expect(sample.gotoSettleMs).toBeLessThanOrEqual(480)
+        expect(sample.gotoSettleMs).toBeLessThanOrEqual(450)
     }
     expect(r.compare.c.filter(s => s.mechanism === 'c-rebuild').length).toBe(0)
 
+    expectNoErrors(errors)
+})
+
+const assertModeCTree = async (page) => {
+    const s = await page.evaluate(() => ({
+        nodes: window.spike2Results.sample.visibleNodes,
+        mechanism: window.spike2.getLastMechanism(),
+        rebuild: window.spike2.getContextSnapshot().rebuildCount,
+        focus: window.spike2.getFocusId(),
+        center: window.spike2.getCenterGraphId(),
+        nav: window.spike2Results.navMode,
+    }))
+    expect(s.nodes).toBeGreaterThanOrEqual(30)
+    expect(s.rebuild).toBe(0)
+    if (s.mechanism != null) expect(s.mechanism).toBe('c-goto')
+    expect(s.focus).toBe(s.center)
+    expect(s.nav).toBe('c')
+    return s
+}
+
+test('spike2 nav c: dropdown B to C loads spanning tree', async ({ page }) => {
+    test.setTimeout(60_000)
+    const errors = collectErrors(page)
+    await openSpike2(page, 'mode=code&nav=b')
+    expect(await page.evaluate(() => window.spike2Results.sample.visibleNodes)).toBeLessThan(20)
+    await page.selectOption('#nav-mode', 'c')
+    await page.waitForFunction(() => window.spike2Results.sample.visibleNodes >= 30, { timeout: 30_000 })
+    await assertModeCTree(page)
+    expectNoErrors(errors)
+})
+
+test('spike2 nav c: C A C round trip and deep clicks', async ({ page }) => {
+    test.setTimeout(120_000)
+    const errors = collectErrors(page)
+    await openSpike2(page, 'mode=code&nav=c')
+    await assertModeCTree(page)
+    await page.selectOption('#nav-mode', 'a')
+    await page.waitForFunction(() => window.spike2.getLastMechanism() === 'a')
+    await page.selectOption('#nav-mode', 'c')
+    await page.waitForFunction(() => window.spike2Results.sample.visibleNodes >= 30)
+    await assertModeCTree(page)
+    await clickGraphId(page, REFL)
+    await assertModeCTree(page)
+    await clickGraphId(page, EQUALS)
+    await assertModeCTree(page)
+    expect(await page.evaluate(() => document.getElementById('focus').value)).toBe(EQUALS)
     expectNoErrors(errors)
 })
 
@@ -172,7 +214,7 @@ test('spike2 nav c: context snapshot after chain clicks', async ({ page }) => {
         expect(mech).toBe('c-goto')
         expect(focus.center.centerDistance).toBeLessThan(0.05)
         const gotoSettleMs = await page.evaluate(() => window.spike2Results.lastGotoSettleMs)
-        expect(gotoSettleMs, `goto settle for ${target}`).toBeLessThanOrEqual(480)
+        expect(gotoSettleMs, `goto settle for ${target}`).toBeLessThanOrEqual(450)
         chainLog.push({ target, ...reached, gotoSettleMs, centerDistance: focus.center.centerDistance })
     }
     test.info().attach('mode-c-chain', { body: JSON.stringify(chainLog, null, 2), contentType: 'application/json' })

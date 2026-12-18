@@ -1,7 +1,7 @@
 import { createCodeHypertree } from './code-hypertree.js';
 import { COMPARE_SEQUENCE, loadJavaGraph } from './load-java-graph.js';
 import { measureView, runCompareSequence } from './nav-compare.js';
-import { countMissingNeighbors, visibleGraphIds, centerGraphId, measureRenderedFocus, labeledGraphIdsFromDom, visibleGraphIdsFromDom, } from './focus-semantics.js';
+import { countMissingNeighborsInView, centerGraphId, measureRenderedFocus, labeledGraphIdsFromDom, visibleGraphIdsFromDom, } from './focus-semantics.js';
 import { analyzeDirectNeighbors, captureContextSnapshot, probeVisibilityRebuild, RENDERED_CENTER_THRESHOLD, } from './context-metrics.js';
 export async function initCodeApp(hyt, opts) {
     const graph = opts.graph ?? await loadJavaGraph();
@@ -18,9 +18,10 @@ export async function initCodeApp(hyt, opts) {
         missingNeighbors: 0,
     };
     const refreshMissing = (focusId) => {
-        state.missingNeighbors = countMissingNeighbors(graph, focusId, visibleGraphIds(bundle.ht), state.navMode);
+        state.missingNeighbors = countMissingNeighborsInView(graph, focusId, opts.parent, bundle.ht, state.navMode);
         return state.missingNeighbors;
     };
+    const navStepFailed = (mechanism) => mechanism === 'c-fallback' || mechanism === 'a-fallback';
     refreshMissing(start);
     /** Single navigation entry — used by UI clicks, dropdown, back, and compare. */
     const runNavStep = async (id, mode) => {
@@ -53,7 +54,8 @@ export async function initCodeApp(hyt, opts) {
             return null;
         const prev = state.focusId;
         const step = await runNavStep(id, state.navMode);
-        state.focusId = id;
+        if (!navStepFailed(step.mechanism))
+            state.focusId = id;
         state.lastMechanism = step.mechanism;
         const missingNeighbors = refreshMissing(id);
         if (pushHistory && state.history[state.history.length - 1] !== id)
@@ -97,6 +99,14 @@ export async function initCodeApp(hyt, opts) {
             ab: await runMode('ab'),
             c: await runMode('c'),
         };
+        const lastC = compare.c[compare.c.length - 1];
+        const finalFocus = lastC?.focusTo ?? seq[0];
+        state.navMode = 'c';
+        await bundle.resetModeCForCompare(finalFocus);
+        state.focusId = finalFocus;
+        state.history = [finalFocus];
+        state.lastMechanism = 'c-goto';
+        refreshMissing(finalFocus);
     }
     return {
         graph,

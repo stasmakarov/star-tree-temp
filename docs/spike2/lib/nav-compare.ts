@@ -1,10 +1,9 @@
 import type { Graph } from '../graph/types.js'
 import type { CodeHypertreeBundle, NavStepResult } from './code-hypertree.js'
 import {
-    countMissingNeighbors,
+    countMissingNeighborsInView,
     type NavMechanism,
     type NavMode,
-    visibleGraphIds,
     measureRenderedFocus,
     labeledGraphIdsFromDom,
     visibleGraphIdsFromDom,
@@ -45,6 +44,7 @@ export interface NavSample {
     directNeighbors: DirectNeighborSummary | null
     rebuildCountAfterStep: number | null
     gotoSettleMs: number | null
+    unmeasurableCount: number | null
 }
 
 export function measureView(ht: any) {
@@ -105,7 +105,7 @@ export async function runCompareSequence(
 
         const visible = visibleGraphIdsFromDom(treeParent, ht)
         const labeled = labeledGraphIdsFromDom(treeParent, ht)
-        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht), mode)
+        const missing = countMissingNeighborsInView(graph, step, treeParent, ht, mode)
         const snapshotAfter = captureContextSnapshot(ht, treeParent)
         const continuity = continuityBetween(snapshotBefore, snapshotAfter)
         const visibilityProbe: VisibilityRebuildProbe = probeVisibilityRebuild(graph, step, labeled, visible)
@@ -141,6 +141,7 @@ export async function runCompareSequence(
             directNeighbors,
             rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
             gotoSettleMs: result.gotoSettleMs ?? null,
+            unmeasurableCount: continuity.unmeasurableCount,
         })
         snapshotBefore = snapshotAfter
     }

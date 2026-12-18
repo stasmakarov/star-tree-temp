@@ -49,6 +49,10 @@ function summarizeMode(samples) {
         gotoMax: goto.length ? Math.max(...goto) : null,
         retentionMean: retention.length ? retention.reduce((a, b) => a + b, 0) / retention.length : null,
         dispMean: disp.length ? disp.reduce((a, b) => a + b, 0) / disp.length : null,
+        unmeasMean: (() => {
+            const u = samples.map(s => s.unmeasurableCount).filter(v => v != null)
+            return u.length ? u.reduce((a, b) => a + b, 0) / u.length : null
+        })(),
         centerMean: center.length ? center.reduce((a, b) => a + b, 0) / center.length : null,
         centerMax: center.length ? Math.max(...center) : null,
         rebuildSteps,
@@ -63,8 +67,8 @@ const summaries = Object.fromEntries(modes.map(m => [m, summarizeMode(obs.compar
 
 const stepTable = (() => {
     const steps = obs.compare?.a?.map(s => s.focusTo) || []
-    let md = '| Класс | A ms | B | AB | C | C retention | C disp px | C goto ms | C соседи (дерево) | C соседи (cross) |\n'
-    md += '|-------|------|---|----|----|-------------|-----------|-----------|-------------------|------------------|\n'
+    let md = '| Класс | A ms | B | AB | C | C retention | C disp px | C unmeas | C goto ms | C соседи (дерево) | C соседи (cross) |\n'
+    md += '|-------|------|---|----|----|-------------|-----------|----------|-----------|-------------------|------------------|\n'
     for (let i = 0; i < steps.length; i++) {
         const id = steps[i]
         const a = obs.compare.a?.[i]
@@ -72,18 +76,18 @@ const stepTable = (() => {
         const ab = obs.compare.ab?.[i]
         const c = obs.compare.c?.[i]
         const dn = c?.directNeighbors
-        md += `| ${shortId(id)} | ${a ? Math.round(a.ms) : '—'} | ${b ? `${Math.round(b.ms)} ${b.mechanism}` : '—'} | ${ab ? `${Math.round(ab.ms)} ${ab.mechanism}` : '—'} | ${c ? `${Math.round(c.ms)} ${c.mechanism}` : '—'} | ${c?.visibleRetention?.toFixed(2) ?? '—'} | ${c?.meanDisplacementPx?.toFixed(1) ?? '—'} | ${c?.gotoSettleMs != null ? Math.round(c.gotoSettleMs) : '—'} | ${bucketFmt(dn?.tree)} | ${bucketFmt(dn?.crossLink)} |\n`
+        md += `| ${shortId(id)} | ${a ? Math.round(a.ms) : '—'} | ${b ? `${Math.round(b.ms)} ${b.mechanism}` : '—'} | ${ab ? `${Math.round(ab.ms)} ${ab.mechanism}` : '—'} | ${c ? `${Math.round(c.ms)} ${c.mechanism}` : '—'} | ${c?.visibleRetention?.toFixed(2) ?? '—'} | ${c?.meanDisplacementPx?.toFixed(1) ?? '—'} | ${c?.unmeasurableCount ?? '—'} | ${c?.gotoSettleMs != null ? Math.round(c.gotoSettleMs) : '—'} | ${bucketFmt(dn?.tree)} | ${bucketFmt(dn?.crossLink)} |\n`
     }
     return md
 })()
 
-const aggregateTable = `| Режим | Сред. ms | Сред. goto settle ms | Сред. retention | Сред. displacement px | Сред./max center | wouldRebuildByVisibility шагов | rebuild шагов | C rebuildCount |
-|-------|----------|----------------------|-------------------|------------------------|------------------|-------------------------------|---------------|----------------|
+const aggregateTable = `| Режим | Сред. ms | Сред. goto settle ms | Сред. retention | Сред. displacement px | Сред. unmeas | Сред./max center | wouldRebuildByVisibility шагов | rebuild шагов | C rebuildCount |
+|-------|----------|----------------------|-------------------|------------------------|--------------|------------------|-------------------------------|---------------|----------------|
 ${modes.map(m => {
     const s = summaries[m]
-    if (!s) return `| ${m.toUpperCase()} | — | — | — | — | — | — | — | — |`
+    if (!s) return `| ${m.toUpperCase()} | — | — | — | — | — | — | — | — | — |`
     const center = s.centerMean != null ? `${s.centerMean.toFixed(3)} / ${s.centerMax?.toFixed(3)}` : '—'
-    return `| ${m.toUpperCase()} | ${s.msMean.toFixed(0)} | ${s.gotoMean != null ? `${s.gotoMean.toFixed(0)} (max ${Math.round(s.gotoMax)})` : '—'} | ${s.retentionMean?.toFixed(2) ?? '—'} | ${s.dispMean?.toFixed(1) ?? '—'} | ${center} | ${s.wouldRebuildByVisibilitySteps} | ${s.rebuildSteps} | ${m === 'c' ? s.lastRebuildCount ?? 0 : '—'} |`
+    return `| ${m.toUpperCase()} | ${s.msMean.toFixed(0)} | ${s.gotoMean != null ? `${s.gotoMean.toFixed(0)} (max ${Math.round(s.gotoMax)})` : '—'} | ${s.retentionMean?.toFixed(2) ?? '—'} | ${s.dispMean?.toFixed(1) ?? '—'} | ${s.unmeasMean != null ? s.unmeasMean.toFixed(1) : '—'} | ${center} | ${s.wouldRebuildByVisibilitySteps} | ${s.rebuildSteps} | ${m === 'c' ? s.lastRebuildCount ?? 0 : '—'} |`
 }).join('\n')}
 `
 

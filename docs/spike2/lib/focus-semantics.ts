@@ -90,6 +90,28 @@ export function directNeighborIds(graph: Graph, focusId: string): string[] {
     return [...s].sort()
 }
 
+/** Direct neighbor lacks both a visible caption and a rendered disk circle. */
+export function isNeighborShownInView(treeParent: HTMLElement, ht: any, neighborId: string): boolean {
+    return isCaptionVisible(treeParent, ht, neighborId) || isNodeDiskVisible(treeParent, ht, neighborId)
+}
+
+export function countMissingNeighborsInView(
+    graph: Graph,
+    focusId: string,
+    treeParent: HTMLElement,
+    ht: any,
+    mode: NavMode,
+): number {
+    if (mode === 'c' || mode === 'b') {
+        let missing = 0
+        for (const id of directNeighborIds(graph, focusId)) {
+            if (!isNeighborShownInView(treeParent, ht, id)) missing++
+        }
+        return missing
+    }
+    return countMissingNeighbors(graph, focusId, visibleGraphIdsFromDom(treeParent, ht), mode)
+}
+
 export function countMissingNeighbors(
     graph: Graph,
     focusId: string,
@@ -183,25 +205,11 @@ export function nodeCircleForGraphId(svg: SVGSVGElement, ht: any, targetGraphId:
     })
     if (byDatum) return byDatum
 
-    if (centerGraphId(ht) === targetGraphId) {
-        const rect = svg.getBoundingClientRect()
-        const cx = rect.x + rect.width / 2
-        const cy = rect.y + rect.height / 2
-        const norm = Math.min(rect.width, rect.height) || 1
-        let best = circles[0]
-        let bestD = Infinity
-        for (const c of circles) {
-            const b = c.getBoundingClientRect()
-            const d = Math.hypot(b.x + b.width / 2 - cx, b.y + b.height / 2 - cy) / norm
-            if (d < bestD) { bestD = d; best = c }
-        }
-        return best
-    }
-
     const mergeId = n.mergeId
     if (typeof mergeId === 'number') {
         const byMerge = circles.find(c => (c as any).__data__?.mergeId === mergeId)
         if (byMerge) return byMerge
+        if (mergeId >= 1 && mergeId <= circles.length) return circles[mergeId - 1]
     }
 
     if (!n.precalc?.label) return null

@@ -1,3 +1,5 @@
+/** Must match SESSION_TREE_ROOT in focus-semantics (canonical main weak component). */
+const MAIN_COMPONENT_CANONICAL_ROOT = 'org.apache.commons.lang3.builder.ToStringBuilder';
 function adjacency(graph) {
     const m = new Map();
     const add = (a, b, edgeId, directed, forward) => {
@@ -143,4 +145,11 @@ export function deterministicWeakComponentRoot(graph, targetId) {
     if (!ids.length)
         throw new Error(`vertex ${targetId} not in graph`);
     return ids[0];
+}
+/** Canonical BFS root for a target's weak component (main component → fixed session root). */
+export function canonicalSpanningTreeRoot(graph, targetId) {
+    const main = new Set(weakComponentVertexIds(graph, MAIN_COMPONENT_CANONICAL_ROOT));
+    if (main.has(targetId))
+        return MAIN_COMPONENT_CANONICAL_ROOT;
+    return deterministicWeakComponentRoot(graph, targetId);
 }

@@ -1,5 +1,5 @@
 import { projectCodeFocus, edgesForProjection, edgeRoleRelativeToFocus } from '../graph/code-focus-projection.js';
-import { buildPersistentSpanningTree, deterministicWeakComponentRoot, } from '../graph/persistent-spanning-projection.js';
+import { buildPersistentSpanningTree, canonicalSpanningTreeRoot, } from '../graph/persistent-spanning-projection.js';
 import { createGraphEdgeLayer } from '@spike/graph-edge-layer';
 import { ensureSpike2EdgeMarkers } from './graph-edge-markers.js';
 import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, settleRenderedLayout, SESSION_TREE_ROOT, } from './focus-semantics.js';
@@ -124,7 +124,7 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         view: { renderer: 'svg', transition: false },
         navigation: { start: { type: 'fit' }, origin: 'center' },
         interaction: {
-            animation: { duration: 380, far: 'geodesic', speed: null },
+            animation: { duration: 350, far: 'geodesic', speed: null },
             click: {
                 action: 'none',
                 onClick: (node) => {
@@ -154,6 +154,9 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         await waitHypertreeIdle(ht, 12000);
         syncGraphEdges();
     };
+    if (startLayout === 'hop') {
+        loadedVertexSet = new Set(projectCodeFocus(graph, focusId).vertexIds);
+    }
     let ht;
     const mountT0 = performance.now();
     if (startLayout === 'persistent') {
@@ -222,30 +225,48 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         ht.data?.each?.(() => { c++; });
         return c;
     };
+    const isPersistentModelLoaded = (expectedRootId) => {
+        if (edgeProjectionMode !== 'persistent')
+            return false;
+        const expected = buildPersistentSpanningTree(graph, expectedRootId);
+        if (persistent.treeRootId !== expectedRootId)
+            return false;
+        return countDataNodes() === expected.vertexIds.length;
+    };
     const reloadPersistentModel = async (rootId, reason, countRebuild = true) => {
         persistent = buildPersistentSpanningTree(graph, rootId);
         loadedVertexSet = new Set(persistent.vertexIds);
-        edgeProjectionMode = 'persistent';
+        edgeProjectionMode = 'focus-hop';
         await swapModel(makeModelPersistent());
         const nodes = countDataNodes();
-        if (nodes < 2) {
-            throw new Error(`[spike2 mode C] persistent load failed at ${rootId}: only ${nodes} data nodes`);
+        const expected = persistent.vertexIds.length;
+        if (nodes < 2 || nodes !== expected) {
+            throw new Error(`[spike2 mode C] persistent load failed at ${rootId}: ${nodes} nodes, expected ${expected}`);
         }
+        edgeProjectionMode = 'persistent';
         if (countRebuild)
             rebuildCount++;
         console.info('[spike2 mode C] rebuild', reason, 'treeRoot=', rootId, 'vertices=', persistent.vertexIds.length);
     };
-    const ensurePersistentLoaded = async () => {
-        if (edgeProjectionMode === 'persistent' && countDataNodes() >= 2)
+    const recenterOnGraphId = async (graphId, settleRounds = 1) => {
+        const n = nodeByGraphId(graphId);
+        if (!n)
             return;
-        if (initialMountMs === null) {
-            const t0 = performance.now();
-            await reloadPersistentModel(SESSION_TREE_ROOT, 'initial-persistent-load', false);
+        ht.api.clearSelection();
+        await ht.api.gotoNode(n);
+        await waitHypertreeIdle(ht);
+        applySemanticsAndSync(graphId);
+        await settleRenderedLayout(parent, ht, graphId, settleRounds);
+        flushView();
+    };
+    const ensurePersistentLoaded = async (rootId = SESSION_TREE_ROOT) => {
+        if (isPersistentModelLoaded(rootId))
+            return;
+        const t0 = performance.now();
+        await reloadPersistentModel(rootId, 'initial-persistent-load', false);
+        if (initialMountMs === null)
             initialMountMs = performance.now() - t0;
-        }
-        else {
-            await reloadPersistentModel(SESSION_TREE_ROOT, 'initial-persistent-load', false);
-        }
+        await recenterOnGraphId(currentFocus, 2);
     };
     const resetModeCForCompare = async (focusId) => {
         rebuildCount = 0;
@@ -266,8 +287,10 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         syncGraphEdges();
     };
     const reloadFocusA = async (fid) => {
-        edgeProjectionMode = 'focus-hop';
         currentFocus = fid;
+        const proj = projectCodeFocus(graph, fid);
+        loadedVertexSet = new Set(proj.vertexIds);
+        edgeProjectionMode = 'focus-hop';
         const t0 = performance.now();
         await swapModel(makeModelHop(fid));
         await settleRenderedLayout(parent, ht, fid, 2);
@@ -325,47 +348,7 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
         await settleRenderedLayout(parent, ht, graphId, 2);
         return stepResult('b-rebuild', performance.now() - t0, ht, parent, graphId);
     };
-    const gotoPersistentC = async (graphId) => {
-        const t0 = performance.now();
-        edgeProjectionMode = 'persistent';
-        if (!loadedVertexSet.has(graphId)) {
-            const treeRoot = deterministicWeakComponentRoot(graph, graphId);
-            console.info('[spike2 mode C] target outside loaded component; treeRoot=', treeRoot, 'target=', graphId);
-            await reloadPersistentModel(treeRoot, 'target-outside-component', true);
-            applySemanticsAndSync(graphId);
-            const gotoT0 = performance.now();
-            if (!(await runGotoOnly(graphId))) {
-                return stepResult('c-fallback', performance.now() - t0, ht, parent, graphId, {
-                    rebuildReason: 'goto-failed-after-outside-component-rebuild',
-                });
-            }
-            applySemanticsAndSync(graphId);
-            await settleRenderedLayout(parent, ht, graphId, 2);
-            const gotoSettleMs = performance.now() - gotoT0;
-            return stepResult('c-rebuild', performance.now() - t0, ht, parent, graphId, {
-                rebuildReason: 'target-outside-component',
-                gotoSettleMs,
-            });
-        }
-        await ensurePersistentLoaded();
-        const n = nodeByGraphId(graphId);
-        if (!n) {
-            return stepResult('c-fallback', performance.now() - t0, ht, parent, graphId, {
-                rebuildReason: 'node-missing-in-persistent-data',
-            });
-        }
-        if (graphId === currentFocus) {
-            return stepResult('c-goto', 0, ht, parent, graphId, { gotoSettleMs: 0 });
-        }
-        const gotoT0 = performance.now();
-        if (!(await runGotoOnly(graphId))) {
-            return stepResult('c-fallback', performance.now() - t0, ht, parent, graphId, {
-                rebuildReason: 'goto-failed',
-            });
-        }
-        applySemanticsAndSync(graphId);
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-        let gotoSettleMs = performance.now() - gotoT0;
+    const finishCenteringCheck = async (graphId, t0, gotoSettleMs) => {
         let dist = await measureCenter(graphId);
         if (dist !== null && dist > RENDERED_CENTER_THRESHOLD) {
             const retryT0 = performance.now();
@@ -389,6 +372,59 @@ export async function createCodeHypertree(hyt, parent, graph, focusId, onNodeCli
             });
         }
         return stepResult('c-goto', performance.now() - t0, ht, parent, graphId, { gotoSettleMs });
+    };
+    const gotoPersistentC = async (graphId) => {
+        const t0 = performance.now();
+        const requiredRoot = canonicalSpanningTreeRoot(graph, graphId);
+        if (!isPersistentModelLoaded(requiredRoot)) {
+            const outsideComponent = (edgeProjectionMode === 'persistent' && persistent.treeRootId !== requiredRoot)
+                || !loadedVertexSet.has(graphId);
+            const reason = outsideComponent ? 'target-outside-component' : 'initial-persistent-load';
+            const countRebuild = outsideComponent;
+            console.info('[spike2 mode C] load', reason, 'treeRoot=', requiredRoot, 'target=', graphId);
+            await reloadPersistentModel(requiredRoot, reason, countRebuild);
+            if (outsideComponent) {
+                const gotoT0 = performance.now();
+                if (!(await runGotoOnly(graphId))) {
+                    return stepResult('c-fallback', performance.now() - t0, ht, parent, graphId, {
+                        rebuildReason: 'goto-failed-after-outside-component-rebuild',
+                    });
+                }
+                applySemanticsAndSync(graphId);
+                await settleRenderedLayout(parent, ht, graphId, 2);
+                const gotoSettleMs = performance.now() - gotoT0;
+                return stepResult('c-rebuild', performance.now() - t0, ht, parent, graphId, {
+                    rebuildReason: 'target-outside-component',
+                    gotoSettleMs,
+                });
+            }
+        }
+        else {
+            await ensurePersistentLoaded(requiredRoot);
+        }
+        const n = nodeByGraphId(graphId);
+        if (!n) {
+            return stepResult('c-fallback', performance.now() - t0, ht, parent, graphId, {
+                rebuildReason: 'node-missing-in-persistent-data',
+            });
+        }
+        if (graphId === currentFocus) {
+            const gotoT0 = performance.now();
+            await runGotoOnly(graphId);
+            applySemanticsAndSync(graphId);
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            return finishCenteringCheck(graphId, t0, performance.now() - gotoT0);
+        }
+        const gotoT0 = performance.now();
+        if (!(await runGotoOnly(graphId))) {
+            return stepResult('c-fallback', performance.now() - t0, ht, parent, graphId, {
+                rebuildReason: 'goto-failed',
+            });
+        }
+        applySemanticsAndSync(graphId);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const gotoSettleMs = performance.now() - gotoT0;
+        return finishCenteringCheck(graphId, t0, gotoSettleMs);
     };
     const setNodeClickHandler = (h) => { nodeClickHandler = h; };
     return {

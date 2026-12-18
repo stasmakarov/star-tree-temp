@@ -1,4 +1,4 @@
-import { countMissingNeighbors, visibleGraphIds, measureRenderedFocus, labeledGraphIdsFromDom, visibleGraphIdsFromDom, } from './focus-semantics.js';
+import { countMissingNeighborsInView, measureRenderedFocus, labeledGraphIdsFromDom, visibleGraphIdsFromDom, } from './focus-semantics.js';
 import { analyzeDirectNeighbors, captureContextSnapshot, continuityBetween, probeVisibilityRebuild, RENDERED_CENTER_THRESHOLD, } from './context-metrics.js';
 export function measureView(ht) {
     const cache = ht.unitdisk?.cache ?? ht.state?.transformation?.cache;
@@ -44,7 +44,7 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
             : null;
         const visible = visibleGraphIdsFromDom(treeParent, ht);
         const labeled = labeledGraphIdsFromDom(treeParent, ht);
-        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht), mode);
+        const missing = countMissingNeighborsInView(graph, step, treeParent, ht, mode);
         const snapshotAfter = captureContextSnapshot(ht, treeParent);
         const continuity = continuityBetween(snapshotBefore, snapshotAfter);
         const visibilityProbe = probeVisibilityRebuild(graph, step, labeled, visible);
@@ -78,6 +78,7 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
             directNeighbors,
             rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
             gotoSettleMs: result.gotoSettleMs ?? null,
+            unmeasurableCount: continuity.unmeasurableCount,
         });
         snapshotBefore = snapshotAfter;
     }

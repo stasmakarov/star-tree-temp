@@ -57,10 +57,11 @@ async function main() {
             autorunCompare: autorun,
             startLayout: nav === 'c' && !autorun ? 'persistent' : 'hop',
         });
-        app.state.navMode = nav;
+        if (!autorun)
+            app.state.navMode = nav;
         const navSel = document.getElementById('nav-mode');
         if (navSel) {
-            navSel.value = nav;
+            navSel.value = app.state.navMode;
             navSel.onchange = async () => {
                 await app.switchNavMode(navSel.value);
                 syncChrome(app);

@@ -3,10 +3,9 @@ import { createCodeHypertree, type CodeHypertreeBundle, type NavStepResult } fro
 import { COMPARE_SEQUENCE, loadJavaGraph } from './load-java-graph.js'
 import { measureView, runCompareSequence } from './nav-compare.js'
 import {
-    countMissingNeighbors,
+    countMissingNeighborsInView,
     type NavMechanism,
     type NavMode,
-    visibleGraphIds,
     centerGraphId,
     measureRenderedFocus,
     labeledGraphIdsFromDom,
@@ -59,9 +58,14 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
     }
 
     const refreshMissing = (focusId: string) => {
-        state.missingNeighbors = countMissingNeighbors(graph, focusId, visibleGraphIds(bundle.ht), state.navMode)
+        state.missingNeighbors = countMissingNeighborsInView(
+            graph, focusId, opts.parent, bundle.ht, state.navMode,
+        )
         return state.missingNeighbors
     }
+
+    const navStepFailed = (mechanism: NavMechanism) =>
+        mechanism === 'c-fallback' || mechanism === 'a-fallback'
 
     refreshMissing(start)
 
@@ -92,7 +96,7 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         if (!graph.vertices.some(v => v.id === id)) return null
         const prev = state.focusId
         const step = await runNavStep(id, state.navMode)
-        state.focusId = id
+        if (!navStepFailed(step.mechanism)) state.focusId = id
         state.lastMechanism = step.mechanism
         const missingNeighbors = refreshMissing(id)
         if (pushHistory && state.history[state.history.length - 1] !== id) state.history.push(id)
@@ -147,6 +151,15 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
             ab: await runMode('ab'),
             c: await runMode('c'),
         }
+
+        const lastC = compare.c[compare.c.length - 1] as { focusTo: string } | undefined
+        const finalFocus = lastC?.focusTo ?? seq[0]
+        state.navMode = 'c'
+        await bundle.resetModeCForCompare(finalFocus)
+        state.focusId = finalFocus
+        state.history = [finalFocus]
+        state.lastMechanism = 'c-goto'
+        refreshMissing(finalFocus)
     }
 
     return {
