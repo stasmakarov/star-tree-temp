@@ -42,6 +42,7 @@
     "perf:scalability": "node test/perf/scalability.mjs",
     "perf:compare": "node test/perf/compare.mjs",
     "spike:build": "tsc -p docs/spike/tsconfig.json",
+    "spike2:build": "tsc -p docs/spike2/tsconfig.json",
     "spike:serve": "node test/serve.mjs 4180"
   },
   "dependencies": {

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FishEye Spike 2 — навигация по коду</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../../dist/d3-hypertree-light.css">
+    <style>
+        html, body { margin: 0; font-family: system-ui, sans-serif; background: #f6f6f8; }
+        header {
+            padding: 0.75rem 1rem;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            position: relative;
+            z-index: 30;
+        }
+        header label { font-size: 14px; }
+        #tree {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            contain: layout paint;
+            width: min(900px, 100vw);
+            height: min(900px, 70vh);
+            margin: 1rem auto;
+            background: #fff;
+        }
+        pre { max-width: 900px; margin: 1rem auto; padding: 1rem; background: #fff; overflow: auto; font-size: 12px; }
+        .legend { font-size: 13px; color: #444; }
+        .legend span { margin-right: 1rem; }
+        .out-edge { color: #2a9d8f; }
+        .in-edge { color: #e76f51; }
+        #mode-ran { font-weight: 600; font-size: 14px; padding: 0.15rem 0.5rem; background: #eef; border-radius: 4px; }
+        #missing-hint { font-size: 13px; color: #a40; }
+        #tree :is(#stem-path, #stem-link) { display: none !important; }
+        #tree #graph-edges path { stroke-width: 0.008 !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>Spike 2 code nav</strong>
+        <code>?mode=code&amp;nav=a|b|ab&amp;compare=1</code>
+        <label>Навигация
+            <select id="nav-mode">
+                <option value="b">B — gotoNode + семантика</option>
+                <option value="ab">AB — gotoNode, затем setModel</option>
+                <option value="a">A — setModel rebuild</option>
+            </select>
+        </label>
+        <span id="mode-ran" title="Последний механизм">—</span>
+        <span id="missing-hint"></span>
+        <label>Фокус
+            <select id="focus"></select>
+        </label>
+        <button type="button" id="back">Назад</button>
+        <span class="legend">
+            <span class="out-edge">■ исходящий вызов</span>
+            <span class="in-edge">■ входящий вызов</span>
+            <span>метки ← / → / ↔</span>
+        </span>
+    </header>
+    <div id="tree"></div>
+    <pre id="out">Running…</pre>
+    <script type="importmap">
+    {
+        "imports": {
+            "@spike/graph-edge-layer": "/docs/spike/dist/layers/graph-edge-layer.js",
+            "d3-hypertree": "/dist/d3-hypertree.mjs",
+            "d3-hypertree/meta": "/dist/d3-hypertree-meta.mjs",
+            "d3-hypertree/math": "/dist/d3-hypertree-math.mjs",
+            "d3": "/node_modules/d3/src/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="/docs/spike2/dist/harness/main.js"></script>
+</body>
+</html>
