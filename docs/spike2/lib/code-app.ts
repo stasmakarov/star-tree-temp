@@ -59,9 +59,10 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
     }
 
     const refreshMissing = (focusId: string) => {
-        state.missingNeighbors = countMissingNeighbors(graph, focusId, visibleGraphIds(bundle.ht))
+        state.missingNeighbors = countMissingNeighbors(graph, focusId, visibleGraphIds(bundle.ht), state.navMode)
         return state.missingNeighbors
     }
+
     refreshMissing(start)
 
     /** Single navigation entry — used by UI clicks, dropdown, back, and compare. */
@@ -70,6 +71,21 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
         if (mode === 'ab') return bundle.gotoHybridAb(id)
         if (mode === 'c') return bundle.gotoPersistentC(id)
         return bundle.gotoPureB(id)
+    }
+
+    const switchNavMode = async (mode: NavMode) => {
+        if (mode === state.navMode) return
+        const fid = state.focusId
+        state.navMode = mode
+        if (mode === 'c') {
+            const step = await runNavStep(fid, 'c')
+            state.lastMechanism = step.mechanism
+        } else {
+            const step = await bundle.reloadFocusA(fid)
+            state.lastMechanism = step.mechanism
+        }
+        refreshMissing(fid)
+        bundle.syncGraphEdges()
     }
 
     const navigate = async (id: string, pushHistory = true): Promise<NavigateResult | null> => {
@@ -165,5 +181,7 @@ export async function initCodeApp(hyt: typeof import('d3-hypertree'), opts: Code
             }
         },
         compare,
+        switchNavMode,
+        initialMountMs: () => bundle.getInitialMountMs(),
     }
 }

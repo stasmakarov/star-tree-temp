@@ -1,6 +1,8 @@
 import * as hyt from 'd3-hypertree'
 import { initCodeApp, type NavigateResult } from '../lib/code-app.js'
 import type { NavMode } from '../lib/focus-semantics.js'
+import { treePathToward } from '../graph/persistent-spanning-projection.js'
+import { isCaptionVisible, isNodeDiskVisible, nodeCircleForGraphId } from '../lib/focus-semantics.js'
 
 declare global {
     interface Window {
@@ -15,6 +17,11 @@ declare global {
             getContextSnapshot: () => ReturnType<Awaited<ReturnType<typeof initCodeApp>>['getContextSnapshot']>
             navigate: (id: string) => Promise<NavigateResult | null>
             back: () => Promise<NavigateResult | null>
+            treePathToward: (from: string, to: string) => string[]
+            isTargetVisible: (graphId: string) => boolean
+            captionForGraphId: (graphId: string) => string | null
+            diskClickTarget: (graphId: string) => { x: number, y: number } | null
+            isCaptionVisible: (graphId: string) => boolean
         }
     }
 }
@@ -40,7 +47,7 @@ function syncChrome(app: Awaited<ReturnType<typeof initCodeApp>>) {
     const miss = document.getElementById('missing-hint')
     if (miss) {
         const n = app.state.missingNeighbors
-        miss.textContent = (app.state.navMode === 'b' && n > 0) ? `+${n} не показано` : ''
+        miss.textContent = ((app.state.navMode === 'b' || app.state.navMode === 'c') && n > 0) ? `+${n} не показано` : ''
     }
 
     window.spike2Results = {
@@ -53,6 +60,7 @@ function syncChrome(app: Awaited<ReturnType<typeof initCodeApp>>) {
         centerGraphId: app.getCenterGraphId(),
         history: app.state.history,
         compare: app.compare,
+        modeCMountMs: app.initialMountMs(),
         sample: app.measureView(),
     }
     const out = document.getElementById('out')
@@ -66,8 +74,9 @@ async function main() {
         return
     }
 
-    const parent = document.getElementById('tree')
-    if (!parent) throw new Error('#tree missing')
+    const treeParent = document.getElementById('tree')
+    if (!treeParent) throw new Error('#tree missing')
+    const parent = treeParent
 
     try {
         const app = await initCodeApp(hyt, {
@@ -81,12 +90,7 @@ async function main() {
         if (navSel) {
             navSel.value = nav
             navSel.onchange = async () => {
-                app.state.navMode = navSel.value as NavMode
-                if (app.state.navMode === 'c') {
-                    await app.bundle.ensurePersistentLoaded()
-                    app.state.lastMechanism = 'c-goto'
-                }
-                app.refreshMissing(app.state.focusId)
+                await app.switchNavMode(navSel.value as NavMode)
                 syncChrome(app)
             }
         }
@@ -112,9 +116,14 @@ async function main() {
             syncChrome(app)
         })
 
+        let lastGotoSettleMs: number | null = null
         const navigateWrap = async (id: string) => {
             const r = await app.navigate(id)
+            if (r?.gotoSettleMs != null) lastGotoSettleMs = r.gotoSettleMs
             syncChrome(app)
+            if (lastGotoSettleMs != null) {
+                (window.spike2Results as Record<string, unknown>).lastGotoSettleMs = lastGotoSettleMs
+            }
             return r
         }
         const backWrap = async () => {
@@ -132,6 +141,23 @@ async function main() {
             getContextSnapshot: () => app.getContextSnapshot(),
             navigate: navigateWrap,
             back: backWrap,
+            treePathToward: (from: string, to: string) =>
+                treePathToward(app.bundle.getPersistent().parentMap, from, to),
+            isTargetVisible: (graphId: string) =>
+                isCaptionVisible(parent, app.bundle.ht, graphId) || isNodeDiskVisible(parent, app.bundle.ht, graphId),
+            captionForGraphId: (graphId: string) => {
+                const n = app.bundle.nodeByGraphId(graphId)
+                return (n?.precalc?.label as string | undefined) ?? null
+            },
+            diskClickTarget: (graphId: string) => {
+                const svg = parent.querySelector('svg') as SVGSVGElement | null
+                if (!svg) return null
+                const c = nodeCircleForGraphId(svg, app.bundle.ht, graphId)
+                if (!c) return null
+                const b = c.getBoundingClientRect()
+                return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+            },
+            isCaptionVisible: (graphId: string) => isCaptionVisible(parent, app.bundle.ht, graphId),
         }
 
         app.bundle.setNodeClickHandler(async (id) => {

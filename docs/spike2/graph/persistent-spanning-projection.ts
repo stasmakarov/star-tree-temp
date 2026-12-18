@@ -3,7 +3,6 @@ import type { Graph } from './types.js'
 export interface PersistentSpanningProjection {
     treeRootId: string
     d3Root: { name: string, data: Record<string, unknown>, children?: any[] }
-    d3HypertreeRoot: { name: string, data: Record<string, unknown>, children?: any[] }
     vertexIds: string[]
     treeEdgeIds: Set<string>
     parentMap: Map<string, string>
@@ -29,7 +28,7 @@ function adjacency(graph: Graph): Map<string, { neighbor: string, edgeId: string
 export function buildPersistentSpanningTree(graph: Graph, treeRootId: string): PersistentSpanningProjection {
     const notes: string[] = []
     const byId = new Map(graph.vertices.map(v => [v.id, v]))
-    if (!byId.has(treeRootId)) throw new Error(`tree root ${treeRootId} not in graph`)
+    if (!byId.has(treeRootId)) throw new Error(`tree vertex ${treeRootId} not in graph`)
 
     const adj = adjacency(graph)
     const parent = new Map<string, string>()
@@ -77,21 +76,9 @@ export function buildPersistentSpanningTree(graph: Graph, treeRootId: string): P
         }
     }
 
-    const d3Tree = build(treeRootId)
-    /** Shallow star for Hypertree: deep BFS trees block setModel/init on this spike graph (~36 nodes). */
-    const d3HypertreeRoot = {
-        name: treeRootId,
-        data: { graphId: treeRootId, label: byId.get(treeRootId)!.label },
-        children: [...parent.keys()].filter(id => id !== treeRootId).sort().map(id => ({
-            name: id,
-            data: { graphId: id, label: byId.get(id)!.label },
-        })),
-    }
-
     return {
         treeRootId,
-        d3Root: d3Tree,
-        d3HypertreeRoot,
+        d3Root: build(treeRootId),
         vertexIds: [...parent.keys()],
         treeEdgeIds,
         parentMap: parent,
@@ -102,4 +89,66 @@ export function buildPersistentSpanningTree(graph: Graph, treeRootId: string): P
 
 export function isTreeParentChild(parentMap: Map<string, string>, a: string, b: string): boolean {
     return parentMap.get(a) === b || parentMap.get(b) === a
+}
+
+/** BFS tree path from focus toward target (vertex ids along tree edges). */
+export function treePathToward(parentMap: Map<string, string>, focusId: string, targetId: string): string[] {
+    if (focusId === targetId) return [focusId]
+    const up = (id: string): string[] => {
+        const path: string[] = [id]
+        let cur = id
+        while (parentMap.get(cur)) {
+            cur = parentMap.get(cur)!
+            path.push(cur)
+        }
+        return path
+    }
+    const fromFocus = new Set(up(focusId))
+    const fromTarget = up(targetId)
+    let meet: string | null = null
+    for (const id of fromTarget) {
+        if (fromFocus.has(id)) { meet = id; break }
+    }
+    if (!meet) return []
+    const toLca: string[] = []
+    let c = focusId
+    while (c !== meet) {
+        toLca.push(c)
+        c = parentMap.get(c)!
+    }
+    const fromLca: string[] = []
+    c = targetId
+    while (c !== meet) {
+        fromLca.push(c)
+        c = parentMap.get(c)!
+    }
+    fromLca.reverse()
+    return [...toLca, meet, ...fromLca]
+}
+
+/** Undirected weak-component vertex ids containing `seed`. */
+export function weakComponentVertexIds(graph: Graph, seed: string): string[] {
+    const byId = new Set(graph.vertices.map(v => v.id))
+    if (!byId.has(seed)) return []
+    const adj = adjacency(graph)
+    const seen = new Set<string>()
+    const queue = [seed]
+    seen.add(seed)
+    while (queue.length) {
+        const u = queue.shift()!
+        for (const { neighbor } of adj.get(u) || []) {
+            if (!seen.has(neighbor)) {
+                seen.add(neighbor)
+                queue.push(neighbor)
+            }
+        }
+    }
+    return [...seen].sort()
+}
+
+/** Lexicographically smallest vertex id in the target's weak component (deterministic tree root). */
+export function deterministicWeakComponentRoot(graph: Graph, targetId: string): string {
+    const ids = weakComponentVertexIds(graph, targetId)
+    if (!ids.length) throw new Error(`vertex ${targetId} not in graph`)
+    return ids[0]
 }

@@ -1,6 +1,7 @@
 {
-  "generatedAt": "2026-12-18T13:23:23.637Z",
+  "generatedAt": "2026-12-18T14:56:09.529Z",
   "vertexCount": 47,
+  "modeCMountMs": 22.699999999254942,
   "compare": {
     "a": [
       {
@@ -9,24 +10,25 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 231.7999999988824,
+        "ms": 232.40000000037253,
         "visibleEdgePaths": 29,
         "visibleLabels": 10,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ToStringStyle",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ToStringStyle",
         "visibleRetention": 0.875,
-        "meanDisplacementPx": 0.12953375856082655,
+        "meanDisplacementPx": 71.57530480076599,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -34,24 +36,25 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 231.59999999962747,
+        "ms": 232.40000000037253,
         "visibleEdgePaths": 5,
         "visibleLabels": 3,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "centerMatchesTarget": true,
-        "renderedCenterDistance": 0.18719999034532955,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterDistance": 0,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "StandardToStringStyle",
         "visibleRetention": 0.3,
-        "meanDisplacementPx": 0.30237014111829646,
+        "meanDisplacementPx": 145.9970816215275,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -59,24 +62,25 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 232.40000000037253,
+        "ms": 233.09999999962747,
         "visibleEdgePaths": 26,
         "visibleLabels": 11,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "centerMatchesTarget": true,
-        "renderedCenterDistance": 0.15599997789554887,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterDistance": 0,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ReflectionToStringBuilder",
         "visibleRetention": 0.6666666666666666,
-        "meanDisplacementPx": 0.2687231412778458,
+        "meanDisplacementPx": 116.88680273142668,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -84,24 +88,25 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 232,
+        "ms": 232.59999999962747,
         "visibleEdgePaths": 16,
         "visibleLabels": 8,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.EqualsBuilder",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "EqualsBuilder",
         "visibleRetention": 0.36363636363636365,
-        "meanDisplacementPx": 0.2587625842021918,
+        "meanDisplacementPx": 118.9666397466184,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -109,14 +114,14 @@
         "mechanism": "a",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 232.19999999925494,
+        "ms": 232.89999999850988,
         "visibleEdgePaths": 9,
         "visibleLabels": 5,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ConcurrentUtils",
@@ -126,7 +131,8 @@
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       }
     ],
     "b": [
@@ -136,24 +142,25 @@
         "mechanism": "b-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 382.5,
+        "ms": 382.80000000074506,
         "visibleEdgePaths": 18,
         "visibleLabels": 8,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ToStringStyle",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 3,
         "centerLabel": "ToStringStyle",
         "visibleRetention": 1,
-        "meanDisplacementPx": 0.21000632698412866,
+        "meanDisplacementPx": 96.01071475445556,
         "wouldRebuildByVisibility": true,
         "neighborVisibleRatio": 0.6666666666666666,
         "neighborLabeledRatio": 0.6666666666666666,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": 111.19999999925494
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -161,24 +168,25 @@
         "mechanism": "b-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 365.59999999962747,
+        "ms": 366.19999999925494,
         "visibleEdgePaths": 5,
         "visibleLabels": 8,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "StandardToStringStyle",
         "visibleRetention": 1,
-        "meanDisplacementPx": 0.16582168409430098,
+        "meanDisplacementPx": 83.46008455846334,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": 112.40000000223517
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -186,24 +194,25 @@
         "mechanism": "b-goto",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 365.59999999962747,
+        "ms": 366.19999999925494,
         "visibleEdgePaths": 13,
         "visibleLabels": 8,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "centerMatchesTarget": true,
-        "renderedCenterDistance": 0.1410324230288519,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterDistance": 0,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 6,
         "centerLabel": "ReflectionToStringBuilder",
         "visibleRetention": 1,
-        "meanDisplacementPx": 0.16941107357706903,
+        "meanDisplacementPx": 78.47918177907836,
         "wouldRebuildByVisibility": true,
         "neighborVisibleRatio": 0.4,
         "neighborLabeledRatio": 0.4,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": 112
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -211,24 +220,25 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 232.5,
+        "ms": 233,
         "visibleEdgePaths": 16,
         "visibleLabels": 8,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.EqualsBuilder",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "EqualsBuilder",
         "visibleRetention": 0.25,
-        "meanDisplacementPx": 0.14672977041518473,
+        "meanDisplacementPx": 91.18168763428409,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -236,14 +246,14 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 232.59999999962747,
+        "ms": 233,
         "visibleEdgePaths": 9,
         "visibleLabels": 5,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ConcurrentUtils",
@@ -253,7 +263,8 @@
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       }
     ],
     "ab": [
@@ -263,24 +274,25 @@
         "mechanism": "b-rebuild",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 516.0999999996275,
+        "ms": 516.3999999985099,
         "visibleEdgePaths": 29,
         "visibleLabels": 10,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ToStringStyle",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ToStringStyle",
         "visibleRetention": 0.875,
-        "meanDisplacementPx": 0.1303534906159643,
+        "meanDisplacementPx": 71.57530480076599,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -288,24 +300,25 @@
         "mechanism": "b-rebuild",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 515.7000000011176,
+        "ms": 516.4000000022352,
         "visibleEdgePaths": 5,
         "visibleLabels": 3,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "centerMatchesTarget": true,
-        "renderedCenterDistance": 0.18719999034532955,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterDistance": 0,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "StandardToStringStyle",
         "visibleRetention": 0.3,
-        "meanDisplacementPx": 0.30237014111829646,
+        "meanDisplacementPx": 145.9970816215275,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -313,24 +326,25 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 232.90000000037253,
+        "ms": 233.09999999776483,
         "visibleEdgePaths": 26,
         "visibleLabels": 11,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "centerMatchesTarget": true,
-        "renderedCenterDistance": 0.15599997789554887,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterDistance": 0,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ReflectionToStringBuilder",
         "visibleRetention": 0.6666666666666666,
-        "meanDisplacementPx": 0.2687231412778458,
+        "meanDisplacementPx": 116.88680273142668,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -338,24 +352,25 @@
         "mechanism": "b-rebuild",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 598.7999999988824,
+        "ms": 599.6000000014901,
         "visibleEdgePaths": 16,
         "visibleLabels": 8,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.EqualsBuilder",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "EqualsBuilder",
         "visibleRetention": 0.36363636363636365,
-        "meanDisplacementPx": 0.2587625842021918,
+        "meanDisplacementPx": 118.9666397466184,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -363,14 +378,14 @@
         "mechanism": "a-fallback",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 232.5,
+        "ms": 233,
         "visibleEdgePaths": 9,
         "visibleLabels": 5,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ConcurrentUtils",
@@ -380,7 +395,8 @@
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": null,
-        "rebuildCountAfterStep": null
+        "rebuildCountAfterStep": null,
+        "gotoSettleMs": null
       }
     ],
     "c": [
@@ -390,96 +406,95 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.ToStringStyle",
-        "ms": 494.69999999925494,
-        "visibleEdgePaths": 19,
-        "visibleLabels": 8,
+        "ms": 662.6999999992549,
+        "visibleEdgePaths": 99,
+        "visibleLabels": 36,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ToStringStyle",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
-        "missingNeighbors": 3,
+        "missingNeighbors": 0,
         "centerLabel": "ToStringStyle",
         "visibleRetention": 1,
-        "meanDisplacementPx": 0.21000632698412866,
-        "wouldRebuildByVisibility": true,
-        "neighborVisibleRatio": 0.6666666666666666,
-        "neighborLabeledRatio": 0.6666666666666666,
+        "meanDisplacementPx": 109.59665821390092,
+        "wouldRebuildByVisibility": false,
+        "neighborVisibleRatio": 1,
+        "neighborLabeledRatio": 1,
         "directNeighbors": {
           "total": 9,
-          "treeLinks": 1,
-          "crossLinks": 8,
-          "near": 3,
-          "peripheral": 6,
-          "unlabeled": 3,
+          "tree": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 2,
+            "peripheral": 6,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
           "neighbors": [
             {
               "id": "org.apache.commons.lang3.builder.DiffBuilder",
               "linkKind": "cross-link",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.42360402497136757,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.DiffResult",
               "linkKind": "cross-link",
-              "renderedDistance": 0.3143685851592464,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.2705033338951905,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.3143685851592464,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.2528304526986477,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.2857426667032118,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.266371894036075,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
               "linkKind": "cross-link",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.4007203247933779,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
               "linkKind": "cross-link",
-              "renderedDistance": 0.19811247107545324,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.16534787978121895,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.StandardToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.1410324349788995,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.05901735239513791,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringBuilder",
               "linkKind": "tree",
-              "renderedDistance": 0.15600002707126145,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.1723741980061354,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringSummary",
               "linkKind": "cross-link",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.24756564111367754,
+              "visibilityClass": "peripheral"
             }
           ]
         },
-        "rebuildCountAfterStep": 0
+        "rebuildCountAfterStep": 0,
+        "gotoSettleMs": 449.19999999925494
       },
       {
         "step": "nav-1-org.apache.commons.lang3.builder.StandardToStringStyle",
@@ -487,47 +502,53 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.StandardToStringStyle",
-        "ms": 465.40000000037253,
-        "visibleEdgePaths": 19,
-        "visibleLabels": 8,
+        "ms": 665.6000000014901,
+        "visibleEdgePaths": 99,
+        "visibleLabels": 36,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "StandardToStringStyle",
         "visibleRetention": 1,
-        "meanDisplacementPx": 0.16582168409430098,
+        "meanDisplacementPx": 36.139982713248635,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": {
           "total": 2,
-          "treeLinks": 1,
-          "crossLinks": 1,
-          "near": 1,
-          "peripheral": 1,
-          "unlabeled": 0,
+          "tree": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
           "neighbors": [
             {
               "id": "org.apache.commons.lang3.builder.ToStringBuilder",
               "linkKind": "tree",
-              "renderedDistance": 0.3143685626088188,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.13259551327998806,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.14103244679146243,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.05901735126456083,
+              "visibilityClass": "near"
             }
           ]
         },
-        "rebuildCountAfterStep": 0
+        "rebuildCountAfterStep": 0,
+        "gotoSettleMs": 452.1000000014901
       },
       {
         "step": "nav-2-org.apache.commons.lang3.builder.ReflectionToStringBuilder",
@@ -535,103 +556,101 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.StandardToStringStyle",
         "focusTo": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
-        "ms": 465.7000000011176,
-        "visibleEdgePaths": 19,
-        "visibleLabels": 8,
+        "ms": 665.8999999985099,
+        "visibleEdgePaths": 99,
+        "visibleLabels": 36,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "centerMatchesTarget": true,
-        "renderedCenterDistance": 0.1410324230288519,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterDistance": 0,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
-        "missingNeighbors": 6,
+        "missingNeighbors": 0,
         "centerLabel": "ReflectionToStringBuilder",
-        "visibleRetention": 1,
-        "meanDisplacementPx": 0.16941107357706903,
-        "wouldRebuildByVisibility": true,
-        "neighborVisibleRatio": 0.4,
-        "neighborLabeledRatio": 0.4,
+        "visibleRetention": 0.92,
+        "meanDisplacementPx": 75.85890632705225,
+        "wouldRebuildByVisibility": false,
+        "neighborVisibleRatio": 1,
+        "neighborLabeledRatio": 1,
         "directNeighbors": {
           "total": 10,
-          "treeLinks": 6,
-          "crossLinks": 4,
-          "near": 3,
-          "peripheral": 7,
-          "unlabeled": 6,
+          "tree": {
+            "near": 1,
+            "peripheral": 5,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 3,
+            "peripheral": 1,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
           "neighbors": [
             {
               "id": "org.apache.commons.lang3.builder.CompareToBuilder",
               "linkKind": "tree",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.2651910354009183,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.EqualsBuilder",
               "linkKind": "tree",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.2651910478047925,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.HashCodeBuilder",
               "linkKind": "tree",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.2651910468604083,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.MultilineRecursiveToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.28574266074971894,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.1389574861628573,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.RecursiveToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.141032437805622,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.13632721929507416,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.ReflectionDiffBuilder",
               "linkKind": "cross-link",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.34190210044658736,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringBuilder",
               "linkKind": "tree",
-              "renderedDistance": 0.15600001710867561,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.1325955154304254,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringExclude",
               "linkKind": "tree",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.26519105797156317,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringStyle",
               "linkKind": "cross-link",
-              "renderedDistance": 0.19811252975022772,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.1653478666492925,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.ToStringSummary",
               "linkKind": "tree",
-              "renderedDistance": null,
-              "labeled": false,
-              "near": false
+              "renderedDistance": 0.2651910395391997,
+              "visibilityClass": "peripheral"
             }
           ]
         },
-        "rebuildCountAfterStep": 0
+        "rebuildCountAfterStep": 0,
+        "gotoSettleMs": 452.3999999985099
       },
       {
         "step": "nav-3-org.apache.commons.lang3.builder.EqualsBuilder",
@@ -639,82 +658,83 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
         "focusTo": "org.apache.commons.lang3.builder.EqualsBuilder",
-        "ms": 0,
-        "visibleEdgePaths": 16,
-        "visibleLabels": 8,
+        "ms": 665.9000000022352,
+        "visibleEdgePaths": 93,
+        "visibleLabels": 33,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.builder.EqualsBuilder",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "EqualsBuilder",
-        "visibleRetention": 0.25,
-        "meanDisplacementPx": 0.14672977041518473,
+        "visibleRetention": 0.92,
+        "meanDisplacementPx": 170.7407658017838,
         "wouldRebuildByVisibility": false,
         "neighborVisibleRatio": 1,
         "neighborLabeledRatio": 1,
         "directNeighbors": {
           "total": 7,
-          "treeLinks": 3,
-          "crossLinks": 4,
-          "near": 4,
-          "peripheral": 3,
-          "unlabeled": 0,
+          "tree": {
+            "near": 0,
+            "peripheral": 3,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 2,
+            "peripheral": 2,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
           "neighbors": [
             {
               "id": "org.apache.commons.lang3.builder.Builder",
               "linkKind": "cross-link",
-              "renderedDistance": 0.15600002707126145,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.3914649223718837,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.CompareToBuilder",
               "linkKind": "cross-link",
-              "renderedDistance": 0.2027999717177964,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.19781323909523518,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.EqualsExclude",
               "linkKind": "tree",
-              "renderedDistance": 0.15600000200756753,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.26519109495788856,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.HashCodeBuilder",
               "linkKind": "cross-link",
-              "renderedDistance": 0.20280001201326886,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.1978132637597961,
+              "visibilityClass": "near"
             },
             {
               "id": "org.apache.commons.lang3.builder.IDKey",
               "linkKind": "tree",
-              "renderedDistance": 0.15600001710867561,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.2917101624654706,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.Reflection",
               "linkKind": "cross-link",
-              "renderedDistance": 0.2027999717177964,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.3550393523157115,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.builder.ReflectionToStringBuilder",
               "linkKind": "tree",
-              "renderedDistance": 0.15600002707126145,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.2651910563627729,
+              "visibilityClass": "peripheral"
             }
           ]
         },
-        "rebuildCountAfterStep": 0
+        "rebuildCountAfterStep": 0,
+        "gotoSettleMs": 452.5
       },
       {
         "step": "nav-4-org.apache.commons.lang3.concurrent.ConcurrentUtils",
@@ -722,61 +742,65 @@
         "mechanism": "c-goto",
         "focusFrom": "org.apache.commons.lang3.builder.EqualsBuilder",
         "focusTo": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
-        "ms": 0,
-        "visibleEdgePaths": 9,
-        "visibleLabels": 5,
+        "ms": 665.6999999992549,
+        "visibleEdgePaths": 89,
+        "visibleLabels": 31,
         "centerJumpPx": 0,
         "centerGraphId": "org.apache.commons.lang3.concurrent.ConcurrentUtils",
         "centerMatchesTarget": true,
         "renderedCenterDistance": 0,
-        "renderedCenterThreshold": 0.22,
+        "renderedCenterThreshold": 0.05,
         "starNearTarget": true,
         "missingNeighbors": 0,
         "centerLabel": "ConcurrentUtils",
-        "visibleRetention": 0,
-        "meanDisplacementPx": null,
-        "wouldRebuildByVisibility": false,
-        "neighborVisibleRatio": 1,
-        "neighborLabeledRatio": 1,
+        "visibleRetention": 0.72,
+        "meanDisplacementPx": 470.2999051057585,
+        "wouldRebuildByVisibility": true,
+        "neighborVisibleRatio": 0.75,
+        "neighborLabeledRatio": 0.75,
         "directNeighbors": {
           "total": 4,
-          "treeLinks": 1,
-          "crossLinks": 3,
-          "near": 2,
-          "peripheral": 2,
-          "unlabeled": 0,
+          "tree": {
+            "near": 0,
+            "peripheral": 1,
+            "unlabeled": 0,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 0,
+            "peripheral": 2,
+            "unlabeled": 1,
+            "unmeasurable": 0
+          },
           "neighbors": [
             {
               "id": "org.apache.commons.lang3.concurrent.BackgroundInitializer",
               "linkKind": "tree",
-              "renderedDistance": 0.15600001402732988,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.30496973609108347,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.concurrent.ConcurrentException",
               "linkKind": "cross-link",
-              "renderedDistance": 0.2028000032622738,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.46338908804076284,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.concurrent.ConcurrentInitializer",
               "linkKind": "cross-link",
-              "renderedDistance": 0.15600001025499685,
-              "labeled": true,
-              "near": true
+              "renderedDistance": 0.4487049715369699,
+              "visibilityClass": "peripheral"
             },
             {
               "id": "org.apache.commons.lang3.concurrent.ConcurrentRuntimeException",
               "linkKind": "cross-link",
-              "renderedDistance": 0.20280000207960378,
-              "labeled": true,
-              "near": false
+              "renderedDistance": 0.4750813647624903,
+              "visibilityClass": "unlabeled"
             }
           ]
         },
-        "rebuildCountAfterStep": 0
+        "rebuildCountAfterStep": 0,
+        "gotoSettleMs": 452.19999999925494
       }
     ]
   }

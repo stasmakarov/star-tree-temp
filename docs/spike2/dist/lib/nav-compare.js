@@ -44,9 +44,9 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
             : null;
         const visible = visibleGraphIdsFromDom(treeParent, ht);
         const labeled = labeledGraphIdsFromDom(treeParent, ht);
-        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht));
+        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht), mode);
         const snapshotAfter = captureContextSnapshot(ht, treeParent);
-        const continuity = continuityBetween(snapshotBefore, snapshotAfter, treeParent);
+        const continuity = continuityBetween(snapshotBefore, snapshotAfter);
         const visibilityProbe = probeVisibilityRebuild(graph, step, labeled, visible);
         let directNeighbors = null;
         if (mode === 'c' && bundle) {
@@ -77,6 +77,7 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
             neighborLabeledRatio: visibilityProbe.neighborLabeledRatio,
             directNeighbors,
             rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
+            gotoSettleMs: result.gotoSettleMs ?? null,
         });
         snapshotBefore = snapshotAfter;
     }

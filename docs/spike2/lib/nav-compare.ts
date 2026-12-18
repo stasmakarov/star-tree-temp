@@ -44,6 +44,7 @@ export interface NavSample {
     neighborLabeledRatio: number
     directNeighbors: DirectNeighborSummary | null
     rebuildCountAfterStep: number | null
+    gotoSettleMs: number | null
 }
 
 export function measureView(ht: any) {
@@ -104,9 +105,9 @@ export async function runCompareSequence(
 
         const visible = visibleGraphIdsFromDom(treeParent, ht)
         const labeled = labeledGraphIdsFromDom(treeParent, ht)
-        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht))
+        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht), mode)
         const snapshotAfter = captureContextSnapshot(ht, treeParent)
-        const continuity = continuityBetween(snapshotBefore, snapshotAfter, treeParent)
+        const continuity = continuityBetween(snapshotBefore, snapshotAfter)
         const visibilityProbe: VisibilityRebuildProbe = probeVisibilityRebuild(graph, step, labeled, visible)
 
         let directNeighbors: DirectNeighborSummary | null = null
@@ -139,6 +140,7 @@ export async function runCompareSequence(
             neighborLabeledRatio: visibilityProbe.neighborLabeledRatio,
             directNeighbors,
             rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
+            gotoSettleMs: result.gotoSettleMs ?? null,
         })
         snapshotBefore = snapshotAfter
     }

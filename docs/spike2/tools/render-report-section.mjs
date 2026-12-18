@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /**
  * Regenerate compare tables in docs/spike2/reports/00-навигация-код.md from observations.json.
- * Usage: node docs/spike2/tools/render-report-section.mjs
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -19,12 +18,25 @@ function shortId(fq) {
     return i >= 0 ? fq.slice(i + 1) : fq
 }
 
+function isRebuildMechanism(mechanism) {
+    if (!mechanism) return false
+    if (mechanism === 'a' || mechanism === 'a-fallback' || mechanism === 'b-rebuild') return true
+    if (mechanism === 'c-rebuild' || mechanism === 'c-fallback') return true
+    return false
+}
+
+function bucketFmt(b) {
+    if (!b) return '—'
+    return `близк.${b.near}/периф.${b.peripheral}/без подп.${b.unlabeled}/немер.${b.unmeasurable}`
+}
+
 function summarizeMode(samples) {
     if (!samples?.length) return null
     const ms = samples.map(s => s.ms)
+    const goto = samples.map(s => s.gotoSettleMs).filter(v => v != null)
     const retention = samples.map(s => s.visibleRetention).filter(v => v != null)
     const disp = samples.map(s => s.meanDisplacementPx).filter(v => v != null)
-    const rebuilds = samples.filter(s => s.mechanism?.includes('rebuild') || s.mechanism === 'a').length
+    const rebuildSteps = samples.filter(s => isRebuildMechanism(s.mechanism)).length
     const center = samples.map(s => s.renderedCenterDistance).filter(v => v != null)
     const visRatio = samples.map(s => s.neighborVisibleRatio)
     const labRatio = samples.map(s => s.neighborLabeledRatio)
@@ -33,11 +45,13 @@ function summarizeMode(samples) {
         steps: samples.length,
         msMean: ms.reduce((a, b) => a + b, 0) / ms.length,
         msMax: Math.max(...ms),
+        gotoMean: goto.length ? goto.reduce((a, b) => a + b, 0) / goto.length : null,
+        gotoMax: goto.length ? Math.max(...goto) : null,
         retentionMean: retention.length ? retention.reduce((a, b) => a + b, 0) / retention.length : null,
         dispMean: disp.length ? disp.reduce((a, b) => a + b, 0) / disp.length : null,
         centerMean: center.length ? center.reduce((a, b) => a + b, 0) / center.length : null,
         centerMax: center.length ? Math.max(...center) : null,
-        rebuildSteps: rebuilds,
+        rebuildSteps,
         neighborVisMean: visRatio.reduce((a, b) => a + b, 0) / visRatio.length,
         neighborLabMean: labRatio.reduce((a, b) => a + b, 0) / labRatio.length,
         wouldRebuildByVisibilitySteps: wouldVis,
@@ -49,34 +63,37 @@ const summaries = Object.fromEntries(modes.map(m => [m, summarizeMode(obs.compar
 
 const stepTable = (() => {
     const steps = obs.compare?.a?.map(s => s.focusTo) || []
-    let md = '| Класс (цель) | A ms | B ms / мех. | AB ms / мех. | C ms / мех. | C retention | C neighbors (near/periph/unlab) |\n'
-    md += '|--------------|------|-------------|--------------|-------------|-------------|--------------------------------|\n'
+    let md = '| Класс | A ms | B | AB | C | C retention | C disp px | C goto ms | C соседи (дерево) | C соседи (cross) |\n'
+    md += '|-------|------|---|----|----|-------------|-----------|-----------|-------------------|------------------|\n'
     for (let i = 0; i < steps.length; i++) {
         const id = steps[i]
-        const row = modes.map(m => obs.compare[m]?.[i]).filter(Boolean)
-        const a = row.find(r => r.navMode === 'a')
-        const b = row.find(r => r.navMode === 'b')
-        const ab = row.find(r => r.navMode === 'ab')
-        const c = row.find(r => r.navMode === 'c')
+        const a = obs.compare.a?.[i]
+        const b = obs.compare.b?.[i]
+        const ab = obs.compare.ab?.[i]
+        const c = obs.compare.c?.[i]
         const dn = c?.directNeighbors
-        const neigh = dn ? `${dn.near}/${dn.peripheral}/${dn.unlabeled} of ${dn.total}` : '—'
-        md += `| ${shortId(id)} | ${a ? Math.round(a.ms) : '—'} | ${b ? `${Math.round(b.ms)} ${b.mechanism}` : '—'} | ${ab ? `${Math.round(ab.ms)} ${ab.mechanism}` : '—'} | ${c ? `${Math.round(c.ms)} ${c.mechanism}` : '—'} | ${c?.visibleRetention != null ? c.visibleRetention.toFixed(2) : '—'} | ${neigh} |\n`
+        md += `| ${shortId(id)} | ${a ? Math.round(a.ms) : '—'} | ${b ? `${Math.round(b.ms)} ${b.mechanism}` : '—'} | ${ab ? `${Math.round(ab.ms)} ${ab.mechanism}` : '—'} | ${c ? `${Math.round(c.ms)} ${c.mechanism}` : '—'} | ${c?.visibleRetention?.toFixed(2) ?? '—'} | ${c?.meanDisplacementPx?.toFixed(1) ?? '—'} | ${c?.gotoSettleMs != null ? Math.round(c.gotoSettleMs) : '—'} | ${bucketFmt(dn?.tree)} | ${bucketFmt(dn?.crossLink)} |\n`
     }
     return md
 })()
 
-const aggregateTable = `| Режим | Сред. ms | Сред. retention | Сред. displacement | Сред. renderedCenter | Шагов wouldRebuildByVisibility | rebuild / setModel шагов | rebuildCount (C) |
-|-------|----------|-----------------|--------------------|----------------------|--------------------------------|-------------------------|------------------|
+const aggregateTable = `| Режим | Сред. ms | Сред. goto settle ms | Сред. retention | Сред. displacement px | Сред./max center | wouldRebuildByVisibility шагов | rebuild шагов | C rebuildCount |
+|-------|----------|----------------------|-------------------|------------------------|------------------|-------------------------------|---------------|----------------|
 ${modes.map(m => {
     const s = summaries[m]
-    if (!s) return `| ${m.toUpperCase()} | — | — | — | — | — | — | — |`
-    return `| ${m.toUpperCase()} | ${s.msMean.toFixed(0)} | ${s.retentionMean?.toFixed(2) ?? '—'} | ${s.dispMean?.toFixed(3) ?? '—'} | ${s.centerMean?.toFixed(3) ?? '—'} (max ${s.centerMax?.toFixed(3) ?? '—'}) | ${s.wouldRebuildByVisibilitySteps} | ${s.rebuildSteps} | ${m === 'c' ? s.lastRebuildCount ?? 0 : '—'} |`
+    if (!s) return `| ${m.toUpperCase()} | — | — | — | — | — | — | — | — |`
+    const center = s.centerMean != null ? `${s.centerMean.toFixed(3)} / ${s.centerMax?.toFixed(3)}` : '—'
+    return `| ${m.toUpperCase()} | ${s.msMean.toFixed(0)} | ${s.gotoMean != null ? `${s.gotoMean.toFixed(0)} (max ${Math.round(s.gotoMax)})` : '—'} | ${s.retentionMean?.toFixed(2) ?? '—'} | ${s.dispMean?.toFixed(1) ?? '—'} | ${center} | ${s.wouldRebuildByVisibilitySteps} | ${s.rebuildSteps} | ${m === 'c' ? s.lastRebuildCount ?? 0 : '—'} |`
 }).join('\n')}
 `
 
+const mountNote = obs.modeCMountMs != null
+    ? `\nПервый mount режима C (spanning tree): **${Math.round(obs.modeCMountMs)} ms** (отдельно от goto settle).\n`
+    : ''
+
 const generated = `<!-- AUTO-GENERATED FROM observations.json — do not edit tables below by hand -->
 ### Агрегаты (из observations.json)
-
+${mountNote}
 ${aggregateTable}
 
 ### Пошаговое сравнение

@@ -19,7 +19,7 @@ export function buildPersistentSpanningTree(graph, treeRootId) {
     const notes = [];
     const byId = new Map(graph.vertices.map(v => [v.id, v]));
     if (!byId.has(treeRootId))
-        throw new Error(`tree root ${treeRootId} not in graph`);
+        throw new Error(`tree vertex ${treeRootId} not in graph`);
     const adj = adjacency(graph);
     const parent = new Map();
     const parentEdge = new Map();
@@ -65,20 +65,9 @@ export function buildPersistentSpanningTree(graph, treeRootId) {
             children: kids.length ? kids : undefined,
         };
     }
-    const d3Tree = build(treeRootId);
-    /** Shallow star for Hypertree: deep BFS trees block setModel/init on this spike graph (~36 nodes). */
-    const d3HypertreeRoot = {
-        name: treeRootId,
-        data: { graphId: treeRootId, label: byId.get(treeRootId).label },
-        children: [...parent.keys()].filter(id => id !== treeRootId).sort().map(id => ({
-            name: id,
-            data: { graphId: id, label: byId.get(id).label },
-        })),
-    };
     return {
         treeRootId,
-        d3Root: d3Tree,
-        d3HypertreeRoot,
+        d3Root: build(treeRootId),
         vertexIds: [...parent.keys()],
         treeEdgeIds,
         parentMap: parent,
@@ -88,4 +77,70 @@ export function buildPersistentSpanningTree(graph, treeRootId) {
 }
 export function isTreeParentChild(parentMap, a, b) {
     return parentMap.get(a) === b || parentMap.get(b) === a;
+}
+/** BFS tree path from focus toward target (vertex ids along tree edges). */
+export function treePathToward(parentMap, focusId, targetId) {
+    if (focusId === targetId)
+        return [focusId];
+    const up = (id) => {
+        const path = [id];
+        let cur = id;
+        while (parentMap.get(cur)) {
+            cur = parentMap.get(cur);
+            path.push(cur);
+        }
+        return path;
+    };
+    const fromFocus = new Set(up(focusId));
+    const fromTarget = up(targetId);
+    let meet = null;
+    for (const id of fromTarget) {
+        if (fromFocus.has(id)) {
+            meet = id;
+            break;
+        }
+    }
+    if (!meet)
+        return [];
+    const toLca = [];
+    let c = focusId;
+    while (c !== meet) {
+        toLca.push(c);
+        c = parentMap.get(c);
+    }
+    const fromLca = [];
+    c = targetId;
+    while (c !== meet) {
+        fromLca.push(c);
+        c = parentMap.get(c);
+    }
+    fromLca.reverse();
+    return [...toLca, meet, ...fromLca];
+}
+/** Undirected weak-component vertex ids containing `seed`. */
+export function weakComponentVertexIds(graph, seed) {
+    const byId = new Set(graph.vertices.map(v => v.id));
+    if (!byId.has(seed))
+        return [];
+    const adj = adjacency(graph);
+    const seen = new Set();
+    const queue = [seed];
+    seen.add(seed);
+    while (queue.length) {
+        const u = queue.shift();
+        for (const { neighbor } of adj.get(u) || []) {
+            if (!seen.has(neighbor)) {
+                seen.add(neighbor);
+                queue.push(neighbor);
+            }
+        }
+    }
+    return [...seen].sort();
+}
+/** Lexicographically smallest vertex id in the target's weak component (deterministic tree root). */
+export function deterministicWeakComponentRoot(graph, targetId) {
+    const ids = weakComponentVertexIds(graph, targetId);
+    if (!ids.length)
+        throw new Error(`vertex ${targetId} not in graph`);
+    return ids[0];
 }

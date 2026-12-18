@@ -1,5 +1,7 @@
 import { projectCodeFocus } from '../graph/code-focus-projection.js';
 export const SESSION_TREE_ROOT = 'org.apache.commons.lang3.builder.ToStringBuilder';
+/** Normalized distance of target circle from SVG center; strict gate for centering. */
+export const RENDERED_CENTER_THRESHOLD = 0.05;
 export function graphIdOfNode(n) {
     if (!n)
         return null;
@@ -86,7 +88,14 @@ export function directNeighborIds(graph, focusId) {
     }
     return [...s].sort();
 }
-export function countMissingNeighbors(graph, focusId, visible) {
+export function countMissingNeighbors(graph, focusId, visible, mode = 'b') {
+    if (mode === 'c') {
+        let missing = 0;
+        for (const id of directNeighborIds(graph, focusId))
+            if (!visible.has(id))
+                missing++;
+        return missing;
+    }
     const needed = new Set(projectCodeFocus(graph, focusId).vertexIds);
     needed.delete(focusId);
     let missing = 0;
@@ -158,26 +167,56 @@ export function nodeByGraphId(ht, id) {
     });
     return found;
 }
-/** Pair circles with hypertree nodes via data-merge index when present, else label proximity. */
-function targetNodeCircle(svg, ht, targetGraphId) {
+/** Circle for a graphId via hypertree mergeId (1-based index into #nodes circle list). */
+export function nodeCircleForGraphId(svg, ht, targetGraphId) {
     const n = nodeByGraphId(ht, targetGraphId);
     if (!n)
         return null;
     const circles = [...svg.querySelectorAll('#nodes circle')];
     if (!circles.length)
         return null;
-    const idx = n.merge?.id;
-    if (typeof idx === 'number' && circles[idx])
-        return circles[idx];
+    const byDatum = circles.find(c => {
+        const datum = c.__data__;
+        if (!datum)
+            return false;
+        if (datum === n)
+            return true;
+        return graphIdOfNode(datum) === targetGraphId;
+    });
+    if (byDatum)
+        return byDatum;
+    if (centerGraphId(ht) === targetGraphId) {
+        const rect = svg.getBoundingClientRect();
+        const cx = rect.x + rect.width / 2;
+        const cy = rect.y + rect.height / 2;
+        const norm = Math.min(rect.width, rect.height) || 1;
+        let best = circles[0];
+        let bestD = Infinity;
+        for (const c of circles) {
+            const b = c.getBoundingClientRect();
+            const d = Math.hypot(b.x + b.width / 2 - cx, b.y + b.height / 2 - cy) / norm;
+            if (d < bestD) {
+                bestD = d;
+                best = c;
+            }
+        }
+        return best;
+    }
+    const mergeId = n.mergeId;
+    if (typeof mergeId === 'number') {
+        const byMerge = circles.find(c => c.__data__?.mergeId === mergeId);
+        if (byMerge)
+            return byMerge;
+    }
     if (!n.precalc?.label)
-        return circles[0];
+        return null;
     const labelEl = [...svg.querySelectorAll('text.caption')].find(t => t.textContent === n.precalc.label);
     if (!labelEl)
         return null;
     const lb = labelEl.getBoundingClientRect();
     const lcx = lb.x + lb.width / 2;
     const lcy = lb.y + lb.height / 2;
-    let best = circles[0];
+    let best = null;
     let bestD = Infinity;
     for (const c of circles) {
         const b = c.getBoundingClientRect();
@@ -204,7 +243,7 @@ export function renderedCenterDistance(ht, treeRoot, targetGraphId) {
     const svg = treeRoot.querySelector('svg');
     if (!svg)
         return null;
-    const circle = targetNodeCircle(svg, ht, targetGraphId);
+    const circle = nodeCircleForGraphId(svg, ht, targetGraphId);
     if (!circle)
         return null;
     const svgRect = svg.getBoundingClientRect();
@@ -219,11 +258,29 @@ export function renderedCenterDistance(ht, treeRoot, targetGraphId) {
 /** DOM check after layout settles (measurement uses circle+label association). */
 export function measureRenderedFocus(ht, treeRoot, targetGraphId) {
     const centerDistance = renderedCenterDistance(ht, treeRoot, targetGraphId);
-    const threshold = 0.22;
     return {
         centerGraphId: centerGraphId(ht),
         targetGraphId,
         centerDistance,
-        starNearTarget: centerDistance !== null && centerDistance < threshold,
+        starNearTarget: centerDistance !== null && centerDistance < RENDERED_CENTER_THRESHOLD,
     };
+}
+export function isCaptionVisible(treeRoot, ht, graphId) {
+    const svg = treeRoot.querySelector('svg');
+    if (!svg || !ht?.data)
+        return false;
+    let label = null;
+    ht.data.each((n) => {
+        if (graphIdOfNode(n) === graphId)
+            label = n.precalc?.label ?? null;
+    });
+    if (!label)
+        return false;
+    return [...svg.querySelectorAll('text.caption')].some(t => t.textContent === label);
+}
+export function isNodeDiskVisible(treeRoot, ht, graphId) {
+    const svg = treeRoot.querySelector('svg');
+    if (!svg)
+        return false;
+    return nodeCircleForGraphId(svg, ht, graphId) !== null;
 }
