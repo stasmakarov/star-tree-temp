@@ -28,6 +28,9 @@ declare global {
             getMissingNeighbors: () => number
             mountMetrics: () => ReturnType<StressApp['mountMetrics']>
             navigate: (id: string) => Promise<unknown>
+            beginStepCapture: () => void
+            finishStepCapture: (id: string) => import('../lib/stress-app.js').StressStepSample
+            measureStepNavigate: (id: string) => Promise<import('../lib/stress-app.js').StressStepSample>
             buildNavigationChain: (maxDepth: number) => string[]
             treePathToward: (from: string, to: string) => string[]
             isTargetVisible: (graphId: string) => boolean
@@ -132,6 +135,9 @@ async function main() {
         getMissingNeighbors: () => (window.spike3Results as any)?.missingNeighbors ?? 0,
         mountMetrics: () => app!.mountMetrics(),
         navigate: navigateWrap,
+        beginStepCapture: () => app!.beginStepCapture(),
+        finishStepCapture: (id: string) => app!.finishStepCapture(id),
+        measureStepNavigate: async (id: string) => navigateWrap(id),
         buildNavigationChain: (maxDepth: number) => {
             const p = app!.bundle.getPersistent()
             return navigationChainFromRoot(p.parentMap, p.treeRootId, p.depth, maxDepth)

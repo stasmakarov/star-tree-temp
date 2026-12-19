@@ -1,7 +1,7 @@
 import { createCodeHypertree, } from './code-hypertree.js';
 import { measureDom } from './dom-metrics.js';
-import { analyzeDirectNeighbors, captureContextSnapshot, continuityBetween, probeVisibilityRebuild, } from './context-metrics.js';
-import { centerGraphId, countMissingNeighborsInView, labeledGraphIdsFromDom, measureRenderedFocus, visibleGraphIdsFromDom, } from './focus-semantics.js';
+import { analyzeDirectNeighbors, captureContextSnapshot, continuityBetween, } from './context-metrics.js';
+import { centerGraphId, countMissingNeighborsInView, measureRenderedFocus, } from './focus-semantics.js';
 function measureView(ht) {
     const cache = ht.unitdisk?.cache ?? ht.state?.transformation?.cache;
     const nodes = cache?.unculledNodes?.filter((n) => !n.isOut) || [];
@@ -25,14 +25,9 @@ export async function initStressApp(hyt, parent, graph, meta, diagnostics) {
         };
     };
     let snapshotBefore = captureContextSnapshot(bundle.ht, parent, bundle.index);
-    const navigate = async (targetId) => {
-        const result = await bundle.gotoPersistentC(targetId);
-        await new Promise(r => setTimeout(r, 200));
+    const buildStepSample = (targetId, result) => {
         const snapshotAfter = captureContextSnapshot(bundle.ht, parent, bundle.index);
         const continuity = continuityBetween(snapshotBefore, snapshotAfter);
-        const labeled = labeledGraphIdsFromDom(parent, bundle.index);
-        const visible = visibleGraphIdsFromDom(parent, bundle.ht, bundle.index);
-        probeVisibilityRebuild(graph, targetId, labeled, visible);
         const neighbors = analyzeDirectNeighbors(graph, targetId, bundle.ht, parent, bundle.index, bundle.getPersistent());
         const missing = countMissingNeighborsInView(graph, targetId, parent, bundle.index);
         const sample = {
@@ -51,12 +46,35 @@ export async function initStressApp(hyt, parent, graph, meta, diagnostics) {
         snapshotBefore = snapshotAfter;
         return sample;
     };
+    const beginStepCapture = () => {
+        snapshotBefore = captureContextSnapshot(bundle.ht, parent, bundle.index);
+    };
+    const finishStepCapture = (targetId) => {
+        const rendered = measureRenderedFocus(bundle.ht, parent, bundle.index, targetId);
+        return buildStepSample(targetId, {
+            mechanism: 'c-goto',
+            ms: 0,
+            gotoSettleMs: null,
+            renderedCenterDistance: rendered.centerDistance,
+        });
+    };
+    const navigate = async (targetId) => {
+        const t0 = performance.now();
+        const result = await bundle.gotoPersistentC(targetId);
+        await new Promise(r => setTimeout(r, 200));
+        return buildStepSample(targetId, {
+            ...result,
+            ms: result.ms || (performance.now() - t0),
+        });
+    };
     return {
         graph,
         meta,
         bundle,
         mountMetrics,
         navigate,
+        beginStepCapture,
+        finishStepCapture,
         measureRenderedFocus: (id) => measureRenderedFocus(bundle.ht, parent, bundle.index, id),
         getCenterGraphId: () => centerGraphId(bundle.ht),
         getFocusId: () => bundle.getFocusId(),

@@ -79,6 +79,41 @@ const stepDetailFull = (() => {
     return md
 })()
 
+function diagGotoMs(obs, label) {
+    const d = (obs.fullDiagnostics || []).find(x => x.label === label)
+    if (!d?.gotoSample || d.gotoSample.failed) return null
+    return d.gotoSample.gotoSettleMs
+}
+
+const conclusions = (() => {
+    const fullMount = obs.slices?.full?.mount?.modeCMountMs
+    const gotoFocus = diagGotoMs(obs, 'edges-focus')
+    const gotoNone = diagGotoMs(obs, 'edges-none')
+    const gotoAll = diagGotoMs(obs, 'edges-all') ?? (() => {
+        const steps = obs.slices?.full?.steps || []
+        const g = steps.map(s => s.gotoSettleMs).filter(v => v != null)
+        return g.length ? Math.max(...g) : null
+    })()
+    const heap = obs.slices?.full?.mount?.dom?.jsHeapUsedMb
+    const mountLo = obs.slices?.beans?.mount?.modeCMountMs
+    const mountHi = fullMount
+    const gotoFast = [gotoFocus, gotoNone].filter(v => v != null)
+    const gotoFastStr = gotoFast.length
+        ? `${Math.round(Math.min(...gotoFast))}–${Math.round(Math.max(...gotoFast))}`
+        : '—'
+    const gotoAllStr = gotoAll != null ? Math.round(gotoAll) : '—'
+    return `## Выводы (по свежему observations.json)
+
+1. **Монтирование и goto без «заморозки» 60 s.** \`d3-hypertree\` поднимает срез **full** (${obs.slices?.full?.meta?.vertexCount ?? 1575} классов) за **~${mountLo != null && mountHi != null ? `${Math.round(mountLo)}–${Math.round(mountHi)}` : '—'} ms** mount; программный \`gotoNode\` с \`edges=focus\` / \`edges=none\` на full даёт **~${gotoFastStr} ms** settle (Chromium, этот захват). Прежние **60 s** в таблице были артефактом клика по центру подписи, а не зависанием библиотеки.
+
+2. **Узкое место №1 (производительность и визуальный шум).** Режим по умолчанию \`edges=all\` рисует все **${obs.slices?.full?.meta?.edgeCount ?? 11417}** SVG-path рёбер в фокусе; это **~${gotoAllStr} ms** goto на том же срезе и визуально забивает диск (см. \`full-default-mount.png\` vs \`full-edges-focus.png\`).
+
+3. **Узкое место №1 (читаемость).** Квота подписей \`d3-hypertree\` держит **~25** видимых captions при любом размере данных; на периферии узлы сближаются **&lt; 1 px** (прямой клик по диску часто попадает в соседа — см. \`diskClickReach\` в JSON), на хабах вроде \`Assert\` — всплеск **+N** в подсказке.
+
+4. **Память.** С \`--enable-precise-memory-info\` heap после mount full ≈ **${heap != null ? heap.toFixed(1) : '—'} MB** (не квантованные 9.5 MB).
+`
+})()
+
 const generated = `<!-- AUTO-GENERATED FROM observations.json — do not edit tables below by hand -->
 ### Срезы (Mode C default: edges=all, nodes=all, labels=on)
 
@@ -104,6 +139,15 @@ if (existsSync(reportPath)) {
         )
     } else {
         report += `\n\n${generated}\n`
+    }
+    const conclusionsBlock = `<!-- AUTO-GENERATED CONCLUSIONS -->\n${conclusions.trim()}\n<!-- END AUTO-GENERATED CONCLUSIONS -->`
+    if (report.includes('<!-- AUTO-GENERATED CONCLUSIONS')) {
+        report = report.replace(
+            /<!-- AUTO-GENERATED CONCLUSIONS[\s\S]*?<!-- END AUTO-GENERATED CONCLUSIONS -->/,
+            conclusionsBlock,
+        )
+    } else {
+        report += `\n\n${conclusionsBlock}\n`
     }
 } else {
     report = `# Spike 3: стресс Mode C на графе Spring (1000+ классов)
@@ -136,6 +180,10 @@ node docs/spike3/tools/capture-observations.mjs
 Целевой бюджет goto settle (отчётный, не CI): **~400 ms**. Spike 2 на 47 классах уже давал **~436 ms** — на 1575 классах ожидаем честное превышение.
 
 ${generated}
+
+<!-- AUTO-GENERATED CONCLUSIONS -->
+${conclusions.trim()}
+<!-- END AUTO-GENERATED CONCLUSIONS -->
 `
 }
 

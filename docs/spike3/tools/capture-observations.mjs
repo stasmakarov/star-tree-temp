@@ -20,7 +20,8 @@ const base = `http://localhost:${port}`
 const SLICES = ['beans', 'core', 'core-beans', 'full']
 const HUB_TARGET = 'org.springframework.util.Assert'
 const MOUNT_TIMEOUT = { beans: 90_000, core: 120_000, 'core-beans': 150_000, full: 180_000 }
-const NAV_CLICK_TIMEOUT = 60_000
+const NAV_CLICK_TIMEOUT = 20_000
+const WRONG_NODE_DETECT_MS = 7_000
 
 const FULL_DIAGNOSTICS = [
     { label: 'edges-focus', edges: 'focus', nodes: 'all', labels: 'on' },
@@ -89,26 +90,57 @@ async function waitHarness(page, timeoutMs) {
     return null
 }
 
+/** Click node disk center (Voronoi / circle), not caption text. */
 async function clickGraphId(page, graphId) {
-    const cap = await page.evaluate((id) => window.spike3.captionForGraphId(id), graphId)
-    const capVis = cap && await page.evaluate((id) => window.spike3.isCaptionVisible(id), graphId)
-    if (capVis) {
-        const esc = cap.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        const label = page.locator('#tree text.caption').filter({ hasText: new RegExp(`^${esc}$`) })
-        await label.first().waitFor({ state: 'visible', timeout: NAV_CLICK_TIMEOUT })
-        const box = await label.first().boundingBox()
-        if (!box) throw new Error(`no caption box for ${graphId}`)
-        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-    } else {
-        const pt = await page.evaluate((id) => window.spike3.diskClickTarget(id), graphId)
-        if (!pt) throw new Error(`no disk for ${graphId}`)
-        await page.mouse.click(pt.x, pt.y)
+    const focusBefore = await page.evaluate(() => window.spike3.getFocusId())
+    const pt = await page.evaluate((id) => window.spike3.diskClickTarget(id), graphId)
+    if (!pt) {
+        return {
+            ok: false,
+            reason: 'unclickable-no-disk',
+            intended: graphId,
+        }
     }
-    await page.waitForFunction(
-        (id) => window.spike3.getFocusId() === id && window.spike3.getCenterGraphId() === id,
-        graphId,
-        { timeout: NAV_CLICK_TIMEOUT },
-    )
+    await page.mouse.click(pt.x, pt.y)
+
+    const t0 = Date.now()
+    while (Date.now() - t0 < NAV_CLICK_TIMEOUT) {
+        const state = await page.evaluate((id) => ({
+            focus: window.spike3.getFocusId(),
+            center: window.spike3.getCenterGraphId(),
+        }), graphId)
+
+        if (state.focus === graphId && state.center === graphId) {
+            return { ok: true, intended: graphId }
+        }
+
+        const elapsed = Date.now() - t0
+        if (state.focus !== graphId && state.focus !== focusBefore && elapsed >= WRONG_NODE_DETECT_MS) {
+            return {
+                ok: false,
+                reason: 'click-hit-wrong-node',
+                intended: graphId,
+                landedOn: state.focus,
+            }
+        }
+        if (state.focus === focusBefore && elapsed >= WRONG_NODE_DETECT_MS) {
+            return {
+                ok: false,
+                reason: 'unclickable-crowded-periphery',
+                intended: graphId,
+                landedOn: null,
+            }
+        }
+
+        await page.waitForTimeout(50)
+    }
+
+    return {
+        ok: false,
+        reason: 'click-timeout',
+        intended: graphId,
+        timeoutMs: NAV_CLICK_TIMEOUT,
+    }
 }
 
 async function reachTarget(page, targetId, maxIntermediates = 8) {
@@ -116,12 +148,13 @@ async function reachTarget(page, targetId, maxIntermediates = 8) {
     while (intermediates <= maxIntermediates) {
         const visible = await page.evaluate((id) => window.spike3.isTargetVisible(id), targetId)
         if (visible) {
-            await clickGraphId(page, targetId)
-            return { clicksToReach: intermediates + 1, intermediates }
+            const r = await clickGraphId(page, targetId)
+            if (!r.ok) return { ...r, clicksToReach: intermediates + 1, intermediates }
+            return { ok: true, clicksToReach: intermediates + 1, intermediates }
         }
         if (intermediates >= maxIntermediates) {
-            await clickGraphId(page, targetId)
-            return { clicksToReach: intermediates + 1, intermediates }
+            const r = await clickGraphId(page, targetId)
+            return { ok: r.ok, ...r, clicksToReach: intermediates + 1, intermediates }
         }
         const focus = await page.evaluate(() => window.spike3.getFocusId())
         const path = await page.evaluate(
@@ -131,7 +164,8 @@ async function reachTarget(page, targetId, maxIntermediates = 8) {
         const idx = path.indexOf(focus)
         const nextId = path[idx + 1]
         if (!nextId) throw new Error(`no path from ${focus} to ${targetId}`)
-        await clickGraphId(page, nextId)
+        const hop = await clickGraphId(page, nextId)
+        if (!hop.ok) return { ...hop, clicksToReach: intermediates + 1, intermediates }
         intermediates++
     }
     throw new Error(`unreachable ${targetId}`)
@@ -188,16 +222,63 @@ async function runSlice(page, dataset) {
     const steps = []
     for (const target of targets.slice(1)) {
         try {
-            await reachTarget(page, target)
-            const sample = await page.evaluate(async (id) => window.spike3.navigate(id), target)
+            const sample = await page.evaluate(
+                async (id) => window.spike3.measureStepNavigate(id),
+                target,
+            )
+            const disk = await page.evaluate((id) => ({
+                visible: window.spike3.isTargetVisible(id),
+                pt: window.spike3.diskClickTarget(id),
+            }), target)
             steps.push({
                 targetId: target,
                 ...sample,
                 neighborSummary: summarizeNeighborBuckets(sample.neighborBuckets),
                 neighborBuckets: undefined,
+                diskClickReach: {
+                    ok: !!disk.pt && disk.visible,
+                    reason: !disk.visible ? 'not-visible-in-view' : (!disk.pt ? 'unclickable-no-disk' : 'disk-target-resolved'),
+                    intended: target,
+                },
             })
         } catch (e) {
             steps.push({ targetId: target, failed: true, phase: 'navigation', error: String(e.message || e) })
+        }
+    }
+
+    const diskClickProbes = []
+    if (dataset === 'beans' || dataset === 'full') {
+        const clickProbeTargets = [
+            'org.springframework.beans.BeansException',
+            'org.springframework.beans.AbstractNestablePropertyAccessor',
+        ]
+        for (const probeId of clickProbeTargets) {
+            const focusBefore = await page.evaluate(() => window.spike3.getFocusId())
+            const path = await page.evaluate(
+                ({ from, to }) => window.spike3.treePathToward(from, to),
+                { from: focusBefore, to: probeId },
+            )
+            if (!path.length || path[path.length - 1] !== probeId) {
+                diskClickProbes.push({
+                    probeId,
+                    focusBefore,
+                    ok: false,
+                    reason: 'no-spanning-path',
+                })
+                continue
+            }
+            try {
+                const hop = await reachTarget(page, probeId)
+                diskClickProbes.push({ probeId, focusBefore, ...hop })
+            } catch (e) {
+                diskClickProbes.push({
+                    probeId,
+                    focusBefore,
+                    ok: false,
+                    reason: 'reach-error',
+                    error: String(e.message || e),
+                })
+            }
         }
     }
 
@@ -218,6 +299,7 @@ async function runSlice(page, dataset) {
         mount,
         navigationChain: chain,
         steps,
+        diskClickProbes,
         screenshot: shotName,
     }
 }
@@ -227,7 +309,7 @@ async function runDiagnostic(page, cfg) {
     await page.goto(url)
     const fail = await waitHarness(page, 180_000)
     if (fail) {
-        return { config: cfg, label: cfg.label, ...fail }
+        return { label: cfg.label, config: cfg, ...fail }
     }
     const mount = await collectMount(page)
     const chain = await page.evaluate(() => window.spike3.buildNavigationChain(4))
@@ -235,7 +317,10 @@ async function runDiagnostic(page, cfg) {
     let goto = null
     try {
         if (gotoTarget && gotoTarget !== chain[0]) {
-            goto = await page.evaluate(async (id) => window.spike3.navigate(id), gotoTarget)
+            goto = await page.evaluate(
+                async (id) => window.spike3.measureStepNavigate(id),
+                gotoTarget,
+            )
         }
     } catch (e) {
         goto = { failed: true, phase: 'diagnostic-goto', error: String(e.message || e) }
@@ -248,9 +333,25 @@ async function runDiagnostic(page, cfg) {
     }
 }
 
+async function screenshotFullFocus(page) {
+    const url = buildUrl('full', { edges: 'focus', nodes: 'all', labels: 'on' })
+    await page.goto(url)
+    const fail = await waitHarness(page, 180_000)
+    if (fail) return fail
+    const chain = await page.evaluate(() => window.spike3.buildNavigationChain(2))
+    const tgt = chain[chain.length - 1]
+    if (tgt && tgt !== chain[0]) {
+        await page.evaluate(async (id) => window.spike3.measureStepNavigate(id), tgt)
+    }
+    await page.screenshot({ path: join(shotsDir, 'full-edges-focus.png'), fullPage: false })
+    return null
+}
+
 async function main() {
     const server = await startServer()
-    const browser = await chromium.launch()
+    const browser = await chromium.launch({
+        args: ['--enable-precise-memory-info'],
+    })
     const context = await browser.newContext({ viewport: { width: 900, height: 900 } })
     const page = await context.newPage()
 
@@ -266,14 +367,23 @@ async function main() {
         fullDiagnostics.push(await runDiagnostic(page, cfg))
     }
 
+    await page.goto(buildUrl('full'))
+    await waitHarness(page, 180_000)
     await page.screenshot({
         path: join(shotsDir, 'full-default-mount.png'),
         fullPage: false,
     })
 
+    const focusShotErr = await screenshotFullFocus(page)
+    if (focusShotErr) console.warn('full-edges-focus screenshot failed', focusShotErr)
+
     const obs = {
         generatedAt: new Date().toISOString(),
-        environment: { browser: 'chromium', viewport: { width: 900, height: 900 } },
+        environment: {
+            browser: 'chromium',
+            chromiumArgs: ['--enable-precise-memory-info'],
+            viewport: { width: 900, height: 900 },
+        },
         slices,
         fullDiagnostics,
         baselineFullMount: slices.full?.mount ?? null,

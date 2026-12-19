@@ -1,7 +1,10 @@
 {
-  "generatedAt": "2026-12-19T11:05:14.314Z",
+  "generatedAt": "2026-12-19T11:47:21.432Z",
   "environment": {
     "browser": "chromium",
+    "chromiumArgs": [
+      "--enable-precise-memory-info"
+    ],
     "viewport": {
       "width": 900,
       "height": 900
@@ -33,7 +36,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 79.89999999990687,
+        "modeCMountMs": 80.60000000009313,
         "dataNodeCount": 324,
         "visibleNodes": 324,
         "visibleLabels": 324,
@@ -44,7 +47,7 @@
           "graphEdgePaths": 1769,
           "captionTexts": 25,
           "totalDomNodes": 2486,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 8.928616523742676
         }
       },
       "navigationChain": [
@@ -57,13 +60,13 @@
         {
           "targetId": "org.springframework.beans.BeansException",
           "mechanism": "c-goto",
-          "ms": 840.1999999999534,
-          "gotoSettleMs": 621.6999999999534,
+          "ms": 776.5,
+          "gotoSettleMs": 547.2999999998137,
           "renderedCenterDistance": 0,
           "missingNeighbors": 29,
           "rebuildCount": 0,
-          "visibleRetention": 1,
-          "meanDisplacementPx": 0,
+          "visibleRetention": 0.96,
+          "meanDisplacementPx": 82.42426523334142,
           "unmeasurableCount": 0,
           "neighborSummary": {
             "tree": {
@@ -80,18 +83,23 @@
             },
             "total": 58,
             "text": "tree(near 1, periph 1, unlab 18, unmeas 0); cross(near 3, periph 5, unlab 30, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.beans.BeansException"
           }
         },
         {
           "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
           "mechanism": "c-goto",
-          "ms": 784.5999999998603,
-          "gotoSettleMs": 569.1000000000931,
+          "ms": 770.5,
+          "gotoSettleMs": 542.7999999998137,
           "renderedCenterDistance": 0,
           "missingNeighbors": 16,
           "rebuildCount": 0,
-          "visibleRetention": 1,
-          "meanDisplacementPx": 0,
+          "visibleRetention": 0.84,
+          "meanDisplacementPx": 134.93289813429055,
           "unmeasurableCount": 2,
           "neighborSummary": {
             "tree": {
@@ -108,18 +116,23 @@
             },
             "total": 22,
             "text": "tree(near 0, periph 1, unlab 2, unmeas 0); cross(near 0, periph 1, unlab 18, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.beans.AbstractNestablePropertyAccessor"
           }
         },
         {
           "targetId": "org.springframework.beans.MethodInvocationException",
           "mechanism": "c-goto",
-          "ms": 719.3000000000466,
-          "gotoSettleMs": 521.0999999998603,
+          "ms": 723.7000000001863,
+          "gotoSettleMs": 495.10000000009313,
           "renderedCenterDistance": 0,
           "missingNeighbors": 0,
           "rebuildCount": 0,
-          "visibleRetention": 1,
-          "meanDisplacementPx": 0,
+          "visibleRetention": 0.92,
+          "meanDisplacementPx": 82.55457812816178,
           "unmeasurableCount": 66,
           "neighborSummary": {
             "tree": {
@@ -136,7 +149,28 @@
             },
             "total": 2,
             "text": "tree(near 0, periph 1, unlab 0, unmeas 0); cross(near 0, periph 0, unlab 1, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.beans.MethodInvocationException"
           }
+        }
+      ],
+      "diskClickProbes": [
+        {
+          "probeId": "org.springframework.beans.BeansException",
+          "focusBefore": "org.springframework.beans.MethodInvocationException",
+          "ok": true,
+          "clicksToReach": 1,
+          "intermediates": 0
+        },
+        {
+          "probeId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "focusBefore": "org.springframework.beans.BeansException",
+          "ok": true,
+          "clicksToReach": 2,
+          "intermediates": 1
         }
       ],
       "screenshot": "slice-beans-focus.png"
@@ -167,7 +201,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 107.80000000004657,
+        "modeCMountMs": 81.89999999990687,
         "dataNodeCount": 681,
         "visibleNodes": 681,
         "visibleLabels": 681,
@@ -178,7 +212,7 @@
           "graphEdgePaths": 3598,
           "captionTexts": 25,
           "totalDomNodes": 5029,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 17.96747589111328
         }
       },
       "navigationChain": [
@@ -189,13 +223,13 @@
         {
           "targetId": "org.springframework.aot.generate.AccessControl",
           "mechanism": "c-goto",
-          "ms": 911.3000000000466,
-          "gotoSettleMs": 685.5,
+          "ms": 925.7999999998137,
+          "gotoSettleMs": 712.0999999996275,
           "renderedCenterDistance": 0,
           "missingNeighbors": 0,
           "rebuildCount": 0,
           "visibleRetention": 1,
-          "meanDisplacementPx": 0,
+          "meanDisplacementPx": 51.73627164547942,
           "unmeasurableCount": 0,
           "neighborSummary": {
             "tree": {
@@ -212,18 +246,23 @@
             },
             "total": 3,
             "text": "tree(near 1, periph 0, unlab 0, unmeas 0); cross(near 2, periph 0, unlab 0, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.aot.generate.AccessControl"
           }
         },
         {
           "targetId": "org.springframework.util.Assert",
           "mechanism": "c-goto",
-          "ms": 868.8999999999069,
-          "gotoSettleMs": 655.8999999999069,
+          "ms": 958.5,
+          "gotoSettleMs": 727.3000000002794,
           "renderedCenterDistance": 0,
           "missingNeighbors": 80,
           "rebuildCount": 0,
-          "visibleRetention": 1,
-          "meanDisplacementPx": 0,
+          "visibleRetention": 0.9629629629629629,
+          "meanDisplacementPx": 92.27253040647102,
           "unmeasurableCount": 0,
           "neighborSummary": {
             "tree": {
@@ -240,9 +279,15 @@
             },
             "total": 183,
             "text": "tree(near 1, periph 0, unlab 24, unmeas 0); cross(near 14, periph 0, unlab 144, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.util.Assert"
           }
         }
       ],
+      "diskClickProbes": [],
       "screenshot": "slice-core-focus.png"
     },
     "core-beans": {
@@ -271,7 +316,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 115.89999999990687,
+        "modeCMountMs": 135.5,
         "dataNodeCount": 1008,
         "visibleNodes": 1008,
         "visibleLabels": 1008,
@@ -282,7 +327,7 @@
           "graphEdgePaths": 6413,
           "captionTexts": 25,
           "totalDomNodes": 8498,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 19.5365629196167
         }
       },
       "navigationChain": [
@@ -294,13 +339,13 @@
         {
           "targetId": "org.springframework.asm.Type",
           "mechanism": "c-goto",
-          "ms": 1184.6999999999534,
-          "gotoSettleMs": 959.1999999999534,
+          "ms": 1376.5,
+          "gotoSettleMs": 988,
           "renderedCenterDistance": 0,
           "missingNeighbors": 57,
           "rebuildCount": 0,
           "visibleRetention": 1,
-          "meanDisplacementPx": 0,
+          "meanDisplacementPx": 48.56281900129566,
           "unmeasurableCount": 0,
           "neighborSummary": {
             "tree": {
@@ -317,21 +362,81 @@
             },
             "total": 96,
             "text": "tree(near 1, periph 0, unlab 58, unmeas 0); cross(near 4, periph 0, unlab 33, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.asm.Type"
           }
         },
         {
           "targetId": "org.springframework.asm.AnnotationVisitor",
-          "failed": true,
-          "phase": "navigation",
-          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+          "mechanism": "c-goto",
+          "ms": 954.4000000003725,
+          "gotoSettleMs": 727,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 15,
+          "rebuildCount": 0,
+          "visibleRetention": 0.9230769230769231,
+          "meanDisplacementPx": 90.32689276773247,
+          "unmeasurableCount": 469,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 0,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 0,
+              "peripheral": 0,
+              "unlabeled": 11,
+              "unmeasurable": 8
+            },
+            "total": 20,
+            "text": "tree(near 1, periph 0, unlab 0, unmeas 0); cross(near 0, periph 0, unlab 11, unmeas 8)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.asm.AnnotationVisitor"
+          }
         },
         {
           "targetId": "org.springframework.util.Assert",
-          "failed": true,
-          "phase": "navigation",
-          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+          "mechanism": "c-goto",
+          "ms": 1175.6000000000931,
+          "gotoSettleMs": 812.6000000000931,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 197,
+          "rebuildCount": 0,
+          "visibleRetention": 0.8518518518518519,
+          "meanDisplacementPx": 174.56969573038015,
+          "unmeasurableCount": 469,
+          "neighborSummary": {
+            "tree": {
+              "near": 2,
+              "peripheral": 0,
+              "unlabeled": 153,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 12,
+              "peripheral": 0,
+              "unlabeled": 113,
+              "unmeasurable": 0
+            },
+            "total": 280,
+            "text": "tree(near 2, periph 0, unlab 153, unmeas 0); cross(near 12, periph 0, unlab 113, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.util.Assert"
+          }
         }
       ],
+      "diskClickProbes": [],
       "screenshot": "slice-core-beans-focus.png"
     },
     "full": {
@@ -360,7 +465,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 213.60000000009313,
+        "modeCMountMs": 144.70000000018626,
         "dataNodeCount": 1575,
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -371,7 +476,7 @@
           "graphEdgePaths": 11417,
           "captionTexts": 25,
           "totalDomNodes": 14636,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 31.084792137145996
         }
       },
       "navigationChain": [
@@ -383,33 +488,114 @@
       "steps": [
         {
           "targetId": "org.springframework.beans.BeansException",
-          "failed": true,
-          "phase": "navigation",
-          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+          "mechanism": "c-goto",
+          "ms": 1572,
+          "gotoSettleMs": 1311.8000000002794,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 22,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 32.511795394865,
+          "unmeasurableCount": 215,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 37,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 6,
+              "peripheral": 0,
+              "unlabeled": 34,
+              "unmeasurable": 0
+            },
+            "total": 78,
+            "text": "tree(near 1, periph 0, unlab 37, unmeas 0); cross(near 6, periph 0, unlab 34, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.beans.BeansException"
+          }
         },
         {
           "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
-          "failed": true,
-          "phase": "navigation",
-          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+          "mechanism": "c-goto",
+          "ms": 1152,
+          "gotoSettleMs": 890.6000000000931,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 22,
+          "rebuildCount": 0,
+          "visibleRetention": 0.9615384615384616,
+          "meanDisplacementPx": 63.85354345868349,
+          "unmeasurableCount": 795,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 2,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 4,
+              "peripheral": 0,
+              "unlabeled": 16,
+              "unmeasurable": 10
+            },
+            "total": 33,
+            "text": "tree(near 1, periph 0, unlab 2, unmeas 0); cross(near 4, periph 0, unlab 16, unmeas 10)"
+          },
+          "diskClickReach": {
+            "ok": false,
+            "reason": "not-visible-in-view",
+            "intended": "org.springframework.beans.AbstractNestablePropertyAccessor"
+          }
         },
         {
           "targetId": "org.springframework.beans.NullValueInNestedPathException",
-          "failed": true,
-          "phase": "navigation",
-          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+          "mechanism": "c-goto",
+          "ms": 859.5999999996275,
+          "gotoSettleMs": 637.1000000000931,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 4,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 54.514640928094344,
+          "unmeasurableCount": 1052,
+          "neighborSummary": {
+            "tree": {
+              "near": 0,
+              "peripheral": 0,
+              "unlabeled": 1,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 0,
+              "peripheral": 0,
+              "unlabeled": 2,
+              "unmeasurable": 2
+            },
+            "total": 5,
+            "text": "tree(near 0, periph 0, unlab 1, unmeas 0); cross(near 0, periph 0, unlab 2, unmeas 2)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.beans.NullValueInNestedPathException"
+          }
         },
         {
           "targetId": "org.springframework.util.Assert",
           "mechanism": "c-goto",
-          "ms": 1870,
-          "gotoSettleMs": 1556.3999999999069,
+          "ms": 1353.8000000002794,
+          "gotoSettleMs": 978.2000000001863,
           "renderedCenterDistance": 0,
           "missingNeighbors": 280,
           "rebuildCount": 0,
-          "visibleRetention": 1,
-          "meanDisplacementPx": 0,
-          "unmeasurableCount": 37,
+          "visibleRetention": 0.9230769230769231,
+          "meanDisplacementPx": 166.71407937604494,
+          "unmeasurableCount": 1056,
           "neighborSummary": {
             "tree": {
               "near": 1,
@@ -425,7 +611,31 @@
             },
             "total": 435,
             "text": "tree(near 1, periph 0, unlab 231, unmeas 0); cross(near 7, periph 0, unlab 196, unmeas 0)"
+          },
+          "diskClickReach": {
+            "ok": true,
+            "reason": "disk-target-resolved",
+            "intended": "org.springframework.util.Assert"
           }
+        }
+      ],
+      "diskClickProbes": [
+        {
+          "probeId": "org.springframework.beans.BeansException",
+          "focusBefore": "org.springframework.util.Assert",
+          "ok": true,
+          "clicksToReach": 1,
+          "intermediates": 0
+        },
+        {
+          "probeId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "focusBefore": "org.springframework.beans.BeansException",
+          "ok": false,
+          "reason": "click-hit-wrong-node",
+          "intended": "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "landedOn": "org.springframework.beans.BeanUtils",
+          "clicksToReach": 1,
+          "intermediates": 0
         }
       ],
       "screenshot": "slice-full-focus.png"
@@ -440,7 +650,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 174.5,
+        "modeCMountMs": 139.10000000009313,
         "dataNodeCount": 1575,
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -451,13 +661,235 @@
           "graphEdgePaths": 96,
           "captionTexts": 25,
           "totalDomNodes": 3315,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 60.31168842315674
         }
       },
       "gotoSample": {
-        "failed": true,
-        "phase": "diagnostic-goto",
-        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "mechanism": "c-goto",
+        "ms": 646.9000000003725,
+        "gotoSettleMs": 429.5,
+        "renderedCenterDistance": 0,
+        "missingNeighbors": 22,
+        "rebuildCount": 0,
+        "visibleRetention": 0.96,
+        "meanDisplacementPx": 94.96595500003791,
+        "unmeasurableCount": 790,
+        "neighborBuckets": {
+          "total": 33,
+          "tree": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 2,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 4,
+            "peripheral": 0,
+            "unlabeled": 16,
+            "unmeasurable": 10
+          },
+          "neighbors": [
+            {
+              "id": "org.springframework.beans.AbstractPropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.000980340574802723,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.001960630599923022,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapper",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.19242351095507917,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapperImpl",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.037598800912741794,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeansException",
+              "linkKind": "tree",
+              "renderedDistance": 0.1038570865248663,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.beans.ConfigurablePropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27646701502655696,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.ConversionNotSupportedException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.DirectFieldAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2103302605011348,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyPathException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.MethodInvocationException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NotReadablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1585590579694267,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.NotWritablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NullValueInNestedPathException",
+              "linkKind": "tree",
+              "renderedDistance": 0.10385705521393007,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.033536687891933474,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyEditorRegistrySupport",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.21368406079406085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPath",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPathDepthExceededException",
+              "linkKind": "tree",
+              "renderedDistance": 0.11424274665869452,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyValue",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.TypeConverterDelegate",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27634263782624485,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.TypeMismatchException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.factory.annotation.Lookup",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.056327439812365085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cache.annotation.Caching",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.038641821700331626,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cglib.proxy.UndeclaredThrowableException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.22966013524370163,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.CollectionFactory",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.ResolvableType",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1920406489584478,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.core.convert.ConversionException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1968541843681034,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.ConverterNotFoundException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.convert.Property",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2756281302382853,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.TypeDescriptor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2697705270034448,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.lang.Nullable",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.18916813813703515,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.Assert",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.17945916470189896,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.ObjectUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.16513869793569322,
+              "visibilityClass": "near"
+            }
+          ]
+        }
       }
     },
     {
@@ -468,7 +900,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 181.5999999998603,
+        "modeCMountMs": 136.10000000009313,
         "dataNodeCount": 1575,
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -479,13 +911,235 @@
           "graphEdgePaths": 1574,
           "captionTexts": 25,
           "totalDomNodes": 4793,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 37.70973300933838
         }
       },
       "gotoSample": {
-        "failed": true,
-        "phase": "diagnostic-goto",
-        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "mechanism": "c-goto",
+        "ms": 743,
+        "gotoSettleMs": 510,
+        "renderedCenterDistance": 0,
+        "missingNeighbors": 22,
+        "rebuildCount": 0,
+        "visibleRetention": 0.96,
+        "meanDisplacementPx": 94.96595500003791,
+        "unmeasurableCount": 790,
+        "neighborBuckets": {
+          "total": 33,
+          "tree": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 2,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 4,
+            "peripheral": 0,
+            "unlabeled": 16,
+            "unmeasurable": 10
+          },
+          "neighbors": [
+            {
+              "id": "org.springframework.beans.AbstractPropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.000980340574802723,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.001960630599923022,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapper",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.19242351095507917,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapperImpl",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.037598800912741794,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeansException",
+              "linkKind": "tree",
+              "renderedDistance": 0.1038570865248663,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.beans.ConfigurablePropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27646701502655696,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.ConversionNotSupportedException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.DirectFieldAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2103302605011348,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyPathException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.MethodInvocationException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NotReadablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1585590579694267,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.NotWritablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NullValueInNestedPathException",
+              "linkKind": "tree",
+              "renderedDistance": 0.10385705521393007,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.033536687891933474,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyEditorRegistrySupport",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.21368406079406085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPath",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPathDepthExceededException",
+              "linkKind": "tree",
+              "renderedDistance": 0.11424274665869452,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyValue",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.TypeConverterDelegate",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27634263782624485,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.TypeMismatchException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.factory.annotation.Lookup",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.056327439812365085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cache.annotation.Caching",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.038641821700331626,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cglib.proxy.UndeclaredThrowableException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.22966013524370163,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.CollectionFactory",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.ResolvableType",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1920406489584478,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.core.convert.ConversionException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1968541843681034,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.ConverterNotFoundException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.convert.Property",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2756281302382853,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.TypeDescriptor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2697705270034448,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.lang.Nullable",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.18916813813703515,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.Assert",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.17945916470189896,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.ObjectUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.16513869793569322,
+              "visibilityClass": "near"
+            }
+          ]
+        }
       }
     },
     {
@@ -496,7 +1150,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 163.10000000009313,
+        "modeCMountMs": 146.3000000002794,
         "dataNodeCount": 1575,
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -507,13 +1161,235 @@
           "graphEdgePaths": 0,
           "captionTexts": 25,
           "totalDomNodes": 3219,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 53.4442138671875
         }
       },
       "gotoSample": {
-        "failed": true,
-        "phase": "diagnostic-goto",
-        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "mechanism": "c-goto",
+        "ms": 717.2999999998137,
+        "gotoSettleMs": 482.89999999990687,
+        "renderedCenterDistance": 0,
+        "missingNeighbors": 22,
+        "rebuildCount": 0,
+        "visibleRetention": 0.96,
+        "meanDisplacementPx": 94.96595500003791,
+        "unmeasurableCount": 790,
+        "neighborBuckets": {
+          "total": 33,
+          "tree": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 2,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 4,
+            "peripheral": 0,
+            "unlabeled": 16,
+            "unmeasurable": 10
+          },
+          "neighbors": [
+            {
+              "id": "org.springframework.beans.AbstractPropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.000980340574802723,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.001960630599923022,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapper",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.19242351095507917,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapperImpl",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.037598800912741794,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeansException",
+              "linkKind": "tree",
+              "renderedDistance": 0.1038570865248663,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.beans.ConfigurablePropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27646701502655696,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.ConversionNotSupportedException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.DirectFieldAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2103302605011348,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyPathException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.MethodInvocationException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NotReadablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1585590579694267,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.NotWritablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NullValueInNestedPathException",
+              "linkKind": "tree",
+              "renderedDistance": 0.10385705521393007,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.033536687891933474,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyEditorRegistrySupport",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.21368406079406085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPath",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPathDepthExceededException",
+              "linkKind": "tree",
+              "renderedDistance": 0.11424274665869452,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyValue",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.TypeConverterDelegate",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27634263782624485,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.TypeMismatchException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.factory.annotation.Lookup",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.056327439812365085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cache.annotation.Caching",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.038641821700331626,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cglib.proxy.UndeclaredThrowableException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.22966013524370163,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.CollectionFactory",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.ResolvableType",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1920406489584478,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.core.convert.ConversionException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1968541843681034,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.ConverterNotFoundException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.convert.Property",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2756281302382853,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.TypeDescriptor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2697705270034448,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.lang.Nullable",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.18916813813703515,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.Assert",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.17945916470189896,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.ObjectUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.16513869793569322,
+              "visibilityClass": "near"
+            }
+          ]
+        }
       }
     },
     {
@@ -524,7 +1400,7 @@
         "labels": "on"
       },
       "mount": {
-        "modeCMountMs": 179.19999999995343,
+        "modeCMountMs": 164.89999999990687,
         "dataNodeCount": 1575,
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -535,13 +1411,235 @@
           "graphEdgePaths": 11417,
           "captionTexts": 25,
           "totalDomNodes": 14409,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 52.335208892822266
         }
       },
       "gotoSample": {
-        "failed": true,
-        "phase": "diagnostic-goto",
-        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "mechanism": "c-rebuild",
+        "ms": 3260.7000000001863,
+        "gotoSettleMs": 906.6000000000931,
+        "renderedCenterDistance": 0.1498445647954179,
+        "missingNeighbors": 20,
+        "rebuildCount": 1,
+        "visibleRetention": 0.96,
+        "meanDisplacementPx": 170.49295420802724,
+        "unmeasurableCount": 851,
+        "neighborBuckets": {
+          "total": 33,
+          "tree": {
+            "near": 1,
+            "peripheral": 0,
+            "unlabeled": 2,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 4,
+            "peripheral": 0,
+            "unlabeled": 16,
+            "unmeasurable": 10
+          },
+          "neighbors": [
+            {
+              "id": "org.springframework.beans.AbstractPropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.000980340574802723,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1081628140914842,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapper",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.19242351095507917,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapperImpl",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.037598800912741794,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeansException",
+              "linkKind": "tree",
+              "renderedDistance": 0.10385705521393007,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.beans.ConfigurablePropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.23962388317735056,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.ConversionNotSupportedException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.DirectFieldAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2761123293912713,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyPathException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.MethodInvocationException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NotReadablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.21442118507904578,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.NotWritablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NullValueInNestedPathException",
+              "linkKind": "tree",
+              "renderedDistance": 0.10385705521393007,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.033536687891933474,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyEditorRegistrySupport",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.21368406079406085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPath",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPathDepthExceededException",
+              "linkKind": "tree",
+              "renderedDistance": 0.11424274665869452,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyValue",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.TypeConverterDelegate",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.23870869206552903,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.TypeMismatchException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.factory.annotation.Lookup",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.17863121723836062,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cache.annotation.Caching",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.18251365342489034,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cglib.proxy.UndeclaredThrowableException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.22966013524370163,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.CollectionFactory",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.ResolvableType",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1920406489584478,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.core.convert.ConversionException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.23753753839571634,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.ConverterNotFoundException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.convert.Property",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2756281302382853,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.TypeDescriptor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2697705270034448,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.lang.Nullable",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.18916813813703515,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.Assert",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.17945916470189896,
+              "visibilityClass": "near"
+            },
+            {
+              "id": "org.springframework.util.ObjectUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1492526853411651,
+              "visibilityClass": "near"
+            }
+          ]
+        }
       }
     },
     {
@@ -552,7 +1650,7 @@
         "labels": "off"
       },
       "mount": {
-        "modeCMountMs": 241.79999999981374,
+        "modeCMountMs": 140.10000000009313,
         "dataNodeCount": 1575,
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -563,18 +1661,240 @@
           "graphEdgePaths": 11417,
           "captionTexts": 0,
           "totalDomNodes": 14611,
-          "jsHeapUsedMb": 9.5367431640625
+          "jsHeapUsedMb": 28.004310607910156
         }
       },
       "gotoSample": {
-        "failed": true,
-        "phase": "diagnostic-goto",
-        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "mechanism": "c-goto",
+        "ms": 1261.8999999999069,
+        "gotoSettleMs": 1028.5,
+        "renderedCenterDistance": 0,
+        "missingNeighbors": 22,
+        "rebuildCount": 0,
+        "visibleRetention": 1,
+        "meanDisplacementPx": null,
+        "unmeasurableCount": 791,
+        "neighborBuckets": {
+          "total": 33,
+          "tree": {
+            "near": 0,
+            "peripheral": 0,
+            "unlabeled": 3,
+            "unmeasurable": 0
+          },
+          "crossLink": {
+            "near": 0,
+            "peripheral": 0,
+            "unlabeled": 20,
+            "unmeasurable": 10
+          },
+          "neighbors": [
+            {
+              "id": "org.springframework.beans.AbstractPropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.000980340574802723,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.001960630599923022,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapper",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.19242351095507917,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeanWrapperImpl",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.037598800912741794,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.BeansException",
+              "linkKind": "tree",
+              "renderedDistance": 0.1038570865248663,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.ConfigurablePropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27646701502655696,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.ConversionNotSupportedException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.DirectFieldAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2103302605011348,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.InvalidPropertyPathException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.MethodInvocationException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NotReadablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1585590579694267,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.NotWritablePropertyException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.NullValueInNestedPathException",
+              "linkKind": "tree",
+              "renderedDistance": 0.10385705521393007,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyAccessor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.033536687891933474,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyEditorRegistrySupport",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.21368406079406085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPath",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.PropertyPathDepthExceededException",
+              "linkKind": "tree",
+              "renderedDistance": 0.11424274665869452,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.PropertyValue",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.TypeConverterDelegate",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.27634263782624485,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.beans.TypeMismatchException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.beans.factory.annotation.Lookup",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.056327439812365085,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cache.annotation.Caching",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.038641821700331626,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.cglib.proxy.UndeclaredThrowableException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.22966013524370163,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.CollectionFactory",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.ResolvableType",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1920406489584478,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.ConversionException",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.1968541843681034,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.ConverterNotFoundException",
+              "linkKind": "cross-link",
+              "renderedDistance": null,
+              "visibilityClass": "unmeasurable"
+            },
+            {
+              "id": "org.springframework.core.convert.Property",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2756281302382853,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.core.convert.TypeDescriptor",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.2697705270034448,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.lang.Nullable",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.18916813813703515,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.util.Assert",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.17945916470189896,
+              "visibilityClass": "unlabeled"
+            },
+            {
+              "id": "org.springframework.util.ObjectUtils",
+              "linkKind": "cross-link",
+              "renderedDistance": 0.16513869793569322,
+              "visibilityClass": "unlabeled"
+            }
+          ]
+        }
       }
     }
   ],
   "baselineFullMount": {
-    "modeCMountMs": 213.60000000009313,
+    "modeCMountMs": 144.70000000018626,
     "dataNodeCount": 1575,
     "visibleNodes": 1575,
     "visibleLabels": 1575,
@@ -585,7 +1905,7 @@
       "graphEdgePaths": 11417,
       "captionTexts": 25,
       "totalDomNodes": 14636,
-      "jsHeapUsedMb": 9.5367431640625
+      "jsHeapUsedMb": 31.084792137145996
     }
   }
 }

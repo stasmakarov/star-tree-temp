@@ -29,36 +29,37 @@ function labelPrefix(role) {
         return '↔ ';
     return '';
 }
-function neighborRole(graph, focusId, id) {
-    if (id === focusId)
-        return 'focus';
-    let out = false;
-    let inn = false;
+function neighborRoleMap(graph, focusId) {
+    const callers = new Set();
+    const callees = new Set();
     for (const e of graph.edges) {
         if (e.kind !== 'calls' || !e.directed)
             continue;
-        if (e.from === focusId && e.to === id)
-            out = true;
-        if (e.from === id && e.to === focusId)
-            inn = true;
+        if (e.from === focusId)
+            callees.add(e.to);
+        if (e.to === focusId)
+            callers.add(e.from);
     }
-    if (out && inn)
-        return 'both';
-    if (inn)
-        return 'caller';
-    if (out)
-        return 'callee';
-    return 'other';
+    const roles = new Map();
+    for (const id of callers) {
+        roles.set(id, callees.has(id) ? 'both' : 'caller');
+    }
+    for (const id of callees) {
+        if (!roles.has(id))
+            roles.set(id, 'callee');
+    }
+    return roles;
 }
 export function applyFocusSemantics(ht, graph, focusId) {
     const byId = new Map(graph.vertices.map(v => [v.id, v]));
+    const roles = neighborRoleMap(graph, focusId);
     if (!ht.data)
         return;
     ht.data.each((n) => {
         const id = graphIdOfNode(n);
         if (!id)
             return;
-        const role = neighborRole(graph, focusId, id);
+        const role = id === focusId ? 'focus' : (roles.get(id) ?? 'other');
         const short = byId.get(id)?.label || id;
         const label = role === 'focus' || role === 'other' ? short : labelPrefix(role) + short;
         n.precalc.label = label;

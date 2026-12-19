@@ -77,14 +77,12 @@ export async function initStressApp(
 
     let snapshotBefore = captureContextSnapshot(bundle.ht, parent, bundle.index)
 
-    const navigate = async (targetId: string): Promise<StressStepSample> => {
-        const result: NavStepResult = await bundle.gotoPersistentC(targetId)
-        await new Promise(r => setTimeout(r, 200))
+    const buildStepSample = (
+        targetId: string,
+        result: Pick<NavStepResult, 'mechanism' | 'ms' | 'gotoSettleMs' | 'renderedCenterDistance'>,
+    ): StressStepSample => {
         const snapshotAfter = captureContextSnapshot(bundle.ht, parent, bundle.index)
         const continuity = continuityBetween(snapshotBefore, snapshotAfter)
-        const labeled = labeledGraphIdsFromDom(parent, bundle.index)
-        const visible = visibleGraphIdsFromDom(parent, bundle.ht, bundle.index)
-        probeVisibilityRebuild(graph, targetId, labeled, visible)
         const neighbors = analyzeDirectNeighbors(
             graph, targetId, bundle.ht, parent, bundle.index, bundle.getPersistent(),
         )
@@ -106,12 +104,38 @@ export async function initStressApp(
         return sample
     }
 
+    const beginStepCapture = () => {
+        snapshotBefore = captureContextSnapshot(bundle.ht, parent, bundle.index)
+    }
+
+    const finishStepCapture = (targetId: string): StressStepSample => {
+        const rendered = measureRenderedFocus(bundle.ht, parent, bundle.index, targetId)
+        return buildStepSample(targetId, {
+            mechanism: 'c-goto',
+            ms: 0,
+            gotoSettleMs: null,
+            renderedCenterDistance: rendered.centerDistance,
+        })
+    }
+
+    const navigate = async (targetId: string): Promise<StressStepSample> => {
+        const t0 = performance.now()
+        const result: NavStepResult = await bundle.gotoPersistentC(targetId)
+        await new Promise(r => setTimeout(r, 200))
+        return buildStepSample(targetId, {
+            ...result,
+            ms: result.ms || (performance.now() - t0),
+        })
+    }
+
     return {
         graph,
         meta,
         bundle,
         mountMetrics,
         navigate,
+        beginStepCapture,
+        finishStepCapture,
         measureRenderedFocus: (id: string) => measureRenderedFocus(bundle.ht, parent, bundle.index, id),
         getCenterGraphId: () => centerGraphId(bundle.ht),
         getFocusId: () => bundle.getFocusId(),

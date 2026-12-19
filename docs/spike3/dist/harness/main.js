@@ -91,6 +91,9 @@ async function main() {
         getMissingNeighbors: () => window.spike3Results?.missingNeighbors ?? 0,
         mountMetrics: () => app.mountMetrics(),
         navigate: navigateWrap,
+        beginStepCapture: () => app.beginStepCapture(),
+        finishStepCapture: (id) => app.finishStepCapture(id),
+        measureStepNavigate: async (id) => navigateWrap(id),
         buildNavigationChain: (maxDepth) => {
             const p = app.bundle.getPersistent();
             return navigationChainFromRoot(p.parentMap, p.treeRootId, p.depth, maxDepth);
