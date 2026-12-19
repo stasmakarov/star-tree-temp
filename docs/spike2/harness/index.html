@@ -43,12 +43,13 @@
 <body>
     <header>
         <strong>Spike 2 code nav</strong>
-        <code>?mode=code&amp;nav=a|b|ab&amp;compare=1</code>
+        <code>?mode=code&amp;nav=a|b|ab|c&amp;compare=1</code>
         <label>Навигация
             <select id="nav-mode">
                 <option value="b">B — gotoNode + семантика</option>
                 <option value="ab">AB — gotoNode, затем setModel</option>
                 <option value="a">A — setModel rebuild</option>
+                <option value="c">C — постоянный spanning tree + goto</option>
             </select>
         </label>
         <span id="mode-ran" title="Последний механизм">—</span>

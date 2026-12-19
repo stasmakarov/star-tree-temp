@@ -1,4 +1,5 @@
-import { countMissingNeighbors, visibleGraphIds, measureRenderedFocus, } from './focus-semantics.js';
+import { countMissingNeighborsInView, measureRenderedFocus, labeledGraphIdsFromDom, visibleGraphIdsFromDom, } from './focus-semantics.js';
+import { analyzeDirectNeighbors, captureContextSnapshot, continuityBetween, probeVisibilityRebuild, RENDERED_CENTER_THRESHOLD, } from './context-metrics.js';
 export function measureView(ht) {
     const cache = ht.unitdisk?.cache ?? ht.state?.transformation?.cache;
     const nodes = cache?.unculledNodes?.filter((n) => !n.isOut) || [];
@@ -25,9 +26,10 @@ export function jumpPx(before, after, svg) {
     const scale = w / (vb.width || 1000);
     return Math.hypot((after.x - before.x) * scale, (after.y - before.y) * scale);
 }
-export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequence, mode, initialFocus) {
+export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequence, mode, initialFocus, bundle) {
     const samples = [];
     const svg = treeParent.querySelector('svg');
+    let snapshotBefore = captureContextSnapshot(ht, treeParent);
     for (let i = 0; i < sequence.length; i++) {
         const step = sequence[i];
         const focusFrom = samples.length ? samples[samples.length - 1].focusTo : initialFocus;
@@ -40,7 +42,16 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
         const jump = centerBefore && after.centerPos
             ? jumpPx(centerBefore, after.centerPos, svg)
             : null;
-        const missing = countMissingNeighbors(graph, step, visibleGraphIds(ht));
+        const visible = visibleGraphIdsFromDom(treeParent, ht);
+        const labeled = labeledGraphIdsFromDom(treeParent, ht);
+        const missing = countMissingNeighborsInView(graph, step, treeParent, ht, mode);
+        const snapshotAfter = captureContextSnapshot(ht, treeParent);
+        const continuity = continuityBetween(snapshotBefore, snapshotAfter);
+        const visibilityProbe = probeVisibilityRebuild(graph, step, labeled, visible);
+        let directNeighbors = null;
+        if (mode === 'c' && bundle) {
+            directNeighbors = analyzeDirectNeighbors(graph, step, ht, treeParent, bundle.getPersistent());
+        }
         samples.push({
             step: `nav-${i}-${step}`,
             navMode: mode,
@@ -54,10 +65,23 @@ export async function runCompareSequence(runNavStep, ht, graph, treeParent, sequ
             centerGraphId: after.centerGraphId,
             centerMatchesTarget: result.centerMatchesTarget === true,
             renderedCenterDistance: result.renderedCenterDistance,
+            renderedCenterThreshold: RENDERED_CENTER_THRESHOLD,
             starNearTarget: rendered.starNearTarget,
             missingNeighbors: missing,
             centerLabel: after.centerLabel,
+            rebuildReason: result.rebuildReason,
+            visibleRetention: continuity.visibleRetention,
+            meanDisplacementPx: continuity.meanDisplacementPx,
+            wouldRebuildByVisibility: visibilityProbe.wouldRebuildByVisibility,
+            neighborVisibleRatio: visibilityProbe.neighborVisibleRatio,
+            neighborLabeledRatio: visibilityProbe.neighborLabeledRatio,
+            directNeighbors,
+            rebuildCountAfterStep: mode === 'c' && bundle ? bundle.getRebuildCount() : null,
+            gotoSettleMs: result.gotoSettleMs ?? null,
+            unmeasurableCount: continuity.unmeasurableCount,
+            centerMeasuredBy: result.centerMeasuredBy ?? null,
         });
+        snapshotBefore = snapshotAfter;
     }
     return samples;
 }
