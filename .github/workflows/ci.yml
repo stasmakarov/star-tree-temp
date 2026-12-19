@@ -37,6 +37,9 @@ jobs:
       - name: Build FishEye spike3 harness
         run: npm run spike3:build
 
+      - name: Build FishEye spike4 harness
+        run: npm run spike4:build
+
       - name: Install test dependencies
         working-directory: test
         run: npm ci

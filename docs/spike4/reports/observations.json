@@ -1,0 +1,822 @@
+{
+  "hubAnalysis": {
+    "generatedAt": "2026-12-19T14:52:43.205Z",
+    "canonicalRoot": "org.springframework.context.support.AbstractApplicationContext",
+    "fullVertexCount": 1575,
+    "comparison": [
+      {
+        "rule": "unfiltered",
+        "droppedCount": 0,
+        "wccSize": 1575,
+        "directedEdges": 11417,
+        "bfsMaxDepth": 4,
+        "depthHistogram": {
+          "0": 1,
+          "1": 86,
+          "2": 1089,
+          "3": 370,
+          "4": 29
+        },
+        "droppedSample": []
+      },
+      {
+        "rule": "lang.*",
+        "droppedCount": 5,
+        "wccSize": 1565,
+        "directedEdges": 10476,
+        "bfsMaxDepth": 4,
+        "depthHistogram": {
+          "0": 1,
+          "1": 85,
+          "2": 839,
+          "3": 585,
+          "4": 55
+        },
+        "droppedSample": [
+          "org.springframework.lang.Contract",
+          "org.springframework.lang.NonNull",
+          "org.springframework.lang.NonNullApi",
+          "org.springframework.lang.NonNullFields",
+          "org.springframework.lang.Nullable"
+        ]
+      },
+      {
+        "rule": "deg>=150",
+        "droppedCount": 4,
+        "wccSize": 1564,
+        "directedEdges": 9694,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 84,
+          "2": 673,
+          "3": 685,
+          "4": 113,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "deg>=100",
+        "droppedCount": 12,
+        "wccSize": 1556,
+        "directedEdges": 8741,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 79,
+          "2": 551,
+          "3": 753,
+          "4": 164,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.asm.Type",
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.beans.factory.config.BeanDefinition",
+          "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+          "org.springframework.context.annotation.Bean",
+          "org.springframework.context.annotation.ConfigurationClassPostProcessor",
+          "org.springframework.core.io.Resource",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "deg>=75",
+        "droppedCount": 19,
+        "wccSize": 1,
+        "directedEdges": 0,
+        "bfsMaxDepth": 0,
+        "depthHistogram": {
+          "0": 1
+        },
+        "droppedSample": [
+          "org.springframework.asm.Type",
+          "org.springframework.beans.BeansException",
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.beans.factory.config.BeanDefinition",
+          "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+          "org.springframework.context.ApplicationContext",
+          "org.springframework.context.annotation.Bean",
+          "org.springframework.context.annotation.Configuration",
+          "org.springframework.context.annotation.ConfigurationClassPostProcessor",
+          "org.springframework.context.support.AbstractApplicationContext",
+          "org.springframework.core.ResolvableType",
+          "org.springframework.core.io.Resource",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.CollectionUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.ReflectionUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "deg>=50",
+        "droppedCount": 49,
+        "wccSize": 1,
+        "directedEdges": 0,
+        "bfsMaxDepth": 0,
+        "depthHistogram": {
+          "0": 1
+        },
+        "droppedSample": [
+          "org.springframework.asm.ClassVisitor",
+          "org.springframework.asm.Type",
+          "org.springframework.beans.BeanUtils",
+          "org.springframework.beans.BeansException",
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.beans.factory.FactoryBean",
+          "org.springframework.beans.factory.InitializingBean",
+          "org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor",
+          "org.springframework.beans.factory.config.BeanDefinition",
+          "org.springframework.beans.factory.config.ConfigurableBeanFactory",
+          "org.springframework.beans.factory.config.ConfigurableListableBeanFactory",
+          "org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory",
+          "org.springframework.beans.factory.support.AbstractBeanDefinition",
+          "org.springframework.beans.factory.support.AbstractBeanFactory",
+          "org.springframework.beans.factory.support.BeanDefinitionRegistry",
+          "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+          "org.springframework.beans.factory.support.RootBeanDefinition",
+          "org.springframework.beans.factory.xml.BeanDefinitionParserDelegate",
+          "org.springframework.cache.Cache",
+          "org.springframework.cache.interceptor.CacheAspectSupport",
+          "org.springframework.cglib.core.Predicate",
+          "org.springframework.context.ApplicationContext",
+          "org.springframework.context.annotation.AnnotationConfigUtils",
+          "org.springframework.context.annotation.Bean"
+        ]
+      },
+      {
+        "rule": "top-5",
+        "droppedCount": 5,
+        "wccSize": 1563,
+        "directedEdges": 9541,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 83,
+          "2": 659,
+          "3": 697,
+          "4": 115,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "top-10",
+        "droppedCount": 10,
+        "wccSize": 1558,
+        "directedEdges": 8950,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 80,
+          "2": 580,
+          "3": 743,
+          "4": 146,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.asm.Type",
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.beans.factory.config.BeanDefinition",
+          "org.springframework.context.annotation.Bean",
+          "org.springframework.core.io.Resource",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "top-15",
+        "droppedCount": 15,
+        "wccSize": 1553,
+        "directedEdges": 8448,
+        "bfsMaxDepth": 8,
+        "depthHistogram": {
+          "0": 1,
+          "1": 77,
+          "2": 509,
+          "3": 775,
+          "4": 181,
+          "5": 7,
+          "6": 1,
+          "7": 1,
+          "8": 1
+        },
+        "droppedSample": [
+          "org.springframework.asm.Type",
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.beans.factory.config.BeanDefinition",
+          "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+          "org.springframework.context.ApplicationContext",
+          "org.springframework.context.annotation.Bean",
+          "org.springframework.context.annotation.Configuration",
+          "org.springframework.context.annotation.ConfigurationClassPostProcessor",
+          "org.springframework.core.ResolvableType",
+          "org.springframework.core.io.Resource",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "top-20",
+        "droppedCount": 20,
+        "wccSize": 1,
+        "directedEdges": 0,
+        "bfsMaxDepth": 0,
+        "depthHistogram": {
+          "0": 1
+        },
+        "droppedSample": [
+          "org.springframework.asm.Type",
+          "org.springframework.beans.BeansException",
+          "org.springframework.beans.factory.BeanFactory",
+          "org.springframework.beans.factory.config.BeanDefinition",
+          "org.springframework.beans.factory.support.AbstractBeanFactory",
+          "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+          "org.springframework.context.ApplicationContext",
+          "org.springframework.context.annotation.Bean",
+          "org.springframework.context.annotation.Configuration",
+          "org.springframework.context.annotation.ConfigurationClassPostProcessor",
+          "org.springframework.context.support.AbstractApplicationContext",
+          "org.springframework.core.ResolvableType",
+          "org.springframework.core.io.Resource",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.CollectionUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.ReflectionUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "H4",
+        "droppedCount": 8,
+        "wccSize": 1555,
+        "directedEdges": 9653,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 84,
+          "2": 672,
+          "3": 683,
+          "4": 107,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.lang.Contract",
+          "org.springframework.lang.NonNull",
+          "org.springframework.lang.NonNullApi",
+          "org.springframework.lang.NonNullFields",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "H4+",
+        "droppedCount": 11,
+        "wccSize": 1552,
+        "directedEdges": 9382,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 81,
+          "2": 599,
+          "3": 716,
+          "4": 147,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.lang.Contract",
+          "org.springframework.lang.NonNull",
+          "org.springframework.lang.NonNullApi",
+          "org.springframework.lang.NonNullFields",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.CollectionUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.ReflectionUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "util.* deg>=50",
+        "droppedCount": 6,
+        "wccSize": 1566,
+        "directedEdges": 10311,
+        "bfsMaxDepth": 5,
+        "depthHistogram": {
+          "0": 1,
+          "1": 82,
+          "2": 1035,
+          "3": 408,
+          "4": 37,
+          "5": 3
+        },
+        "droppedSample": [
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.CollectionUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.ReflectionUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      },
+      {
+        "rule": "lang ∪ util.*",
+        "droppedCount": 11,
+        "wccSize": 1552,
+        "directedEdges": 9382,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 81,
+          "2": 599,
+          "3": 716,
+          "4": 147,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "droppedSample": [
+          "org.springframework.lang.Contract",
+          "org.springframework.lang.NonNull",
+          "org.springframework.lang.NonNullApi",
+          "org.springframework.lang.NonNullFields",
+          "org.springframework.lang.Nullable",
+          "org.springframework.util.Assert",
+          "org.springframework.util.ClassUtils",
+          "org.springframework.util.CollectionUtils",
+          "org.springframework.util.ObjectUtils",
+          "org.springframework.util.ReflectionUtils",
+          "org.springframework.util.StringUtils"
+        ]
+      }
+    ],
+    "h4": {
+      "droppedVertexIds": [
+        "org.springframework.lang.Contract",
+        "org.springframework.lang.NonNull",
+        "org.springframework.lang.NonNullApi",
+        "org.springframework.lang.NonNullFields",
+        "org.springframework.lang.Nullable",
+        "org.springframework.util.Assert",
+        "org.springframework.util.ClassUtils",
+        "org.springframework.util.StringUtils"
+      ],
+      "droppedCount": 8,
+      "disconnectedAfterFilter": [
+        "org.springframework.core.ExceptionDepthComparator",
+        "org.springframework.util.AlternativeJdkIdGenerator",
+        "org.springframework.util.CommonsLogWriter",
+        "org.springframework.util.IdGenerator",
+        "org.springframework.util.JdkIdGenerator",
+        "org.springframework.util.SerializationUtils",
+        "org.springframework.util.SimpleIdGenerator",
+        "org.springframework.util.comparator.BooleanComparator",
+        "org.springframework.util.comparator.InstanceComparator",
+        "org.springframework.util.concurrent.DelegatingCompletableFuture",
+        "org.springframework.util.concurrent.FutureAdapter",
+        "org.springframework.util.xml.SimpleNamespaceContext"
+      ],
+      "stats": {
+        "vertexCount": 1555,
+        "directedEdgeCount": 9653,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 84,
+          "2": 672,
+          "3": 683,
+          "4": 107,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        }
+      }
+    },
+    "h4plus": {
+      "stats": {
+        "vertexCount": 1552,
+        "directedEdgeCount": 9382,
+        "bfsMaxDepth": 7,
+        "depthHistogram": {
+          "0": 1,
+          "1": 81,
+          "2": 599,
+          "3": 716,
+          "4": 147,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        }
+      },
+      "extraDroppedUtil": [
+        "org.springframework.util.CollectionUtils",
+        "org.springframework.util.ObjectUtils",
+        "org.springframework.util.ReflectionUtils"
+      ]
+    }
+  },
+  "generatedAt": "2026-12-19T14:52:42.930Z",
+  "environment": {
+    "browser": "chromium",
+    "chromiumArgs": [
+      "--enable-precise-memory-info"
+    ]
+  },
+  "scenarios": {
+    "before": {
+      "name": "before",
+      "config": {
+        "hubs": "show",
+        "edges": "focus",
+        "labels": "default",
+        "nodes": "all"
+      },
+      "mountMs": 176.10000000009313,
+      "mount": {
+        "modeCMountMs": 176.10000000009313,
+        "dataNodeCount": 1575,
+        "mountedVertexCount": 1575,
+        "dom": {
+          "svgElementCount": 3313,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 96,
+          "captionTexts": 25,
+          "totalDomNodes": 3315,
+          "jsHeapUsedMb": 26.30204963684082
+        },
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 96
+      },
+      "depthWalk": {
+        "chain": [
+          "org.springframework.context.support.AbstractApplicationContext",
+          "org.springframework.beans.BeansException",
+          "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "org.springframework.beans.NullValueInNestedPathException"
+        ],
+        "steps": [
+          {
+            "targetId": "org.springframework.beans.BeansException",
+            "mechanism": "c-goto",
+            "ms": 744.4000000001397,
+            "gotoSettleMs": 505.4000000001397,
+            "renderedCenterDistance": 0,
+            "missingNeighbors": 14,
+            "rebuildCount": 0,
+            "labeledDirectNeighbors": 7,
+            "hiddenHubsConnected": 0,
+            "heapMb": 30.264975547790527
+          },
+          {
+            "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+            "mechanism": "c-goto",
+            "ms": 654.0999999998603,
+            "gotoSettleMs": 432.19999999995343,
+            "renderedCenterDistance": 0,
+            "missingNeighbors": 19,
+            "rebuildCount": 0,
+            "labeledDirectNeighbors": 5,
+            "hiddenHubsConnected": 0,
+            "heapMb": 27.269768714904785
+          },
+          {
+            "targetId": "org.springframework.beans.NullValueInNestedPathException",
+            "mechanism": "c-goto",
+            "ms": 682.8000000000466,
+            "gotoSettleMs": 446.69999999995343,
+            "renderedCenterDistance": 0,
+            "missingNeighbors": 4,
+            "rebuildCount": 0,
+            "labeledDirectNeighbors": 0,
+            "hiddenHubsConnected": 0,
+            "heapMb": 15.577559471130371
+          }
+        ]
+      },
+      "hubProbeAAC": {
+        "focusId": "org.springframework.context.support.AbstractApplicationContext",
+        "missingNeighbors": 16,
+        "labeledDirectNeighbors": 27,
+        "hiddenHubsConnected": 0,
+        "rebuildCount": 0,
+        "mechanism": "c-goto"
+      },
+      "hubProbeDLBF": {
+        "focusId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+        "missingNeighbors": 40,
+        "labeledDirectNeighbors": 12,
+        "hiddenHubsConnected": 0,
+        "rebuildCount": 0,
+        "mechanism": "c-goto"
+      }
+    },
+    "after": {
+      "name": "after",
+      "config": {
+        "hubs": "hide",
+        "edges": "focus",
+        "labels": "priority",
+        "nodes": "all"
+      },
+      "mountMs": 368.89999999990687,
+      "mount": {
+        "modeCMountMs": 368.89999999990687,
+        "dataNodeCount": 1555,
+        "mountedVertexCount": 1555,
+        "dom": {
+          "svgElementCount": 3284,
+          "nodeCircles": 1553,
+          "graphEdgePaths": 94,
+          "captionTexts": 41,
+          "totalDomNodes": 3286,
+          "jsHeapUsedMb": 35.26785850524902
+        },
+        "visibleNodes": 1553,
+        "visibleLabels": 1553,
+        "visibleEdgePaths": 94
+      },
+      "depthWalk": {
+        "chain": [
+          "org.springframework.context.support.AbstractApplicationContext",
+          "org.springframework.beans.BeansException",
+          "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "org.springframework.beans.ConversionNotSupportedException"
+        ],
+        "steps": [
+          {
+            "targetId": "org.springframework.beans.BeansException",
+            "mechanism": "c-goto",
+            "ms": 1706.4000000001397,
+            "gotoSettleMs": 1330.3000000000466,
+            "renderedCenterDistance": 0,
+            "missingNeighbors": 21,
+            "rebuildCount": 0,
+            "labeledDirectNeighbors": 34,
+            "hiddenHubsConnected": 1,
+            "heapMb": 37.70737171173096
+          },
+          {
+            "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+            "mechanism": "c-goto",
+            "ms": 1319.3000000000466,
+            "gotoSettleMs": 1014.7999999998137,
+            "renderedCenterDistance": 0,
+            "missingNeighbors": 14,
+            "rebuildCount": 0,
+            "labeledDirectNeighbors": 16,
+            "hiddenHubsConnected": 2,
+            "heapMb": 27.51668643951416
+          },
+          {
+            "targetId": "org.springframework.beans.ConversionNotSupportedException",
+            "mechanism": "c-goto",
+            "ms": 870.6999999999534,
+            "gotoSettleMs": 619.5,
+            "renderedCenterDistance": 0,
+            "missingNeighbors": 3,
+            "rebuildCount": 0,
+            "labeledDirectNeighbors": 1,
+            "hiddenHubsConnected": 1,
+            "heapMb": 36.53076934814453
+          }
+        ]
+      },
+      "domainChain": [
+        {
+          "targetId": "org.springframework.context.support.PostProcessorRegistrationDelegate",
+          "mechanism": "c-goto",
+          "ms": 1524.5999999998603,
+          "gotoSettleMs": 1170.6000000000931,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 7,
+          "rebuildCount": 0,
+          "labeledDirectNeighbors": 19,
+          "hiddenHubsConnected": 1,
+          "heapMb": 37.53440189361572
+        },
+        {
+          "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+          "mechanism": "c-goto",
+          "ms": 1623.6999999999534,
+          "gotoSettleMs": 1245.3999999999069,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 40,
+          "rebuildCount": 0,
+          "labeledDirectNeighbors": 44,
+          "hiddenHubsConnected": 5,
+          "heapMb": 55.41892337799072
+        },
+        {
+          "targetId": "org.springframework.beans.factory.config.BeanDefinition",
+          "mechanism": "c-goto",
+          "ms": 1717.8999999999069,
+          "gotoSettleMs": 1320.3000000000466,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 50,
+          "rebuildCount": 0,
+          "labeledDirectNeighbors": 42,
+          "hiddenHubsConnected": 1,
+          "heapMb": 56.59805870056152
+        },
+        {
+          "targetId": "org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory",
+          "mechanism": "c-goto",
+          "ms": 1514.5,
+          "gotoSettleMs": 1188.5,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 26,
+          "rebuildCount": 0,
+          "labeledDirectNeighbors": 34,
+          "hiddenHubsConnected": 3,
+          "heapMb": 18.70577335357666
+        },
+        {
+          "targetId": "org.springframework.beans.factory.support.ConstructorResolver",
+          "mechanism": "c-goto",
+          "ms": 1338.5999999998603,
+          "gotoSettleMs": 1032.8000000000466,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 15,
+          "rebuildCount": 0,
+          "labeledDirectNeighbors": 28,
+          "hiddenHubsConnected": 4,
+          "heapMb": 29.916095733642578
+        }
+      ],
+      "hubProbeAAC": {
+        "focusId": "org.springframework.context.support.AbstractApplicationContext",
+        "missingNeighbors": 18,
+        "labeledDirectNeighbors": 45,
+        "hiddenHubsConnected": 2,
+        "rebuildCount": 0,
+        "mechanism": "c-goto"
+      },
+      "hubProbeDLBF": {
+        "focusId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+        "missingNeighbors": 40,
+        "labeledDirectNeighbors": 43,
+        "hiddenHubsConnected": 5,
+        "rebuildCount": 0,
+        "mechanism": "c-goto"
+      }
+    },
+    "referenceAllEdges": {
+      "name": "reference",
+      "config": {
+        "hubs": "show",
+        "edges": "all",
+        "labels": "default",
+        "nodes": "all"
+      },
+      "mountMs": 137.5999999998603,
+      "mount": {
+        "modeCMountMs": 137.5999999998603,
+        "dataNodeCount": 1575,
+        "mountedVertexCount": 1575,
+        "dom": {
+          "svgElementCount": 14634,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 11417,
+          "captionTexts": 25,
+          "totalDomNodes": 14636,
+          "jsHeapUsedMb": 42.84652900695801
+        },
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 11417
+      }
+    }
+  },
+  "probes": [
+    {
+      "name": "depth-walk",
+      "scenario": "before",
+      "steps": 3,
+      "rebuildCount": 0
+    },
+    {
+      "name": "depth-walk",
+      "scenario": "after",
+      "steps": 3,
+      "rebuildCount": 0
+    },
+    {
+      "name": "hub-AAC",
+      "scenario": "after",
+      "focusId": "org.springframework.context.support.AbstractApplicationContext",
+      "missingNeighbors": 18,
+      "labeledDirectNeighbors": 45,
+      "hiddenHubsConnected": 2,
+      "rebuildCount": 0,
+      "mechanism": "c-goto"
+    },
+    {
+      "name": "hub-DLBF",
+      "scenario": "after",
+      "focusId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+      "missingNeighbors": 40,
+      "labeledDirectNeighbors": 43,
+      "hiddenHubsConnected": 5,
+      "rebuildCount": 0,
+      "mechanism": "c-goto"
+    },
+    {
+      "name": "search-DLBF",
+      "scenario": "after",
+      "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+      "mechanism": "c-goto",
+      "ms": 1744.8000000000466,
+      "gotoSettleMs": 1349.7000000001863,
+      "renderedCenterDistance": 0,
+      "missingNeighbors": 40,
+      "rebuildCount": 0
+    },
+    {
+      "name": "search-BeanFactory",
+      "scenario": "after",
+      "focusId": "org.springframework.beans.factory.BeanFactory",
+      "mechanism": "c-goto",
+      "rebuildCount": 0
+    },
+    {
+      "name": "search-ConstructorResolver",
+      "scenario": "after",
+      "focusId": "org.springframework.beans.factory.BeanFactory",
+      "mechanism": "c-goto",
+      "rebuildCount": 0
+    },
+    {
+      "name": "search-Constants",
+      "scenario": "after",
+      "focusId": "org.springframework.core.Constants",
+      "mechanism": "c-goto",
+      "rebuildCount": 0
+    },
+    {
+      "name": "peripheral-click",
+      "scenario": "before",
+      "target": "org.springframework.core.annotation.AnnotationUtils",
+      "ok": true
+    }
+  ],
+  "domainChain": [
+    "org.springframework.context.support.AbstractApplicationContext",
+    "org.springframework.context.support.PostProcessorRegistrationDelegate",
+    "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+    "org.springframework.beans.factory.config.BeanDefinition",
+    "org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory",
+    "org.springframework.beans.factory.support.ConstructorResolver"
+  ],
+  "searchJumpAfter": {
+    "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+    "mechanism": "c-goto",
+    "ms": 1744.8000000000466,
+    "gotoSettleMs": 1349.7000000001863,
+    "renderedCenterDistance": 0,
+    "missingNeighbors": 40,
+    "rebuildCount": 0
+  }
+}
