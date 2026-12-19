@@ -1,0 +1,120 @@
+{
+  "sliceId": "core",
+  "repository": "https://github.com/spring-projects/spring-framework",
+  "ref": "v7.1.1",
+  "commit": "e800fef560027f0508e7c82af2115d7efa446e13",
+  "sessionTreeRoot": "org.springframework.util.ClassUtils",
+  "extractionMethod": "extract-java-graph.mjs: per compilation unit, imports + capitalized identifiers resolved to included FQCNs (class-level approximation, last-wins simple names, not full Java type analysis)",
+  "sourceRoots": [
+    "spring-core/src/main/java"
+  ],
+  "rawVertexCount": 687,
+  "rawEdgeCount": 3598,
+  "vertexCount": 681,
+  "edgeCount": 3598,
+  "largestWeakComponentSize": 681,
+  "weakComponentCount": 7,
+  "droppedWeakComponents": [
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.cglib.SpringCglibInfo"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.cglib.core.TinyBitSet"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.core.InfrastructureProxy"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.lang.CheckReturnValue"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.util.function.ThrowingSupplier"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.util.xml.SimpleTransformErrorListener"
+      ]
+    }
+  ],
+  "simpleNameCollisions": [
+    {
+      "simpleName": "Constants",
+      "count": 3,
+      "fqcn": [
+        "org.springframework.asm.Constants",
+        "org.springframework.cglib.core.Constants",
+        "org.springframework.core.Constants"
+      ]
+    },
+    {
+      "simpleName": "TypeReference",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.aot.hint.TypeReference",
+        "org.springframework.asm.TypeReference"
+      ]
+    },
+    {
+      "simpleName": "CollectionUtils",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.core.CollectionUtils",
+        "org.springframework.util.CollectionUtils"
+      ]
+    },
+    {
+      "simpleName": "Converter",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.core.Converter",
+        "org.springframework.core.convert.converter.Converter"
+      ]
+    },
+    {
+      "simpleName": "TypeUtils",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.core.TypeUtils",
+        "org.springframework.util.TypeUtils"
+      ]
+    },
+    {
+      "simpleName": "BridgeMethodResolver",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.proxy.BridgeMethodResolver",
+        "org.springframework.core.BridgeMethodResolver"
+      ]
+    }
+  ],
+  "simpleNameCollisionCount": 6,
+  "spanningTreeDepthFromSessionRoot": {
+    "max": 4,
+    "histogram": {
+      "0": 1,
+      "1": 70,
+      "2": 461,
+      "3": 139,
+      "4": 10
+    },
+    "reachable": 681
+  },
+  "graphJsonBytes": 645975,
+  "generatedAt": "2026-12-19"
+}

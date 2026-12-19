@@ -1,0 +1,196 @@
+{
+  "sliceId": "full",
+  "repository": "https://github.com/spring-projects/spring-framework",
+  "ref": "v7.1.1",
+  "commit": "e800fef560027f0508e7c82af2115d7efa446e13",
+  "sessionTreeRoot": "org.springframework.context.support.AbstractApplicationContext",
+  "extractionMethod": "extract-java-graph.mjs: per compilation unit, imports + capitalized identifiers resolved to included FQCNs (class-level approximation, last-wins simple names, not full Java type analysis)",
+  "sourceRoots": [
+    "spring-core/src/main/java",
+    "spring-beans/src/main/java",
+    "spring-context/src/main/java"
+  ],
+  "rawVertexCount": 1580,
+  "rawEdgeCount": 11417,
+  "vertexCount": 1575,
+  "edgeCount": 11417,
+  "largestWeakComponentSize": 1575,
+  "weakComponentCount": 6,
+  "droppedWeakComponents": [
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.cglib.SpringCglibInfo"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.cglib.core.TinyBitSet"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.core.InfrastructureProxy"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.lang.CheckReturnValue"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.util.xml.SimpleTransformErrorListener"
+      ]
+    }
+  ],
+  "simpleNameCollisions": [
+    {
+      "simpleName": "Constants",
+      "count": 3,
+      "fqcn": [
+        "org.springframework.asm.Constants",
+        "org.springframework.cglib.core.Constants",
+        "org.springframework.core.Constants"
+      ]
+    },
+    {
+      "simpleName": "TypeReference",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.aot.hint.TypeReference",
+        "org.springframework.asm.TypeReference"
+      ]
+    },
+    {
+      "simpleName": "CollectionUtils",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.core.CollectionUtils",
+        "org.springframework.util.CollectionUtils"
+      ]
+    },
+    {
+      "simpleName": "Converter",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.core.Converter",
+        "org.springframework.core.convert.converter.Converter"
+      ]
+    },
+    {
+      "simpleName": "TypeUtils",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.core.TypeUtils",
+        "org.springframework.util.TypeUtils"
+      ]
+    },
+    {
+      "simpleName": "BridgeMethodResolver",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.cglib.proxy.BridgeMethodResolver",
+        "org.springframework.core.BridgeMethodResolver"
+      ]
+    },
+    {
+      "simpleName": "PropertySource",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.context.annotation.PropertySource",
+        "org.springframework.core.env.PropertySource"
+      ]
+    },
+    {
+      "simpleName": "PropertySources",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.context.annotation.PropertySources",
+        "org.springframework.core.env.PropertySources"
+      ]
+    },
+    {
+      "simpleName": "Retryable",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.core.retry.Retryable",
+        "org.springframework.resilience.annotation.Retryable"
+      ]
+    },
+    {
+      "simpleName": "Scope",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.beans.factory.config.Scope",
+        "org.springframework.context.annotation.Scope"
+      ]
+    },
+    {
+      "simpleName": "ManagedAttribute",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.jmx.export.annotation.ManagedAttribute",
+        "org.springframework.jmx.export.metadata.ManagedAttribute"
+      ]
+    },
+    {
+      "simpleName": "ManagedMetric",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.jmx.export.annotation.ManagedMetric",
+        "org.springframework.jmx.export.metadata.ManagedMetric"
+      ]
+    },
+    {
+      "simpleName": "ManagedNotification",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.jmx.export.annotation.ManagedNotification",
+        "org.springframework.jmx.export.metadata.ManagedNotification"
+      ]
+    },
+    {
+      "simpleName": "ManagedOperation",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.jmx.export.annotation.ManagedOperation",
+        "org.springframework.jmx.export.metadata.ManagedOperation"
+      ]
+    },
+    {
+      "simpleName": "ManagedOperationParameter",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.jmx.export.annotation.ManagedOperationParameter",
+        "org.springframework.jmx.export.metadata.ManagedOperationParameter"
+      ]
+    },
+    {
+      "simpleName": "ManagedResource",
+      "count": 2,
+      "fqcn": [
+        "org.springframework.jmx.export.annotation.ManagedResource",
+        "org.springframework.jmx.export.metadata.ManagedResource"
+      ]
+    }
+  ],
+  "simpleNameCollisionCount": 16,
+  "spanningTreeDepthFromSessionRoot": {
+    "max": 4,
+    "histogram": {
+      "0": 1,
+      "1": 86,
+      "2": 1089,
+      "3": 370,
+      "4": 29
+    },
+    "reachable": 1575
+  },
+  "graphJsonBytes": 2147010,
+  "generatedAt": "2026-12-19"
+}
