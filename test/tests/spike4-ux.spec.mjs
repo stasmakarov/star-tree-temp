@@ -18,6 +18,8 @@ const openSpike4 = async (page, search = 'mode=code&edges=focus&hubs=hide&labels
 
 test('spike4 UX smoke: H4 mount, search, history, neighborhood', async ({ page }) => {
     test.setTimeout(180_000)
+    // Harness layout is 900px hypertree + right panel; default 900×900 viewport clips the panel.
+    await page.setViewportSize({ width: 1280, height: 960 })
     const errors = collectErrors(page)
     await openSpike4(page)
 
@@ -47,6 +49,7 @@ test('spike4 UX smoke: H4 mount, search, history, neighborhood', async ({ page }
     expect(hiddenText.includes('Nullable') || hiddenText.includes('Assert')).toBeTruthy()
 
     const panelNeighbor = page.locator('#panel li button[data-fqcn]:not([disabled])').first()
+    await page.locator('#panel').scrollIntoViewIfNeeded()
     await expect(panelNeighbor).toBeVisible({ timeout: 20_000 })
     const targetFqcn = await panelNeighbor.getAttribute('data-fqcn')
     expect(targetFqcn).toBeTruthy()
