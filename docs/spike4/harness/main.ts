@@ -58,6 +58,11 @@ declare global {
             canHistoryForward: () => boolean
             resolveSearchQuery: (query: string) => string | null
             findPeripheralNeighborUnder2px: (minTreeDepth?: number) => string | null
+            findPeripheralNeighborTarget: (minTreeDepth?: number, maxDiskPx?: number) => {
+                fqcn: string
+                diskDiameterPx: number
+                underThreshold: boolean
+            } | null
             renderedDiskDiameterPx: (graphId: string) => number | null
         }
     }
@@ -393,7 +398,11 @@ function renderedDiskDiameterPx(graphId: string): number | null {
     return Math.min(b.width, b.height)
 }
 
-function findPeripheralNeighborUnder2px(minTreeDepth = 3): string | null {
+function findPeripheralNeighborTarget(minTreeDepth = 3, maxDiskPx = 2): {
+    fqcn: string
+    diskDiameterPx: number
+    underThreshold: boolean
+} | null {
     if (!app) return null
     const focus = app.bundle.getFocusId()
     const depth = app.bundle.getPersistent().depth
@@ -402,14 +411,39 @@ function findPeripheralNeighborUnder2px(minTreeDepth = 3): string | null {
     )
     const candidates = [...hood.callers, ...hood.callees, ...hood.both]
         .filter(r => r.mounted && (depth.get(r.fqcn) ?? 0) >= minTreeDepth)
-    let best: { fqcn: string, d: number } | null = null
+    let bestUnder: { fqcn: string, d: number } | null = null
+    let bestAny: { fqcn: string, d: number } | null = null
     for (const r of candidates) {
         const d = renderedDiskDiameterPx(r.fqcn)
-        if (d == null) continue
-        if (d >= 2) continue
-        if (!best || d < best.d) best = { fqcn: r.fqcn, d }
+        if (d == null || d <= 0) continue
+        if (d < maxDiskPx && (!bestUnder || d < bestUnder.d)) bestUnder = { fqcn: r.fqcn, d }
+        if (!bestAny || d < bestAny.d) bestAny = { fqcn: r.fqcn, d }
     }
-    return best?.fqcn ?? null
+    let pick = bestUnder ?? bestAny
+
+    if (!pick) {
+        const p = app.bundle.getPersistent()
+        const chain = navigationChainFromRoot(p.parentMap, p.treeRootId, p.depth, 10)
+        for (const fqcn of chain.slice(minTreeDepth)) {
+            if (!app.bundle.isClassMounted(fqcn)) continue
+            const d = renderedDiskDiameterPx(fqcn)
+            if (d == null || d <= 0) continue
+            if (d < maxDiskPx && (!bestUnder || d < bestUnder.d)) bestUnder = { fqcn, d }
+            if (!bestAny || d < bestAny.d) bestAny = { fqcn, d }
+        }
+        pick = bestUnder ?? bestAny
+    }
+
+    if (!pick) return null
+    return {
+        fqcn: pick.fqcn,
+        diskDiameterPx: pick.d,
+        underThreshold: pick.d < maxDiskPx,
+    }
+}
+
+function findPeripheralNeighborUnder2px(minTreeDepth = 3): string | null {
+    return findPeripheralNeighborTarget(minTreeDepth, 2)?.fqcn ?? null
 }
 
 function resolveSearchQueryToFqcn(query: string): string | null {
@@ -525,6 +559,8 @@ async function main() {
         canHistoryForward: () => focusHistory?.canForward() ?? false,
         resolveSearchQuery: (query: string) => resolveSearchQueryToFqcn(query),
         findPeripheralNeighborUnder2px: (minTreeDepth = 3) => findPeripheralNeighborUnder2px(minTreeDepth),
+        findPeripheralNeighborTarget: (minTreeDepth = 3, maxDiskPx = 2) =>
+            findPeripheralNeighborTarget(minTreeDepth, maxDiskPx),
         renderedDiskDiameterPx: (graphId: string) => renderedDiskDiameterPx(graphId),
     }
 

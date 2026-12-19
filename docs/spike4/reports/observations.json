@@ -1,6 +1,6 @@
 {
   "hubAnalysis": {
-    "generatedAt": "2026-12-19T15:19:22.904Z",
+    "generatedAt": "2026-12-19T15:55:57.257Z",
     "canonicalRoot": "org.springframework.context.support.AbstractApplicationContext",
     "fullVertexCount": 1575,
     "comparison": [
@@ -457,7 +457,7 @@
       ]
     }
   },
-  "generatedAt": "2026-12-19T15:19:22.562Z",
+  "generatedAt": "2026-12-19T15:55:56.998Z",
   "environment": {
     "browser": "chromium",
     "chromiumArgs": [
@@ -477,9 +477,9 @@
         "labels": "default",
         "nodes": "all"
       },
-      "mountMs": 240.20000000018626,
+      "mountMs": 198.20000000018626,
       "mount": {
-        "modeCMountMs": 240.20000000018626,
+        "modeCMountMs": 198.20000000018626,
         "dataNodeCount": 1575,
         "mountedVertexCount": 1575,
         "dom": {
@@ -488,7 +488,7 @@
           "graphEdgePaths": 96,
           "captionTexts": 25,
           "totalDomNodes": 3315,
-          "jsHeapUsedMb": 25.230058670043945
+          "jsHeapUsedMb": 26.606225967407227
         },
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -505,65 +505,65 @@
           {
             "targetId": "org.springframework.beans.BeansException",
             "mechanism": "c-goto",
-            "ms": 707.8000000002794,
-            "gotoSettleMs": 473.59999999962747,
+            "ms": 690.7999999998137,
+            "gotoSettleMs": 456.29999999981374,
             "renderedCenterDistance": 0,
             "missingNeighbors": 14,
             "rebuildCount": 0,
             "labeledDirectNeighbors": 7,
             "hiddenHubsConnected": 0,
-            "heapMb": 20.09663963317871
+            "heapMb": 33.86474132537842
           },
           {
             "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
             "mechanism": "c-goto",
-            "ms": 661.0999999996275,
-            "gotoSettleMs": 429,
+            "ms": 680,
+            "gotoSettleMs": 452,
             "renderedCenterDistance": 0,
             "missingNeighbors": 19,
             "rebuildCount": 0,
             "labeledDirectNeighbors": 5,
             "hiddenHubsConnected": 0,
-            "heapMb": 40.97927665710449
+            "heapMb": 35.34061145782471
           },
           {
             "targetId": "org.springframework.beans.NullValueInNestedPathException",
             "mechanism": "c-goto",
-            "ms": 669.4000000003725,
-            "gotoSettleMs": 434.6999999997206,
+            "ms": 670.3999999994412,
+            "gotoSettleMs": 437.40000000037253,
             "renderedCenterDistance": 0,
             "missingNeighbors": 4,
             "rebuildCount": 0,
             "labeledDirectNeighbors": 0,
             "hiddenHubsConnected": 0,
-            "heapMb": 28.098411560058594
+            "heapMb": 41.900413513183594
           }
         ]
       },
       "hubProbeAAC": {
         "targetId": "org.springframework.context.support.AbstractApplicationContext",
         "mechanism": "c-goto",
-        "ms": 705.6999999997206,
-        "gotoSettleMs": 478.10000000009313,
+        "ms": 691.5,
+        "gotoSettleMs": 468.5,
         "renderedCenterDistance": 0,
         "missingNeighbors": 16,
         "rebuildCount": 0,
         "labeledDirectNeighbors": 22,
         "hiddenHubsConnected": 0,
-        "heapMb": 28.09532356262207,
+        "heapMb": 30.34848690032959,
         "focusId": "org.springframework.context.support.AbstractApplicationContext"
       },
       "hubProbeDLBF": {
         "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
         "mechanism": "c-goto",
-        "ms": 664.0999999996275,
-        "gotoSettleMs": 434.10000000009313,
+        "ms": 651.0999999996275,
+        "gotoSettleMs": 419.20000000018626,
         "renderedCenterDistance": 0,
         "missingNeighbors": 40,
         "rebuildCount": 0,
         "labeledDirectNeighbors": 12,
         "hiddenHubsConnected": 0,
-        "heapMb": 39.775179862976074,
+        "heapMb": 26.24198818206787,
         "focusId": "org.springframework.beans.factory.support.DefaultListableBeanFactory"
       }
     },
@@ -575,9 +575,9 @@
         "labels": "priority",
         "nodes": "all"
       },
-      "mountMs": 162.5,
+      "mountMs": 192.40000000037253,
       "mount": {
-        "modeCMountMs": 162.5,
+        "modeCMountMs": 192.40000000037253,
         "dataNodeCount": 1555,
         "mountedVertexCount": 1555,
         "dom": {
@@ -586,7 +586,7 @@
           "graphEdgePaths": 94,
           "captionTexts": 41,
           "totalDomNodes": 3286,
-          "jsHeapUsedMb": 48.31627082824707
+          "jsHeapUsedMb": 49.765790939331055
         },
         "visibleNodes": 1553,
         "visibleLabels": 1553,
@@ -603,38 +603,38 @@
           {
             "targetId": "org.springframework.beans.BeansException",
             "mechanism": "c-goto",
-            "ms": 803.5,
-            "gotoSettleMs": 560.2999999998137,
+            "ms": 840.8999999994412,
+            "gotoSettleMs": 600.5,
             "renderedCenterDistance": 0,
             "missingNeighbors": 21,
             "rebuildCount": 0,
             "labeledDirectNeighbors": 34,
             "hiddenHubsConnected": 1,
-            "heapMb": 25.45521640777588
+            "heapMb": 20.104735374450684
           },
           {
             "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
             "mechanism": "c-goto",
-            "ms": 783.2999999998137,
-            "gotoSettleMs": 550.6000000000931,
+            "ms": 764,
+            "gotoSettleMs": 532.8999999994412,
             "renderedCenterDistance": 0,
             "missingNeighbors": 13,
             "rebuildCount": 0,
             "labeledDirectNeighbors": 17,
             "hiddenHubsConnected": 2,
-            "heapMb": 44.61482334136963
+            "heapMb": 35.16188144683838
           },
           {
             "targetId": "org.springframework.beans.ConversionNotSupportedException",
             "mechanism": "c-goto",
-            "ms": 670.2999999998137,
-            "gotoSettleMs": 438.1999999997206,
+            "ms": 671.0999999996275,
+            "gotoSettleMs": 441,
             "renderedCenterDistance": 0,
             "missingNeighbors": 3,
             "rebuildCount": 0,
             "labeledDirectNeighbors": 1,
             "hiddenHubsConnected": 1,
-            "heapMb": 25.73237419128418
+            "heapMb": 41.289419174194336
           }
         ]
       },
@@ -642,88 +642,88 @@
         {
           "targetId": "org.springframework.context.support.PostProcessorRegistrationDelegate",
           "mechanism": "c-goto",
-          "ms": 742.3000000002794,
-          "gotoSettleMs": 505.20000000018626,
+          "ms": 792.7000000001863,
+          "gotoSettleMs": 551.2999999998137,
           "renderedCenterDistance": 0,
           "missingNeighbors": 9,
           "rebuildCount": 0,
           "labeledDirectNeighbors": 16,
           "hiddenHubsConnected": 1,
-          "heapMb": 19.257030487060547
+          "heapMb": 40.57463550567627
         },
         {
           "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
           "mechanism": "c-goto",
-          "ms": 888.4000000003725,
-          "gotoSettleMs": 635,
+          "ms": 1080.5,
+          "gotoSettleMs": 804.4000000003725,
           "renderedCenterDistance": 0,
-          "missingNeighbors": 43,
+          "missingNeighbors": 42,
           "rebuildCount": 0,
-          "labeledDirectNeighbors": 40,
+          "labeledDirectNeighbors": 41,
           "hiddenHubsConnected": 5,
-          "heapMb": 40.80058479309082
+          "heapMb": 31.0146427154541
         },
         {
           "targetId": "org.springframework.beans.factory.config.BeanDefinition",
           "mechanism": "c-goto",
-          "ms": 986.0999999996275,
-          "gotoSettleMs": 727.2000000001863,
+          "ms": 1048.1000000005588,
+          "gotoSettleMs": 765.6000000005588,
           "renderedCenterDistance": 0,
-          "missingNeighbors": 53,
+          "missingNeighbors": 49,
           "rebuildCount": 0,
           "labeledDirectNeighbors": 39,
           "hiddenHubsConnected": 1,
-          "heapMb": 50.95429801940918
+          "heapMb": 35.57394981384277
         },
         {
           "targetId": "org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory",
           "mechanism": "c-goto",
-          "ms": 944,
-          "gotoSettleMs": 684.3999999999069,
+          "ms": 944.2000000001863,
+          "gotoSettleMs": 695.4000000003725,
           "renderedCenterDistance": 0,
-          "missingNeighbors": 25,
+          "missingNeighbors": 26,
           "rebuildCount": 0,
           "labeledDirectNeighbors": 32,
           "hiddenHubsConnected": 3,
-          "heapMb": 16.346378326416016
+          "heapMb": 37.90639591217041
         },
         {
           "targetId": "org.springframework.beans.factory.support.ConstructorResolver",
           "mechanism": "c-goto",
-          "ms": 755.1999999997206,
-          "gotoSettleMs": 539.6000000000931,
+          "ms": 786.2000000001863,
+          "gotoSettleMs": 558.9000000003725,
           "renderedCenterDistance": 0,
           "missingNeighbors": 15,
           "rebuildCount": 0,
-          "labeledDirectNeighbors": 25,
+          "labeledDirectNeighbors": 26,
           "hiddenHubsConnected": 4,
-          "heapMb": 21.868854522705078
+          "heapMb": 42.40654754638672
         }
       ],
       "hubProbeAAC": {
         "targetId": "org.springframework.context.support.AbstractApplicationContext",
         "mechanism": "c-goto",
-        "ms": 790.6000000000931,
-        "gotoSettleMs": 563.3999999999069,
+        "ms": 789.7999999998137,
+        "gotoSettleMs": 561.3000000007451,
         "renderedCenterDistance": 0,
         "missingNeighbors": 17,
         "rebuildCount": 0,
         "labeledDirectNeighbors": 36,
         "hiddenHubsConnected": 2,
-        "heapMb": 48.581292152404785,
+        "heapMb": 39.12403678894043,
         "focusId": "org.springframework.context.support.AbstractApplicationContext"
       },
       "hubProbeDLBF": {
         "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
         "mechanism": "c-goto",
-        "ms": 872,
-        "gotoSettleMs": 621.5,
+        "ms": 879.4000000003725,
+        "gotoSettleMs": 602.2999999998137,
         "renderedCenterDistance": 0,
         "missingNeighbors": 43,
         "rebuildCount": 0,
         "labeledDirectNeighbors": 40,
         "hiddenHubsConnected": 5,
-        "heapMb": 42.594754219055176,
+        "heapMb": 26.1231632232666,
         "focusId": "org.springframework.beans.factory.support.DefaultListableBeanFactory"
       }
     },
@@ -735,9 +735,9 @@
         "labels": "default",
         "nodes": "all"
       },
-      "mountMs": 155,
+      "mountMs": 138,
       "mount": {
-        "modeCMountMs": 155,
+        "modeCMountMs": 138,
         "dataNodeCount": 1575,
         "mountedVertexCount": 1575,
         "dom": {
@@ -746,7 +746,7 @@
           "graphEdgePaths": 11417,
           "captionTexts": 25,
           "totalDomNodes": 14636,
-          "jsHeapUsedMb": 44.06324768066406
+          "jsHeapUsedMb": 44.73001766204834
         },
         "visibleNodes": 1575,
         "visibleLabels": 1575,
@@ -773,14 +773,14 @@
       "focusId": "org.springframework.context.support.AbstractApplicationContext",
       "targetId": "org.springframework.context.support.AbstractApplicationContext",
       "mechanism": "c-goto",
-      "ms": 790.6000000000931,
-      "gotoSettleMs": 563.3999999999069,
+      "ms": 789.7999999998137,
+      "gotoSettleMs": 561.3000000007451,
       "renderedCenterDistance": 0,
       "missingNeighbors": 17,
       "rebuildCount": 0,
       "labeledDirectNeighbors": 36,
       "hiddenHubsConnected": 2,
-      "heapMb": 48.581292152404785
+      "heapMb": 39.12403678894043
     },
     {
       "name": "hub-DLBF",
@@ -788,14 +788,14 @@
       "focusId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
       "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
       "mechanism": "c-goto",
-      "ms": 872,
-      "gotoSettleMs": 621.5,
+      "ms": 879.4000000003725,
+      "gotoSettleMs": 602.2999999998137,
       "renderedCenterDistance": 0,
       "missingNeighbors": 43,
       "rebuildCount": 0,
       "labeledDirectNeighbors": 40,
       "hiddenHubsConnected": 5,
-      "heapMb": 42.594754219055176
+      "heapMb": 26.1231632232666
     },
     {
       "name": "search-DefaultListableBeanFactory",
@@ -803,8 +803,8 @@
       "query": "DefaultListableBeanFactory",
       "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
       "mechanism": "c-goto",
-      "ms": 891.7999999998137,
-      "gotoSettleMs": 629.9000000003725,
+      "ms": 902.0999999996275,
+      "gotoSettleMs": 649.2000000001863,
       "renderedCenterDistance": 0,
       "missingNeighbors": 42,
       "rebuildCount": 0,
@@ -816,8 +816,8 @@
       "query": "BeanFactory",
       "targetId": "org.springframework.beans.factory.BeanFactory",
       "mechanism": "c-goto",
-      "ms": 1012.2000000001863,
-      "gotoSettleMs": 761.5,
+      "ms": 997.8999999994412,
+      "gotoSettleMs": 752.0999999996275,
       "renderedCenterDistance": 0,
       "missingNeighbors": 44,
       "rebuildCount": 0,
@@ -829,8 +829,8 @@
       "query": "ConstructorResolver",
       "targetId": "org.springframework.beans.factory.support.ConstructorResolver",
       "mechanism": "c-goto",
-      "ms": 843.6000000000931,
-      "gotoSettleMs": 610.6000000000931,
+      "ms": 868.1000000005588,
+      "gotoSettleMs": 602,
       "renderedCenterDistance": 0,
       "missingNeighbors": 16,
       "rebuildCount": 0,
@@ -842,8 +842,8 @@
       "query": "Constants",
       "targetId": "org.springframework.asm.Constants",
       "mechanism": "c-goto",
-      "ms": 687.8999999999069,
-      "gotoSettleMs": 459.5,
+      "ms": 683.5999999996275,
+      "gotoSettleMs": 454.80000000074506,
       "renderedCenterDistance": 0,
       "missingNeighbors": 3,
       "rebuildCount": 0,
@@ -852,23 +852,31 @@
     {
       "name": "peripheral-click",
       "scenario": "before",
-      "ok": false,
-      "reason": "no-peripheral-target",
-      "target": null
+      "target": "org.springframework.beans.NullValueInNestedPathException",
+      "diskDiameterPx": 2.69830322265625,
+      "underThreshold": false,
+      "ok": true
     },
     {
       "name": "peripheral-search-jump",
       "scenario": "after",
-      "target": null,
-      "error": "no-peripheral-target"
+      "target": "org.springframework.beans.ConversionNotSupportedException",
+      "targetId": "org.springframework.beans.ConversionNotSupportedException",
+      "mechanism": "c-goto",
+      "ms": 663.1000000005588,
+      "gotoSettleMs": 429.79999999981374,
+      "renderedCenterDistance": 0,
+      "missingNeighbors": 3,
+      "rebuildCount": 0,
+      "focusId": "org.springframework.beans.ConversionNotSupportedException"
     },
     {
       "name": "search-DLBF",
       "scenario": "after",
       "targetId": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
       "mechanism": "c-goto",
-      "ms": 659.5,
-      "gotoSettleMs": 433.20000000018626,
+      "ms": 681.8999999994412,
+      "gotoSettleMs": 449.40000000037253,
       "renderedCenterDistance": 0,
       "missingNeighbors": 40,
       "rebuildCount": 0,
@@ -884,15 +892,26 @@
     "org.springframework.beans.factory.support.ConstructorResolver"
   ],
   "searchJumpAfter": {
-    "error": "no-peripheral-target",
-    "target": null
+    "targetId": "org.springframework.beans.ConversionNotSupportedException",
+    "mechanism": "c-goto",
+    "ms": 663.1000000005588,
+    "gotoSettleMs": 429.79999999981374,
+    "renderedCenterDistance": 0,
+    "missingNeighbors": 3,
+    "rebuildCount": 0,
+    "focusId": "org.springframework.beans.ConversionNotSupportedException"
   },
-  "peripheralTarget": null,
+  "peripheralTarget": "org.springframework.beans.ConversionNotSupportedException",
   "screenshotSha256": {
     "before-aac-focus.png": "57154f0a98089253edaff3ecf084470ca8a7c526ed7433497f0bc68ecfaee5f7",
     "before-dlbf-focus.png": "48f90ce7f73de97674b90e1e0954258af2dc3aeb440175f3fecf29ec3856acb3",
-    "after-aac-focus.png": "270c33d73c34206029afbbd67433cc363c0e5ce152ae3dadb7d8110321bef91b",
-    "after-dlbf-focus.png": "e197c8c83fffa8ce7daaa1ed3fcc39d6a2557b2013efe7de2f403b4d80467c8a",
-    "after-search-jump.png": "9ce88896c40cf1a0cbce801f4afb5b5e36cb89dcb306215540f215745d8e55ac"
+    "after-aac-focus.png": "6f965044f0027963939226b179f1b15d6cc74251dbd5277f9d9d7c1270a76425",
+    "after-dlbf-focus.png": "f7083e6cbd341b462890dc26f909cc02a304a6ff5ba7c1d33ed27427bb063f3f",
+    "after-search-jump.png": "bd3ef177d1936af0fdf4ee17e8ea11f42bdd9f38ff7837c9ea44a98997182f18"
+  },
+  "peripheralMeta": {
+    "fqcn": "org.springframework.beans.ConversionNotSupportedException",
+    "diskDiameterPx": 1.7037353515625,
+    "underThreshold": true
   }
 }

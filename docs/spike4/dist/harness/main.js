@@ -333,7 +333,7 @@ function renderedDiskDiameterPx(graphId) {
     const b = c.getBoundingClientRect();
     return Math.min(b.width, b.height);
 }
-function findPeripheralNeighborUnder2px(minTreeDepth = 3) {
+function findPeripheralNeighborTarget(minTreeDepth = 3, maxDiskPx = 2) {
     if (!app)
         return null;
     const focus = app.bundle.getFocusId();
@@ -341,17 +341,44 @@ function findPeripheralNeighborUnder2px(minTreeDepth = 3) {
     const hood = buildFocusNeighborhood(app.fullGraph, focus, app.bundle.getHubsMode(), app.getMountedSet());
     const candidates = [...hood.callers, ...hood.callees, ...hood.both]
         .filter(r => r.mounted && (depth.get(r.fqcn) ?? 0) >= minTreeDepth);
-    let best = null;
+    let bestUnder = null;
+    let bestAny = null;
     for (const r of candidates) {
         const d = renderedDiskDiameterPx(r.fqcn);
-        if (d == null)
+        if (d == null || d <= 0)
             continue;
-        if (d >= 2)
-            continue;
-        if (!best || d < best.d)
-            best = { fqcn: r.fqcn, d };
+        if (d < maxDiskPx && (!bestUnder || d < bestUnder.d))
+            bestUnder = { fqcn: r.fqcn, d };
+        if (!bestAny || d < bestAny.d)
+            bestAny = { fqcn: r.fqcn, d };
     }
-    return best?.fqcn ?? null;
+    let pick = bestUnder ?? bestAny;
+    if (!pick) {
+        const p = app.bundle.getPersistent();
+        const chain = navigationChainFromRoot(p.parentMap, p.treeRootId, p.depth, 10);
+        for (const fqcn of chain.slice(minTreeDepth)) {
+            if (!app.bundle.isClassMounted(fqcn))
+                continue;
+            const d = renderedDiskDiameterPx(fqcn);
+            if (d == null || d <= 0)
+                continue;
+            if (d < maxDiskPx && (!bestUnder || d < bestUnder.d))
+                bestUnder = { fqcn, d };
+            if (!bestAny || d < bestAny.d)
+                bestAny = { fqcn, d };
+        }
+        pick = bestUnder ?? bestAny;
+    }
+    if (!pick)
+        return null;
+    return {
+        fqcn: pick.fqcn,
+        diskDiameterPx: pick.d,
+        underThreshold: pick.d < maxDiskPx,
+    };
+}
+function findPeripheralNeighborUnder2px(minTreeDepth = 3) {
+    return findPeripheralNeighborTarget(minTreeDepth, 2)?.fqcn ?? null;
 }
 function resolveSearchQueryToFqcn(query) {
     if (!app || !searchIndex)
@@ -466,6 +493,7 @@ async function main() {
         canHistoryForward: () => focusHistory?.canForward() ?? false,
         resolveSearchQuery: (query) => resolveSearchQueryToFqcn(query),
         findPeripheralNeighborUnder2px: (minTreeDepth = 3) => findPeripheralNeighborUnder2px(minTreeDepth),
+        findPeripheralNeighborTarget: (minTreeDepth = 3, maxDiskPx = 2) => findPeripheralNeighborTarget(minTreeDepth, maxDiskPx),
         renderedDiskDiameterPx: (graphId) => renderedDiskDiameterPx(graphId),
     };
     document.body.setAttribute('data-spike4-done', '1');

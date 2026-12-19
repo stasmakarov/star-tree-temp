@@ -229,7 +229,8 @@ async function main() {
 
     await navigateApi(page, AAC)
     await settleFocus(page, AAC)
-    const peripheralTarget = await page.evaluate(() => window.spike4.findPeripheralNeighborUnder2px(3))
+    const peripheralMeta = await page.evaluate(() => window.spike4.findPeripheralNeighborTarget(3, 2))
+    const peripheralTarget = peripheralMeta?.fqcn ?? null
     let peripheralAfterSearch = { error: 'no-peripheral-target', target: null }
     if (peripheralTarget) {
         peripheralAfterSearch = await searchJumpApi(page, peripheralTarget)
@@ -281,12 +282,13 @@ async function main() {
     await waitHarness(page)
     await navigateApi(page, AAC)
     await settleFocus(page, AAC)
-    const peripheralBeforeTarget = await page.evaluate(() => window.spike4.findPeripheralNeighborUnder2px(3))
+    const peripheralBeforeMeta = await page.evaluate(() => window.spike4.findPeripheralNeighborTarget(3, 2))
+    const peripheralBeforeTarget = peripheralBeforeMeta?.fqcn ?? null
     if (peripheralBeforeTarget) {
-        const diskPx = await page.evaluate((id) => window.spike4.renderedDiskDiameterPx(id), peripheralBeforeTarget)
         peripheralBefore = {
             target: peripheralBeforeTarget,
-            diskDiameterPx: diskPx,
+            diskDiameterPx: peripheralBeforeMeta.diskDiameterPx,
+            underThreshold: peripheralBeforeMeta.underThreshold,
             ...(await clickGraphId(page, peripheralBeforeTarget)),
         }
     }
@@ -336,6 +338,7 @@ async function main() {
         probes,
         domainChain: DOMAIN_CHAIN,
         peripheralTarget,
+        peripheralMeta,
         screenshotSha256: shotHashes,
         searchJumpAfter: peripheralAfterSearch,
     }
