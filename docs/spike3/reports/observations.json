@@ -1,0 +1,591 @@
+{
+  "generatedAt": "2026-12-19T11:05:14.314Z",
+  "environment": {
+    "browser": "chromium",
+    "viewport": {
+      "width": 900,
+      "height": 900
+    }
+  },
+  "slices": {
+    "beans": {
+      "dataset": "beans",
+      "meta": {
+        "sessionTreeRoot": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+        "vertexCount": 324,
+        "edgeCount": 1769,
+        "largestWeakComponentSize": 324,
+        "simpleNameCollisionCount": 0,
+        "spanningTreeDepthFromSessionRoot": {
+          "max": 3,
+          "histogram": {
+            "0": 1,
+            "1": 57,
+            "2": 186,
+            "3": 80
+          },
+          "reachable": 324
+        }
+      },
+      "diagnostics": {
+        "edges": "all",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 79.89999999990687,
+        "dataNodeCount": 324,
+        "visibleNodes": 324,
+        "visibleLabels": 324,
+        "visibleEdgePaths": 1769,
+        "dom": {
+          "svgElementCount": 2484,
+          "nodeCircles": 324,
+          "graphEdgePaths": 1769,
+          "captionTexts": 25,
+          "totalDomNodes": 2486,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "navigationChain": [
+        "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+        "org.springframework.beans.BeansException",
+        "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "org.springframework.beans.MethodInvocationException"
+      ],
+      "steps": [
+        {
+          "targetId": "org.springframework.beans.BeansException",
+          "mechanism": "c-goto",
+          "ms": 840.1999999999534,
+          "gotoSettleMs": 621.6999999999534,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 29,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 0,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 1,
+              "unlabeled": 18,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 3,
+              "peripheral": 5,
+              "unlabeled": 30,
+              "unmeasurable": 0
+            },
+            "total": 58,
+            "text": "tree(near 1, periph 1, unlab 18, unmeas 0); cross(near 3, periph 5, unlab 30, unmeas 0)"
+          }
+        },
+        {
+          "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "mechanism": "c-goto",
+          "ms": 784.5999999998603,
+          "gotoSettleMs": 569.1000000000931,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 16,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 2,
+          "neighborSummary": {
+            "tree": {
+              "near": 0,
+              "peripheral": 1,
+              "unlabeled": 2,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 0,
+              "peripheral": 1,
+              "unlabeled": 18,
+              "unmeasurable": 0
+            },
+            "total": 22,
+            "text": "tree(near 0, periph 1, unlab 2, unmeas 0); cross(near 0, periph 1, unlab 18, unmeas 0)"
+          }
+        },
+        {
+          "targetId": "org.springframework.beans.MethodInvocationException",
+          "mechanism": "c-goto",
+          "ms": 719.3000000000466,
+          "gotoSettleMs": 521.0999999998603,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 0,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 66,
+          "neighborSummary": {
+            "tree": {
+              "near": 0,
+              "peripheral": 1,
+              "unlabeled": 0,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 0,
+              "peripheral": 0,
+              "unlabeled": 1,
+              "unmeasurable": 0
+            },
+            "total": 2,
+            "text": "tree(near 0, periph 1, unlab 0, unmeas 0); cross(near 0, periph 0, unlab 1, unmeas 0)"
+          }
+        }
+      ],
+      "screenshot": "slice-beans-focus.png"
+    },
+    "core": {
+      "dataset": "core",
+      "meta": {
+        "sessionTreeRoot": "org.springframework.util.ClassUtils",
+        "vertexCount": 681,
+        "edgeCount": 3598,
+        "largestWeakComponentSize": 681,
+        "simpleNameCollisionCount": 6,
+        "spanningTreeDepthFromSessionRoot": {
+          "max": 4,
+          "histogram": {
+            "0": 1,
+            "1": 70,
+            "2": 461,
+            "3": 139,
+            "4": 10
+          },
+          "reachable": 681
+        }
+      },
+      "diagnostics": {
+        "edges": "all",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 107.80000000004657,
+        "dataNodeCount": 681,
+        "visibleNodes": 681,
+        "visibleLabels": 681,
+        "visibleEdgePaths": 3598,
+        "dom": {
+          "svgElementCount": 5027,
+          "nodeCircles": 681,
+          "graphEdgePaths": 3598,
+          "captionTexts": 25,
+          "totalDomNodes": 5029,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "navigationChain": [
+        "org.springframework.util.ClassUtils",
+        "org.springframework.aot.generate.AccessControl"
+      ],
+      "steps": [
+        {
+          "targetId": "org.springframework.aot.generate.AccessControl",
+          "mechanism": "c-goto",
+          "ms": 911.3000000000466,
+          "gotoSettleMs": 685.5,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 0,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 0,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 0,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 2,
+              "peripheral": 0,
+              "unlabeled": 0,
+              "unmeasurable": 0
+            },
+            "total": 3,
+            "text": "tree(near 1, periph 0, unlab 0, unmeas 0); cross(near 2, periph 0, unlab 0, unmeas 0)"
+          }
+        },
+        {
+          "targetId": "org.springframework.util.Assert",
+          "mechanism": "c-goto",
+          "ms": 868.8999999999069,
+          "gotoSettleMs": 655.8999999999069,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 80,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 0,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 24,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 14,
+              "peripheral": 0,
+              "unlabeled": 144,
+              "unmeasurable": 0
+            },
+            "total": 183,
+            "text": "tree(near 1, periph 0, unlab 24, unmeas 0); cross(near 14, periph 0, unlab 144, unmeas 0)"
+          }
+        }
+      ],
+      "screenshot": "slice-core-focus.png"
+    },
+    "core-beans": {
+      "dataset": "core-beans",
+      "meta": {
+        "sessionTreeRoot": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+        "vertexCount": 1008,
+        "edgeCount": 6413,
+        "largestWeakComponentSize": 1008,
+        "simpleNameCollisionCount": 6,
+        "spanningTreeDepthFromSessionRoot": {
+          "max": 4,
+          "histogram": {
+            "0": 1,
+            "1": 83,
+            "2": 755,
+            "3": 162,
+            "4": 7
+          },
+          "reachable": 1008
+        }
+      },
+      "diagnostics": {
+        "edges": "all",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 115.89999999990687,
+        "dataNodeCount": 1008,
+        "visibleNodes": 1008,
+        "visibleLabels": 1008,
+        "visibleEdgePaths": 6413,
+        "dom": {
+          "svgElementCount": 8496,
+          "nodeCircles": 1008,
+          "graphEdgePaths": 6413,
+          "captionTexts": 25,
+          "totalDomNodes": 8498,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "navigationChain": [
+        "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+        "org.springframework.asm.Type",
+        "org.springframework.asm.AnnotationVisitor"
+      ],
+      "steps": [
+        {
+          "targetId": "org.springframework.asm.Type",
+          "mechanism": "c-goto",
+          "ms": 1184.6999999999534,
+          "gotoSettleMs": 959.1999999999534,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 57,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 0,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 58,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 4,
+              "peripheral": 0,
+              "unlabeled": 33,
+              "unmeasurable": 0
+            },
+            "total": 96,
+            "text": "tree(near 1, periph 0, unlab 58, unmeas 0); cross(near 4, periph 0, unlab 33, unmeas 0)"
+          }
+        },
+        {
+          "targetId": "org.springframework.asm.AnnotationVisitor",
+          "failed": true,
+          "phase": "navigation",
+          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        },
+        {
+          "targetId": "org.springframework.util.Assert",
+          "failed": true,
+          "phase": "navigation",
+          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        }
+      ],
+      "screenshot": "slice-core-beans-focus.png"
+    },
+    "full": {
+      "dataset": "full",
+      "meta": {
+        "sessionTreeRoot": "org.springframework.context.support.AbstractApplicationContext",
+        "vertexCount": 1575,
+        "edgeCount": 11417,
+        "largestWeakComponentSize": 1575,
+        "simpleNameCollisionCount": 16,
+        "spanningTreeDepthFromSessionRoot": {
+          "max": 4,
+          "histogram": {
+            "0": 1,
+            "1": 86,
+            "2": 1089,
+            "3": 370,
+            "4": 29
+          },
+          "reachable": 1575
+        }
+      },
+      "diagnostics": {
+        "edges": "all",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 213.60000000009313,
+        "dataNodeCount": 1575,
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 11417,
+        "dom": {
+          "svgElementCount": 14634,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 11417,
+          "captionTexts": 25,
+          "totalDomNodes": 14636,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "navigationChain": [
+        "org.springframework.context.support.AbstractApplicationContext",
+        "org.springframework.beans.BeansException",
+        "org.springframework.beans.AbstractNestablePropertyAccessor",
+        "org.springframework.beans.NullValueInNestedPathException"
+      ],
+      "steps": [
+        {
+          "targetId": "org.springframework.beans.BeansException",
+          "failed": true,
+          "phase": "navigation",
+          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        },
+        {
+          "targetId": "org.springframework.beans.AbstractNestablePropertyAccessor",
+          "failed": true,
+          "phase": "navigation",
+          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        },
+        {
+          "targetId": "org.springframework.beans.NullValueInNestedPathException",
+          "failed": true,
+          "phase": "navigation",
+          "error": "page.waitForFunction: Timeout 60000ms exceeded."
+        },
+        {
+          "targetId": "org.springframework.util.Assert",
+          "mechanism": "c-goto",
+          "ms": 1870,
+          "gotoSettleMs": 1556.3999999999069,
+          "renderedCenterDistance": 0,
+          "missingNeighbors": 280,
+          "rebuildCount": 0,
+          "visibleRetention": 1,
+          "meanDisplacementPx": 0,
+          "unmeasurableCount": 37,
+          "neighborSummary": {
+            "tree": {
+              "near": 1,
+              "peripheral": 0,
+              "unlabeled": 231,
+              "unmeasurable": 0
+            },
+            "crossLink": {
+              "near": 7,
+              "peripheral": 0,
+              "unlabeled": 196,
+              "unmeasurable": 0
+            },
+            "total": 435,
+            "text": "tree(near 1, periph 0, unlab 231, unmeas 0); cross(near 7, periph 0, unlab 196, unmeas 0)"
+          }
+        }
+      ],
+      "screenshot": "slice-full-focus.png"
+    }
+  },
+  "fullDiagnostics": [
+    {
+      "label": "edges-focus",
+      "config": {
+        "edges": "focus",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 174.5,
+        "dataNodeCount": 1575,
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 96,
+        "dom": {
+          "svgElementCount": 3313,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 96,
+          "captionTexts": 25,
+          "totalDomNodes": 3315,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "gotoSample": {
+        "failed": true,
+        "phase": "diagnostic-goto",
+        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+      }
+    },
+    {
+      "label": "edges-tree",
+      "config": {
+        "edges": "tree",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 181.5999999998603,
+        "dataNodeCount": 1575,
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 1574,
+        "dom": {
+          "svgElementCount": 4791,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 1574,
+          "captionTexts": 25,
+          "totalDomNodes": 4793,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "gotoSample": {
+        "failed": true,
+        "phase": "diagnostic-goto",
+        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+      }
+    },
+    {
+      "label": "edges-none",
+      "config": {
+        "edges": "none",
+        "nodes": "all",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 163.10000000009313,
+        "dataNodeCount": 1575,
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 0,
+        "dom": {
+          "svgElementCount": 3217,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 0,
+          "captionTexts": 25,
+          "totalDomNodes": 3219,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "gotoSample": {
+        "failed": true,
+        "phase": "diagnostic-goto",
+        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+      }
+    },
+    {
+      "label": "nodes-culled",
+      "config": {
+        "edges": "all",
+        "nodes": "culled",
+        "labels": "on"
+      },
+      "mount": {
+        "modeCMountMs": 179.19999999995343,
+        "dataNodeCount": 1575,
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 11417,
+        "dom": {
+          "svgElementCount": 14407,
+          "nodeCircles": 1348,
+          "graphEdgePaths": 11417,
+          "captionTexts": 25,
+          "totalDomNodes": 14409,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "gotoSample": {
+        "failed": true,
+        "phase": "diagnostic-goto",
+        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+      }
+    },
+    {
+      "label": "labels-off",
+      "config": {
+        "edges": "all",
+        "nodes": "all",
+        "labels": "off"
+      },
+      "mount": {
+        "modeCMountMs": 241.79999999981374,
+        "dataNodeCount": 1575,
+        "visibleNodes": 1575,
+        "visibleLabels": 1575,
+        "visibleEdgePaths": 11417,
+        "dom": {
+          "svgElementCount": 14609,
+          "nodeCircles": 1575,
+          "graphEdgePaths": 11417,
+          "captionTexts": 0,
+          "totalDomNodes": 14611,
+          "jsHeapUsedMb": 9.5367431640625
+        }
+      },
+      "gotoSample": {
+        "failed": true,
+        "phase": "diagnostic-goto",
+        "error": "page.waitForFunction: Timeout 60000ms exceeded."
+      }
+    }
+  ],
+  "baselineFullMount": {
+    "modeCMountMs": 213.60000000009313,
+    "dataNodeCount": 1575,
+    "visibleNodes": 1575,
+    "visibleLabels": 1575,
+    "visibleEdgePaths": 11417,
+    "dom": {
+      "svgElementCount": 14634,
+      "nodeCircles": 1575,
+      "graphEdgePaths": 11417,
+      "captionTexts": 25,
+      "totalDomNodes": 14636,
+      "jsHeapUsedMb": 9.5367431640625
+    }
+  }
+}

@@ -1,0 +1,304 @@
+import { edgeRoleRelativeToFocus } from '../graph/code-focus-projection.js';
+import { buildPersistentSpanningTree, canonicalSpanningTreeRoot, } from '../graph/persistent-spanning-projection.js';
+import { createGraphEdgeLayer } from '@spike/graph-edge-layer';
+import { ensureSpike3EdgeMarkers } from './graph-edge-markers.js';
+import { applyFocusSemantics, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, settleRenderedLayout, takeCircleResolveMethod, centerMeasuredByFromResolve, graphIdOfNode, } from './focus-semantics.js';
+import { RENDERED_CENTER_THRESHOLD } from './context-metrics.js';
+import { GraphNodeIndex } from './node-index.js';
+const ROLE_STROKE = {
+    outgoing: '#2a9d8f',
+    incoming: '#e76f51',
+    internal: '#888888',
+};
+const FADED_STROKE = '#c8c8c8';
+function stepResult(mechanism, ms, ht, treeParent, index, targetId, extra) {
+    const renderedCenterDistanceVal = renderedCenterDistance(ht, treeParent, index, targetId);
+    const centerMeasuredBy = centerMeasuredByFromResolve(takeCircleResolveMethod());
+    return {
+        mechanism,
+        ms,
+        centerMatchesTarget: verifyCenterOnTarget(ht, targetId),
+        renderedCenterDistance: renderedCenterDistanceVal,
+        centerMeasuredBy,
+        ...extra,
+    };
+}
+export async function createCodeHypertree(hyt, parent, graph, sessionTreeRoot, focusId, diagnostics, onNodeClick) {
+    let currentFocus = focusId;
+    let nodeClickHandler = onNodeClick;
+    let deferGraphEdges = false;
+    let persistent = buildPersistentSpanningTree(graph, sessionTreeRoot);
+    let loadedVertexSet = new Set(persistent.vertexIds);
+    let rebuildCount = 0;
+    let initialMountMs = null;
+    const index = new GraphNodeIndex();
+    const graphIdOf = graphIdOfNode;
+    const filterEdges = () => {
+        const base = graph.edges.filter(e => loadedVertexSet.has(e.from) && loadedVertexSet.has(e.to));
+        if (diagnostics.edges === 'none')
+            return [];
+        if (diagnostics.edges === 'tree') {
+            return base.filter(e => persistent.treeEdgeIds.has(e.id));
+        }
+        if (diagnostics.edges === 'focus') {
+            return base.filter(e => e.from === currentFocus || e.to === currentFocus);
+        }
+        return base;
+    };
+    const edgeState = {
+        getGraphEdges: () => {
+            if (deferGraphEdges)
+                return [];
+            return filterEdges();
+        },
+        resolveNode: (id) => index.get(id),
+        selected: new Set(),
+        highlighted: new Set(),
+        strokeForKind: (_kind, edge) => {
+            const fromId = edge.source?.data?.data?.graphId || edge.source?.data?.name || '';
+            const toId = edge.target?.data?.data?.graphId || edge.target?.data?.name || '';
+            const role = edgeRoleRelativeToFocus(currentFocus, fromId, toId);
+            if (role === 'internal')
+                return FADED_STROKE;
+            return ROLE_STROKE[role];
+        },
+        strokeWidth: (edge) => {
+            const fromId = edge.source?.data?.data?.graphId || '';
+            const toId = edge.target?.data?.data?.graphId || '';
+            const role = edgeRoleRelativeToFocus(currentFocus, fromId, toId);
+            return role === 'internal' ? 0.0025 : 0.008;
+        },
+    };
+    const layer = createGraphEdgeLayer(edgeState);
+    const stackBase = hyt.defaultLayers().slice()
+        .filter(s => !(typeof s === 'object' && s && s.name === 'stem-arc'));
+    const stackPersistent = stackBase.filter(s => !(typeof s === 'object' && s && (s.name === 'labels-force' || s.name === 'cells')));
+    const initBFS = (_ht, n) => {
+        const d = n.data || {};
+        const meta = d.data || {};
+        n.precalc.label = meta.label || meta.shortLabel || d.name || '';
+        n.precalc.clickable = true;
+    };
+    const patchStack = (s) => {
+        const linkIdx = s.findIndex(x => typeof x === 'object' && x && x.name === 'link-arcs');
+        const withEdges = s.slice();
+        withEdges.splice(linkIdx >= 0 ? linkIdx + 1 : withEdges.length, 0, (ctx) => {
+            layer.bindView(ctx);
+            return layer;
+        });
+        return withEdges.map(item => {
+            if (typeof item !== 'object' || !item)
+                return item;
+            const name = item.name;
+            if (name === 'center-node') {
+                return { ...item, options: { ...item.options, hidden: false, hideOnDrag: false } };
+            }
+            if (name === 'nodes' && diagnostics.nodes === 'all') {
+                return { ...item, options: { ...item.options, show: 'all' } };
+            }
+            if (name === 'labels' && diagnostics.labels === 'off') {
+                return { ...item, options: { ...item.options, hidden: true } };
+            }
+            return item;
+        });
+    };
+    const stackPersistentWithEdges = patchStack(stackPersistent);
+    const makeModelPersistent = () => ({
+        view: { renderer: 'svg', transition: false },
+        navigation: { start: { type: 'fit' }, origin: 'center' },
+        interaction: {
+            animation: { duration: 350, far: 'geodesic', speed: null },
+            click: {
+                action: 'none',
+                onClick: (node) => {
+                    const id = graphIdOf(node);
+                    if (!id || !nodeClickHandler)
+                        return;
+                    void Promise.resolve().then(() => nodeClickHandler(id));
+                },
+            },
+        },
+        data: {
+            loader: hyt.fromData(persistent.d3Root),
+            initBFS,
+        },
+        lang: { initBFS: (_ht, n) => initBFS(_ht, n) },
+        layers: { stack: stackPersistentWithEdges },
+    });
+    const flushView = (ht) => {
+        ht.update?.transformation?.();
+        ht.unitdisk?.frame?.();
+    };
+    const rebuildNodeIndex = (ht) => {
+        index.rebuild(ht, graphIdOf);
+    };
+    let ht;
+    const mountT0 = performance.now();
+    deferGraphEdges = true;
+    ht = new hyt.Hypertree({ parent }, makeModelPersistent());
+    await ht.initPromise;
+    ht.stopAnimation?.();
+    deferGraphEdges = false;
+    initialMountMs = performance.now() - mountT0;
+    const svg = parent.querySelector('svg');
+    if (svg)
+        ensureSpike3EdgeMarkers(svg);
+    rebuildNodeIndex(ht);
+    const syncGraphEdges = () => {
+        flushView(ht);
+        layer.update.data();
+        layer.update.transformation();
+        layer.update.style();
+    };
+    parent.addEventListener('pointerup', () => requestAnimationFrame(() => syncGraphEdges()));
+    parent.addEventListener('pointerleave', () => requestAnimationFrame(() => syncGraphEdges()));
+    applyFocusSemantics(ht, graph, focusId);
+    const startNode = index.get(focusId);
+    if (startNode && focusId !== sessionTreeRoot) {
+        ht.api.clearSelection();
+        await ht.api.gotoNode(startNode);
+        await waitHypertreeIdle(ht);
+        flushView(ht);
+    }
+    syncGraphEdges();
+    const countDataNodes = () => index.size;
+    const swapModel = async () => {
+        deferGraphEdges = true;
+        ht.api.clearSelection();
+        await ht.api.setModel(makeModelPersistent());
+        await ht.initPromise;
+        ht.stopAnimation?.();
+        deferGraphEdges = false;
+        ht.update?.data?.();
+        flushView(ht);
+        await waitHypertreeIdle(ht, 12000);
+        rebuildNodeIndex(ht);
+        syncGraphEdges();
+    };
+    const isPersistentModelLoaded = (expectedRootId) => {
+        if (persistent.treeRootId !== expectedRootId)
+            return false;
+        return countDataNodes() === persistent.vertexIds.length;
+    };
+    const reloadPersistentModel = async (rootId, countRebuild = true) => {
+        persistent = buildPersistentSpanningTree(graph, rootId);
+        loadedVertexSet = new Set(persistent.vertexIds);
+        await swapModel();
+        const nodes = countDataNodes();
+        const expected = persistent.vertexIds.length;
+        if (nodes < 2 || nodes !== expected) {
+            throw new Error(`[spike3 mode C] persistent load failed at ${rootId}: ${nodes} nodes, expected ${expected}`);
+        }
+        if (countRebuild)
+            rebuildCount++;
+    };
+    const runGotoOnly = async (graphId) => {
+        const n = index.get(graphId);
+        if (!n)
+            return false;
+        ht.api.clearSelection();
+        await ht.api.gotoNode(n);
+        await waitHypertreeIdle(ht);
+        flushView(ht);
+        return true;
+    };
+    const applySemanticsAndSync = (graphId) => {
+        currentFocus = graphId;
+        applyFocusSemantics(ht, graph, graphId);
+        flushView(ht);
+        syncGraphEdges();
+        requestAnimationFrame(() => syncGraphEdges());
+    };
+    const measureCenter = async (targetId) => {
+        await settleRenderedLayout(parent, ht, index, targetId, 2);
+        return renderedCenterDistance(ht, parent, index, targetId);
+    };
+    const finishCenteringCheck = async (graphId, t0, gotoSettleMs) => {
+        let dist = await measureCenter(graphId);
+        if (dist !== null && dist > RENDERED_CENTER_THRESHOLD) {
+            const retryT0 = performance.now();
+            ht.api.clearSelection();
+            await runGotoOnly(graphId);
+            applySemanticsAndSync(graphId);
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            gotoSettleMs = performance.now() - retryT0;
+            dist = await measureCenter(graphId);
+        }
+        if (dist !== null && dist > RENDERED_CENTER_THRESHOLD) {
+            await reloadPersistentModel(sessionTreeRoot, true);
+            const recenterT0 = performance.now();
+            await runGotoOnly(graphId);
+            applySemanticsAndSync(graphId);
+            await settleRenderedLayout(parent, ht, index, graphId, 2);
+            gotoSettleMs = performance.now() - recenterT0;
+            return stepResult('c-rebuild', performance.now() - t0, ht, parent, index, graphId, {
+                rebuildReason: 'centering-failure-after-retry',
+                gotoSettleMs,
+            });
+        }
+        return stepResult('c-goto', performance.now() - t0, ht, parent, index, graphId, { gotoSettleMs });
+    };
+    const gotoPersistentC = async (graphId) => {
+        const t0 = performance.now();
+        const requiredRoot = canonicalSpanningTreeRoot(graph, graphId, sessionTreeRoot);
+        if (!isPersistentModelLoaded(requiredRoot)) {
+            const outside = persistent.treeRootId !== requiredRoot || !loadedVertexSet.has(graphId);
+            await reloadPersistentModel(requiredRoot, outside);
+            if (outside) {
+                const gotoT0 = performance.now();
+                if (!(await runGotoOnly(graphId))) {
+                    return stepResult('c-fallback', performance.now() - t0, ht, parent, index, graphId, {
+                        rebuildReason: 'goto-failed-after-outside-component-rebuild',
+                    });
+                }
+                applySemanticsAndSync(graphId);
+                await settleRenderedLayout(parent, ht, index, graphId, 2);
+                const gotoSettleMs = performance.now() - gotoT0;
+                return stepResult('c-rebuild', performance.now() - t0, ht, parent, index, graphId, {
+                    rebuildReason: 'target-outside-component',
+                    gotoSettleMs,
+                });
+            }
+        }
+        const n = index.get(graphId);
+        if (!n) {
+            return stepResult('c-fallback', performance.now() - t0, ht, parent, index, graphId, {
+                rebuildReason: 'node-missing-in-persistent-data',
+            });
+        }
+        const gotoT0 = performance.now();
+        if (graphId !== currentFocus) {
+            if (!(await runGotoOnly(graphId))) {
+                return stepResult('c-fallback', performance.now() - t0, ht, parent, index, graphId, {
+                    rebuildReason: 'goto-failed',
+                });
+            }
+            applySemanticsAndSync(graphId);
+        }
+        else {
+            await runGotoOnly(graphId);
+            applySemanticsAndSync(graphId);
+        }
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const gotoSettleMs = performance.now() - gotoT0;
+        return finishCenteringCheck(graphId, t0, gotoSettleMs);
+    };
+    const setNodeClickHandler = (h) => { nodeClickHandler = h; };
+    return {
+        ht,
+        graph,
+        parent,
+        index,
+        sessionTreeRoot,
+        getInitialMountMs: () => initialMountMs,
+        getFocusId: () => currentFocus,
+        getPersistent: () => persistent,
+        getRebuildCount: () => rebuildCount,
+        getDiagnostics: () => diagnostics,
+        gotoPersistentC,
+        nodeByGraphId: (id) => index.get(id),
+        syncGraphEdges,
+        rebuildNodeIndex: () => rebuildNodeIndex(ht),
+        setNodeClickHandler,
+    };
+}

@@ -1,0 +1,45 @@
+{
+  "sliceId": "beans",
+  "repository": "https://github.com/spring-projects/spring-framework",
+  "ref": "v7.1.1",
+  "commit": "e800fef560027f0508e7c82af2115d7efa446e13",
+  "sessionTreeRoot": "org.springframework.beans.factory.support.DefaultListableBeanFactory",
+  "extractionMethod": "extract-java-graph.mjs: per compilation unit, imports + capitalized identifiers resolved to included FQCNs (class-level approximation, last-wins simple names, not full Java type analysis)",
+  "sourceRoots": [
+    "spring-beans/src/main/java"
+  ],
+  "rawVertexCount": 326,
+  "rawEdgeCount": 1769,
+  "vertexCount": 324,
+  "edgeCount": 1769,
+  "largestWeakComponentSize": 324,
+  "weakComponentCount": 3,
+  "droppedWeakComponents": [
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.beans.propertyeditors.CustomDateEditor"
+      ]
+    },
+    {
+      "size": 1,
+      "vertices": [
+        "org.springframework.beans.propertyeditors.StringTrimmerEditor"
+      ]
+    }
+  ],
+  "simpleNameCollisions": [],
+  "simpleNameCollisionCount": 0,
+  "spanningTreeDepthFromSessionRoot": {
+    "max": 3,
+    "histogram": {
+      "0": 1,
+      "1": 57,
+      "2": 186,
+      "3": 80
+    },
+    "reachable": 324
+  },
+  "graphJsonBytes": 363960,
+  "generatedAt": "2026-12-19"
+}
