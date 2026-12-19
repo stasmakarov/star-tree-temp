@@ -11,6 +11,7 @@ import { createGraphEdgeLayer, type GraphEdgeLayerState, type ResolvedGraphEdge 
 import { ensureSpike3EdgeMarkers } from './graph-edge-markers.js'
 import {
     applyFocusSemantics,
+    centerGraphId,
     directNeighborIds,
     verifyCenterOnTarget,
     waitHypertreeIdle,
@@ -55,7 +56,7 @@ export interface NavStepResult {
 export interface CodeHypertreeBundle {
     ht: any
     fullGraph: Graph
-    mountGraph: Graph
+    getMountGraph(): Graph
     parent: HTMLElement
     index: GraphNodeIndex
     sessionTreeRoot: string
@@ -138,11 +139,19 @@ export async function createCodeHypertree(
 
     const graphIdOf = graphIdOfNode
 
+    let currentFocusNeighborSet = new Set<string>()
+
+    const recomputeFocusNeighborSet = () => {
+        currentFocusNeighborSet = new Set(directNeighborIds(fullGraph, currentFocus))
+    }
+
+    recomputeFocusNeighborSet()
+
     const isFocusOrDirectNeighbor = (n: any): boolean => {
         const id = graphIdOf(n)
         if (!id) return false
         if (id === currentFocus) return true
-        return directNeighborIds(fullGraph, currentFocus).includes(id)
+        return currentFocusNeighborSet.has(id)
     }
 
     const pinnedFocusNeighbors = (candidates: any[]): any[] => {
@@ -153,7 +162,7 @@ export async function createCodeHypertree(
             if (p === focus) treeChildren.push(id)
         }
         treeChildren.sort()
-        const neighborSet = new Set(directNeighborIds(fullGraph, focus))
+        const neighborSet = currentFocusNeighborSet
         const ordered: string[] = []
         if (parentId) ordered.push(parentId)
         ordered.push(...treeChildren)
@@ -334,6 +343,7 @@ export async function createCodeHypertree(
 
     const applySemanticsAndSync = (graphId: string) => {
         currentFocus = graphId
+        recomputeFocusNeighborSet()
         applyFocusSemantics(ht, fullGraph, graphId)
         ht.api.refreshNodeFlags()
         flushView(ht)
@@ -386,12 +396,18 @@ export async function createCodeHypertree(
     }
 
     const remountForHubs = async (mode: HubsMode) => {
+        const focusBefore = currentFocus
         currentHubsMode = mode
         mountPack = buildMountGraph(fullGraph, mode, sessionTreeRoot)
         mountGraph = mountPack.mountGraph
-        const focusStill = loadedVertexSet.has(currentFocus) ? currentFocus : sessionTreeRoot
+        const allowed = new Set(mountGraph.vertices.map(v => v.id))
+        const focusStill = allowed.has(focusBefore) ? focusBefore : sessionTreeRoot
+        if (!allowed.has(currentFocus)) {
+            currentFocus = sessionTreeRoot
+            recomputeFocusNeighborSet()
+        }
         await reloadPersistentModel(sessionTreeRoot, true)
-        if (focusStill !== currentFocus || focusStill !== sessionTreeRoot) {
+        if (focusStill !== currentFocus || centerGraphId(ht) !== focusStill) {
             await runGotoOnly(focusStill)
             applySemanticsAndSync(focusStill)
         }
@@ -500,7 +516,7 @@ export async function createCodeHypertree(
     return {
         ht,
         fullGraph,
-        mountGraph,
+        getMountGraph: () => mountGraph,
         parent,
         index,
         sessionTreeRoot,

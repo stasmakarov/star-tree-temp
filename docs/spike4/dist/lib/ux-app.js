@@ -16,7 +16,7 @@ export async function initUxApp(hyt, parent, fullGraph, meta, diagnostics, hubsM
         return {
             modeCMountMs: bundle.getInitialMountMs(),
             dataNodeCount: bundle.index.size,
-            mountedVertexCount: bundle.mountGraph.vertices.length,
+            mountedVertexCount: bundle.getMountGraph().vertices.length,
             dom: measureDom(parent),
             visibleNodes: v.visibleNodes,
             visibleLabels: v.visibleLabels,
@@ -39,6 +39,6 @@ export async function initUxApp(hyt, parent, fullGraph, meta, diagnostics, hubsM
         mountMetrics,
         buildStepSample,
         measureRenderedFocus: (id) => measureRenderedFocus(bundle.ht, parent, bundle.index, id),
-        getMountedSet: () => new Set(bundle.mountGraph.vertices.map(v => v.id)),
+        getMountedSet: () => new Set(bundle.getMountGraph().vertices.map(v => v.id)),
     };
 }

@@ -3,7 +3,7 @@ import { buildPersistentSpanningTree, canonicalSpanningTreeRoot, } from '../grap
 import { buildMountGraph } from '../graph/hub-filter.js';
 import { createGraphEdgeLayer } from '@spike/graph-edge-layer';
 import { ensureSpike3EdgeMarkers } from './graph-edge-markers.js';
-import { applyFocusSemantics, directNeighborIds, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, settleRenderedLayout, takeCircleResolveMethod, centerMeasuredByFromResolve, graphIdOfNode, } from './focus-semantics.js';
+import { applyFocusSemantics, centerGraphId, directNeighborIds, verifyCenterOnTarget, waitHypertreeIdle, renderedCenterDistance, settleRenderedLayout, takeCircleResolveMethod, centerMeasuredByFromResolve, graphIdOfNode, } from './focus-semantics.js';
 import { RENDERED_CENTER_THRESHOLD } from './context-metrics.js';
 import { GraphNodeIndex } from './node-index.js';
 const ROLE_STROKE = {
@@ -51,13 +51,18 @@ export async function createCodeHypertree(hyt, parent, fullGraph, sessionTreeRoo
     let initialMountMs = null;
     const index = new GraphNodeIndex();
     const graphIdOf = graphIdOfNode;
+    let currentFocusNeighborSet = new Set();
+    const recomputeFocusNeighborSet = () => {
+        currentFocusNeighborSet = new Set(directNeighborIds(fullGraph, currentFocus));
+    };
+    recomputeFocusNeighborSet();
     const isFocusOrDirectNeighbor = (n) => {
         const id = graphIdOf(n);
         if (!id)
             return false;
         if (id === currentFocus)
             return true;
-        return directNeighborIds(fullGraph, currentFocus).includes(id);
+        return currentFocusNeighborSet.has(id);
     };
     const pinnedFocusNeighbors = (candidates) => {
         const focus = currentFocus;
@@ -68,7 +73,7 @@ export async function createCodeHypertree(hyt, parent, fullGraph, sessionTreeRoo
                 treeChildren.push(id);
         }
         treeChildren.sort();
-        const neighborSet = new Set(directNeighborIds(fullGraph, focus));
+        const neighborSet = currentFocusNeighborSet;
         const ordered = [];
         if (parentId)
             ordered.push(parentId);
@@ -238,6 +243,7 @@ export async function createCodeHypertree(hyt, parent, fullGraph, sessionTreeRoo
     parent.addEventListener('pointerleave', () => requestAnimationFrame(() => syncGraphEdges()));
     const applySemanticsAndSync = (graphId) => {
         currentFocus = graphId;
+        recomputeFocusNeighborSet();
         applyFocusSemantics(ht, fullGraph, graphId);
         ht.api.refreshNodeFlags();
         flushView(ht);
@@ -286,12 +292,18 @@ export async function createCodeHypertree(hyt, parent, fullGraph, sessionTreeRoo
             rebuildCount++;
     };
     const remountForHubs = async (mode) => {
+        const focusBefore = currentFocus;
         currentHubsMode = mode;
         mountPack = buildMountGraph(fullGraph, mode, sessionTreeRoot);
         mountGraph = mountPack.mountGraph;
-        const focusStill = loadedVertexSet.has(currentFocus) ? currentFocus : sessionTreeRoot;
+        const allowed = new Set(mountGraph.vertices.map(v => v.id));
+        const focusStill = allowed.has(focusBefore) ? focusBefore : sessionTreeRoot;
+        if (!allowed.has(currentFocus)) {
+            currentFocus = sessionTreeRoot;
+            recomputeFocusNeighborSet();
+        }
         await reloadPersistentModel(sessionTreeRoot, true);
-        if (focusStill !== currentFocus || focusStill !== sessionTreeRoot) {
+        if (focusStill !== currentFocus || centerGraphId(ht) !== focusStill) {
             await runGotoOnly(focusStill);
             applySemanticsAndSync(focusStill);
         }
@@ -389,7 +401,7 @@ export async function createCodeHypertree(hyt, parent, fullGraph, sessionTreeRoo
     return {
         ht,
         fullGraph,
-        mountGraph,
+        getMountGraph: () => mountGraph,
         parent,
         index,
         sessionTreeRoot,

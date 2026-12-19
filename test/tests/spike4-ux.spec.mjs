@@ -46,6 +46,29 @@ test('spike4 UX smoke: H4 mount, search, history, neighborhood', async ({ page }
     const hiddenText = hood.hiddenHubs.map(h => h.simpleName).join(' ')
     expect(hiddenText.includes('Nullable') || hiddenText.includes('Assert')).toBeTruthy()
 
+    const panelNeighbor = page.locator('#panel li button[data-fqcn]:not([disabled])').first()
+    await expect(panelNeighbor).toBeVisible({ timeout: 20_000 })
+    const targetFqcn = await panelNeighbor.getAttribute('data-fqcn')
+    expect(targetFqcn).toBeTruthy()
+    await panelNeighbor.click()
+    await page.waitForFunction(
+        (id) => window.spike4.getFocusId() === id && window.spike4.getLastMechanism() === 'c-goto',
+        targetFqcn,
+        { timeout: 60_000 },
+    )
+
+    await page.selectOption('#sel-hubs', 'show')
+    await page.waitForFunction(() => window.spike4.getMountedVertexCount() === 1575, { timeout: 120_000 })
+    expect(await page.evaluate(() => window.spike4.getRebuildCount())).toBeGreaterThan(0)
+
+    await page.selectOption('#sel-hubs', 'hide')
+    await page.waitForFunction(() => window.spike4.getMountedVertexCount() === 1555, { timeout: 120_000 })
+
+    await page.fill('#search', 'DefaultListableBeanFactory')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction((id) => window.spike4.getFocusId() === id, DLBF, { timeout: 60_000 })
+    await page.waitForFunction(() => !document.getElementById('btn-back').disabled, { timeout: 60_000 })
+
     await page.click('#btn-back', { force: true })
     await page.waitForFunction((id) => window.spike4.getFocusId() === id, AAC, { timeout: 30_000 })
     await page.waitForFunction(() => window.spike4.canHistoryForward(), { timeout: 30_000 })

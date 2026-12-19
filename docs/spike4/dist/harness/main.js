@@ -2,9 +2,10 @@ import * as hyt from 'd3-hypertree';
 import { loadSpringContextGraph } from '../lib/load-java-graph.js';
 import { initUxApp } from '../lib/ux-app.js';
 import { ClassSearchIndex, simpleNameOf } from '../lib/search-index.js';
+import { closeSearchDropdown, resolveSearchJumpTarget } from '../lib/search-jump.js';
 import { FocusHistory } from '../lib/history.js';
 import { buildFocusNeighborhood } from '../lib/neighborhood.js';
-import { countMissingNeighborsInView, centerGraphId, isCaptionVisible, isNodeDiskVisible, nodeCircleForGraphId, labeledGraphIdsFromDom, } from '../lib/focus-semantics.js';
+import { countMissingNeighborsInView, centerGraphId, isCaptionVisible, isNodeDiskVisible, nodeCircleForGraphId, labeledGraphIdsFromDom, directNeighborIds, } from '../lib/focus-semantics.js';
 import { navigationChainFromRoot, treePathToward, } from '../graph/persistent-spanning-projection.js';
 function parseEdges(v) {
     if (v === 'focus' || v === 'tree' || v === 'none' || v === 'all')
@@ -79,7 +80,7 @@ function refreshIndicators() {
         rebuildCount: app.bundle.getRebuildCount(),
         lastMechanism,
         missingNeighbors: miss,
-        mountedVertexCount: app.bundle.mountGraph.vertices.length,
+        mountedVertexCount: app.bundle.getMountGraph().vertices.length,
         hubsMode: app.bundle.getHubsMode(),
         diagnostics: app.bundle.getDiagnostics(),
         mount: app.mountMetrics(),
@@ -111,6 +112,7 @@ function renderNeighborhood() {
             btn.type = 'button';
             btn.textContent = `${prefix}${r.simpleName} — ${r.fqcn}`;
             btn.disabled = !r.mounted;
+            btn.dataset.fqcn = r.fqcn;
             btn.addEventListener('click', () => void navigateTo(r.fqcn, true));
             li.appendChild(btn);
             ul.appendChild(li);
@@ -122,7 +124,7 @@ function renderNeighborhood() {
     renderList('list-hidden-hubs', hood.hiddenHubs);
 }
 async function navigateTo(id, recordHistory = true) {
-    if (!app || !history)
+    if (!app || !focusHistory)
         throw new Error('app not ready');
     const beforeRebuild = app.bundle.getRebuildCount();
     const sample = await app.bundle.gotoPersistentC(id);
@@ -177,7 +179,7 @@ function wireSearch() {
                     : ' [вне смонтированного компонента]';
             btn.innerHTML = `<strong>${h.simpleName}</strong> <span class="status">${h.fqcn}${statusLabel}</span>`;
             btn.addEventListener('click', () => {
-                showDropdown(false);
+                closeSearchDropdown();
                 void onPickSearch(h.fqcn, h.status);
             });
             dropdown.appendChild(btn);
@@ -190,6 +192,7 @@ function wireSearch() {
     input.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter') {
             ev.preventDefault();
+            closeSearchDropdown();
             const q = input.value.trim();
             if (!q)
                 return;
@@ -206,10 +209,11 @@ function wireSearch() {
 async function jumpToQuery(query) {
     if (!app || !searchIndex)
         return;
-    const hits = searchIndex.searchWithStatus(query, app.bundle.getHubsMode(), app.getMountedSet(), app.bundle.getDisconnectedAfterFilter(), 12);
-    if (!hits[0])
+    closeSearchDropdown();
+    const hit = resolveSearchJumpTarget(searchIndex, query, app.bundle.getHubsMode(), app.getMountedSet(), app.bundle.getDisconnectedAfterFilter());
+    if (!hit)
         return;
-    await onPickSearch(hits[0].fqcn, hits[0].status);
+    await onPickSearch(hit.fqcn, hit.status);
 }
 async function onPickSearch(fqcn, status) {
     if (!app)
@@ -311,14 +315,51 @@ function labeledDirectNeighborCount() {
     const focus = app.bundle.getFocusId();
     const labeled = labeledGraphIdsFromDom(treeParent, app.bundle.index);
     let n = 0;
-    for (const e of app.fullGraph.edges) {
-        if (e.kind !== 'calls' || !e.directed)
-            continue;
-        const other = e.from === focus ? e.to : e.to === focus ? e.from : null;
-        if (other && app.bundle.isClassMounted(other) && labeled.has(other))
+    for (const id of directNeighborIds(app.fullGraph, focus)) {
+        if (app.bundle.isClassMounted(id) && labeled.has(id))
             n++;
     }
     return n;
+}
+function renderedDiskDiameterPx(graphId) {
+    if (!app)
+        return null;
+    const svg = treeParent.querySelector('svg');
+    if (!svg)
+        return null;
+    const c = nodeCircleForGraphId(svg, app.bundle.index, graphId);
+    if (!c)
+        return null;
+    const b = c.getBoundingClientRect();
+    return Math.min(b.width, b.height);
+}
+function findPeripheralNeighborUnder2px(minTreeDepth = 3) {
+    if (!app)
+        return null;
+    const focus = app.bundle.getFocusId();
+    const depth = app.bundle.getPersistent().depth;
+    const hood = buildFocusNeighborhood(app.fullGraph, focus, app.bundle.getHubsMode(), app.getMountedSet());
+    const candidates = [...hood.callers, ...hood.callees, ...hood.both]
+        .filter(r => r.mounted && (depth.get(r.fqcn) ?? 0) >= minTreeDepth);
+    let best = null;
+    for (const r of candidates) {
+        const d = renderedDiskDiameterPx(r.fqcn);
+        if (d == null)
+            continue;
+        if (d >= 2)
+            continue;
+        if (!best || d < best.d)
+            best = { fqcn: r.fqcn, d };
+    }
+    return best?.fqcn ?? null;
+}
+function resolveSearchQueryToFqcn(query) {
+    if (!app || !searchIndex)
+        return null;
+    const hit = resolveSearchJumpTarget(searchIndex, query, app.bundle.getHubsMode(), app.getMountedSet(), app.bundle.getDisconnectedAfterFilter(), 1);
+    if (!hit || hit.status !== 'mounted')
+        return null;
+    return hit.fqcn;
 }
 function hiddenHubsConnectedCount() {
     if (!app)
@@ -351,7 +392,7 @@ async function main() {
         getRebuildCount: () => app.bundle.getRebuildCount(),
         getLastMechanism: () => lastMechanism,
         getHubsMode: () => app.bundle.getHubsMode(),
-        getMountedVertexCount: () => app.bundle.mountGraph.vertices.length,
+        getMountedVertexCount: () => app.bundle.getMountGraph().vertices.length,
         getDiagnostics: () => {
             const d = app.bundle.getDiagnostics();
             return { edges: d.edges, hubs: app.bundle.getHubsMode(), labels: d.labels, nodes: d.nodes };
@@ -359,10 +400,15 @@ async function main() {
         getMissingNeighbors: () => window.spike4Results?.missingNeighbors ?? 0,
         mountMetrics: () => app.mountMetrics(),
         navigate: (id) => navigateTo(id, true),
-        searchJump: async (fqcn) => {
-            if (!app.bundle.isClassMounted(fqcn))
-                return { error: 'not-mounted' };
-            return navigateTo(fqcn, true);
+        searchJump: async (fqcnOrQuery) => {
+            let id = fqcnOrQuery;
+            if (!app.bundle.isClassMounted(id)) {
+                const resolved = resolveSearchQueryToFqcn(fqcnOrQuery);
+                if (!resolved)
+                    return { error: 'not-mounted' };
+                id = resolved;
+            }
+            return navigateTo(id, true);
         },
         setHubs: (mode) => app.bundle.setHubsMode(mode),
         buildNavigationChain: (maxDepth) => {
@@ -418,6 +464,9 @@ async function main() {
         getNeighborhood: () => buildFocusNeighborhood(app.fullGraph, app.bundle.getFocusId(), app.bundle.getHubsMode(), app.getMountedSet()),
         canHistoryBack: () => focusHistory?.canBack() ?? false,
         canHistoryForward: () => focusHistory?.canForward() ?? false,
+        resolveSearchQuery: (query) => resolveSearchQueryToFqcn(query),
+        findPeripheralNeighborUnder2px: (minTreeDepth = 3) => findPeripheralNeighborUnder2px(minTreeDepth),
+        renderedDiskDiameterPx: (graphId) => renderedDiskDiameterPx(graphId),
     };
     document.body.setAttribute('data-spike4-done', '1');
 }

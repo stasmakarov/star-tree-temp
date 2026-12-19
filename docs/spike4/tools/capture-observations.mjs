@@ -3,10 +3,12 @@
  * Spike 4 UX capture: BEFORE/AFTER scenarios, probes, screenshots.
  */
 import { createRequire } from 'node:module'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 const require = createRequire(import.meta.url)
 const { chromium } = require('../../../test/node_modules/@playwright/test')
 import { spawn, spawnSync } from 'node:child_process'
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -19,18 +21,27 @@ const base = `http://localhost:${port}`
 
 const AAC = 'org.springframework.context.support.AbstractApplicationContext'
 const DLBF = 'org.springframework.beans.factory.support.DefaultListableBeanFactory'
+const CONSTRUCTOR_RESOLVER = 'org.springframework.beans.factory.support.ConstructorResolver'
+const BEAN_FACTORY = 'org.springframework.beans.factory.BeanFactory'
+const CONSTANTS = 'org.springframework.core.Constants'
 const DOMAIN_CHAIN = [
     AAC,
     'org.springframework.context.support.PostProcessorRegistrationDelegate',
     DLBF,
     'org.springframework.beans.factory.config.BeanDefinition',
     'org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory',
-    'org.springframework.beans.factory.support.ConstructorResolver',
+    CONSTRUCTOR_RESOLVER,
 ]
 
 const MOUNT_TIMEOUT = 180_000
+const VIEWPORT = { width: 1280, height: 960 }
 
 mkdirSync(shotsDir, { recursive: true })
+
+function sha256File(path) {
+    const buf = readFileSync(path)
+    return createHash('sha256').update(buf).digest('hex')
+}
 
 function startServer() {
     return new Promise((resolve, reject) => {
@@ -84,6 +95,15 @@ async function waitHarness(page) {
     }
 }
 
+async function settleFocus(page, expectedId) {
+    await page.waitForFunction(
+        (id) => window.spike4.getFocusId() === id && window.spike4.getCenterGraphId() === id,
+        expectedId,
+        { timeout: 60_000 },
+    )
+    await page.waitForTimeout(350)
+}
+
 async function heapMb(page) {
     return page.evaluate(() => {
         const m = performance.memory?.usedJSHeapSize
@@ -95,6 +115,7 @@ async function collectMount(page) {
     const m = await page.evaluate(() => window.spike4.mountMetrics())
     const heap = await heapMb(page)
     if (m.dom && heap != null) m.dom.jsHeapUsedMb = heap
+    m.mountedVertexCount = await page.evaluate(() => window.spike4.getMountedVertexCount())
     return m
 }
 
@@ -102,11 +123,7 @@ async function clickGraphId(page, graphId) {
     const pt = await page.evaluate((id) => window.spike4.diskClickTarget(id), graphId)
     if (!pt) return { ok: false, reason: 'unclickable-no-disk' }
     await page.mouse.click(pt.x, pt.y)
-    await page.waitForFunction(
-        (id) => window.spike4.getFocusId() === id,
-        graphId,
-        { timeout: 30_000 },
-    )
+    await settleFocus(page, graphId)
     return { ok: true }
 }
 
@@ -126,27 +143,29 @@ async function navigateApi(page, graphId) {
     }, graphId)
 }
 
-async function searchJump(page, query) {
+async function searchJumpApi(page, query) {
     return page.evaluate(async (q) => {
-        const idx = q.toLowerCase()
-        const hits = [] // harness search internal — use navigate by fqcn param
-        void hits
         const s = await window.spike4.searchJump(q)
         if (s.error) return s
         return {
             ...s,
             rebuildCount: window.spike4.getRebuildCount(),
             mechanism: window.spike4.getLastMechanism(),
+            focusId: window.spike4.getFocusId(),
         }
     }, query)
+}
+
+async function screenshotAtFocus(page, filePath, expectedFocusId) {
+    await settleFocus(page, expectedFocusId)
+    await page.screenshot({ path: filePath, fullPage: false })
 }
 
 async function runScenario(page, name, cfg) {
     await page.goto(buildUrl(cfg))
     await waitHarness(page)
     const mount = await collectMount(page)
-    const mountMs = mount.modeCMountMs
-    return { name, config: cfg, mountMs, mount }
+    return { name, config: cfg, mountMs: mount.modeCMountMs, mount }
 }
 
 async function depthWalk(page, maxDepth) {
@@ -159,8 +178,9 @@ async function depthWalk(page, maxDepth) {
 }
 
 async function hubProbe(page, focusId) {
-    await navigateApi(page, focusId)
-    return page.evaluate(() => ({
+    const r = await navigateApi(page, focusId)
+    await settleFocus(page, focusId)
+    const panel = await page.evaluate(() => ({
         focusId: window.spike4.getFocusId(),
         missingNeighbors: window.spike4.getMissingNeighbors(),
         labeledDirectNeighbors: window.spike4.labeledDirectNeighbors(),
@@ -168,6 +188,7 @@ async function hubProbe(page, focusId) {
         rebuildCount: window.spike4.getRebuildCount(),
         mechanism: window.spike4.getLastMechanism(),
     }))
+    return { ...r, ...panel }
 }
 
 async function main() {
@@ -178,7 +199,7 @@ async function main() {
 
     const server = await startServer()
     const browser = await chromium.launch({ args: ['--enable-precise-memory-info'] })
-    const context = await browser.newContext({ viewport: { width: 1280, height: 960 } })
+    const context = await browser.newContext({ viewport: VIEWPORT })
     const page = await context.newPage()
 
     const beforeCfg = { hubs: 'show', edges: 'focus', labels: 'default', nodes: 'all' }
@@ -190,10 +211,9 @@ async function main() {
     scenarios.before = await runScenario(page, 'before', beforeCfg)
     scenarios.before.depthWalk = await depthWalk(page, 4)
     scenarios.before.hubProbeAAC = await hubProbe(page, AAC)
+    await screenshotAtFocus(page, join(shotsDir, 'before-aac-focus.png'), AAC)
     scenarios.before.hubProbeDLBF = await hubProbe(page, DLBF)
-    await page.screenshot({ path: join(shotsDir, 'before-aac-focus.png') })
-    await hubProbe(page, DLBF)
-    await page.screenshot({ path: join(shotsDir, 'before-dlbf-focus.png') })
+    await screenshotAtFocus(page, join(shotsDir, 'before-dlbf-focus.png'), DLBF)
 
     console.log('scenario AFTER')
     scenarios.after = await runScenario(page, 'after', afterCfg)
@@ -203,16 +223,20 @@ async function main() {
         scenarios.after.domainChain.push(await navigateApi(page, id))
     }
     scenarios.after.hubProbeAAC = await hubProbe(page, AAC)
+    await screenshotAtFocus(page, join(shotsDir, 'after-aac-focus.png'), AAC)
     scenarios.after.hubProbeDLBF = await hubProbe(page, DLBF)
-    await page.screenshot({ path: join(shotsDir, 'after-aac-focus.png') })
-    await hubProbe(page, DLBF)
-    await page.screenshot({ path: join(shotsDir, 'after-dlbf-focus.png') })
+    await screenshotAtFocus(page, join(shotsDir, 'after-dlbf-focus.png'), DLBF)
 
-    const searchAfter = await searchJump(page, DLBF)
-    await page.screenshot({ path: join(shotsDir, 'after-search-jump.png') })
-
-    console.log('scenario reference edges=all')
-    scenarios.referenceAllEdges = await runScenario(page, 'reference', refCfg)
+    await navigateApi(page, AAC)
+    await settleFocus(page, AAC)
+    const peripheralTarget = await page.evaluate(() => window.spike4.findPeripheralNeighborUnder2px(3))
+    let peripheralAfterSearch = { error: 'no-peripheral-target', target: null }
+    if (peripheralTarget) {
+        peripheralAfterSearch = await searchJumpApi(page, peripheralTarget)
+        await screenshotAtFocus(page, join(shotsDir, 'after-search-jump.png'), peripheralTarget)
+    } else {
+        await page.screenshot({ path: join(shotsDir, 'after-search-jump.png'), fullPage: false })
+    }
 
     const probes = []
 
@@ -239,45 +263,66 @@ async function main() {
         })
     }
 
-    probes.push({
-        name: 'search-DLBF',
-        scenario: 'after',
-        ...searchAfter,
-        gotoSettleMs: searchAfter.gotoSettleMs,
-    })
-
-    for (const q of ['BeanFactory', 'ConstructorResolver', 'Constants']) {
-        const r = await page.evaluate(async (query) => {
-            await window.spike4.searchJump(
-                query === 'Constants'
-                    ? 'org.springframework.core.Constants'
-                    : query.includes('.')
-                        ? query
-                        : `org.springframework.beans.factory.${query}`,
-            )
-            return {
-                focusId: window.spike4.getFocusId(),
-                mechanism: window.spike4.getLastMechanism(),
-                rebuildCount: window.spike4.getRebuildCount(),
-            }
-        }, q)
-        probes.push({ name: `search-${q}`, scenario: 'after', ...r })
+    const searchTargets = [
+        { name: 'search-DefaultListableBeanFactory', query: 'DefaultListableBeanFactory' },
+        { name: 'search-BeanFactory', query: 'BeanFactory' },
+        { name: 'search-ConstructorResolver', query: 'ConstructorResolver' },
+        { name: 'search-Constants', query: 'Constants' },
+    ]
+    await page.goto(buildUrl(afterCfg))
+    await waitHarness(page)
+    for (const { name, query } of searchTargets) {
+        const r = await searchJumpApi(page, query)
+        probes.push({ name, scenario: 'after', query, ...r })
     }
 
-    // peripheral: AFTER search succeeds; BEFORE click attempt on peripheral neighbor
+    let peripheralBefore = { ok: false, reason: 'no-peripheral-target', target: null }
     await page.goto(buildUrl(beforeCfg))
     await waitHarness(page)
     await navigateApi(page, AAC)
-    const peripheralTarget = await page.evaluate(() => {
-        const hood = window.spike4.getNeighborhood()
-        const mounted = [...hood.callees, ...hood.callers].filter(r => r.mounted)
-        return mounted[0]?.fqcn || null
-    })
-    let peripheralBefore = { ok: false, reason: 'no-neighbor' }
-    if (peripheralTarget) {
-        peripheralBefore = await clickGraphId(page, peripheralTarget)
+    await settleFocus(page, AAC)
+    const peripheralBeforeTarget = await page.evaluate(() => window.spike4.findPeripheralNeighborUnder2px(3))
+    if (peripheralBeforeTarget) {
+        const diskPx = await page.evaluate((id) => window.spike4.renderedDiskDiameterPx(id), peripheralBeforeTarget)
+        peripheralBefore = {
+            target: peripheralBeforeTarget,
+            diskDiameterPx: diskPx,
+            ...(await clickGraphId(page, peripheralBeforeTarget)),
+        }
     }
-    probes.push({ name: 'peripheral-click', scenario: 'before', target: peripheralTarget, ...peripheralBefore })
+    probes.push({ name: 'peripheral-click', scenario: 'before', ...peripheralBefore })
+
+    probes.push({
+        name: 'peripheral-search-jump',
+        scenario: 'after',
+        target: peripheralTarget,
+        ...peripheralAfterSearch,
+    })
+
+    probes.push({
+        name: 'search-DLBF',
+        scenario: 'after',
+        ...(await searchJumpApi(page, DLBF)),
+    })
+
+    console.log('scenario reference edges=all')
+    scenarios.referenceAllEdges = await runScenario(page, 'reference', refCfg)
+
+    const shotHashes = {}
+    for (const name of [
+        'before-aac-focus.png',
+        'before-dlbf-focus.png',
+        'after-aac-focus.png',
+        'after-dlbf-focus.png',
+        'after-search-jump.png',
+    ]) {
+        const p = join(shotsDir, name)
+        shotHashes[name] = sha256File(p)
+    }
+    const uniqueHashes = new Set(Object.values(shotHashes))
+    if (uniqueHashes.size !== Object.keys(shotHashes).length) {
+        console.warn('Screenshot hash collision:', shotHashes)
+    }
 
     obs = {
         ...obs,
@@ -285,15 +330,19 @@ async function main() {
         environment: {
             browser: 'chromium',
             chromiumArgs: ['--enable-precise-memory-info'],
+            viewport: VIEWPORT,
         },
         scenarios,
         probes,
         domainChain: DOMAIN_CHAIN,
-        searchJumpAfter: searchAfter,
+        peripheralTarget,
+        screenshotSha256: shotHashes,
+        searchJumpAfter: peripheralAfterSearch,
     }
 
     writeFileSync(obsPath, JSON.stringify(obs, null, 2))
     console.log('Wrote', obsPath)
+    console.log('Screenshot SHA-256:', shotHashes)
 
     await browser.close()
     server.kill()
