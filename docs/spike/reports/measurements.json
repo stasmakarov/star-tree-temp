@@ -1,0 +1,295 @@
+{
+  "mode": "all",
+  "exp2": {
+    "nodeCount": 781,
+    "loadMs": 67.70000000018626,
+    "selectPublicMs": 1.2999999998137355,
+    "gotoNodePublicMs": 1228.7000000001863,
+    "clickNavPublicMs": 583.2999999998137,
+    "transitionSmooth": true,
+    "focusPublic": {
+      "path": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "P": {
+        "re": 0,
+        "im": 0
+      },
+      "λ": 0.65
+    },
+    "focusInternal": {
+      "centerMergeId": 157,
+      "originMergeId": 157
+    },
+    "apisUsed": [
+      "api.find",
+      "api.select",
+      "api.gotoNode",
+      "api.gotoNode (click-style)",
+      "api.view",
+      "api.gotoNode (interrupted check)",
+      "api.view (focus read)"
+    ],
+    "internalsPeeked": [
+      "unitdisk.cache.centerNode.mergeId",
+      "layout.origin.mergeId"
+    ]
+  },
+  "exp3": {
+    "checks": [
+      {
+        "name": "hyperbolic coordinate transforms",
+        "coupledToHierarchy": false,
+        "evidenceFiles": [
+          "src/navigation/transformation.ts",
+          "src/geometry/hyperbolic-math.ts"
+        ],
+        "symbols": [
+          "HyperbolicTransformation",
+          "h2e",
+          "h2eInto"
+        ],
+        "spikeObservation": "Spike: HyperbolicTransformation at λ=0.35 maps (0.3,0.2) → (0.3967,0.1334) without Hypertree data."
+      },
+      {
+        "name": "Poincaré disk projection",
+        "coupledToHierarchy": false,
+        "evidenceFiles": [
+          "src/projection/poincare.ts",
+          "src/projection/index.ts"
+        ],
+        "symbols": [
+          "PoincareProjection",
+          "createProjection"
+        ],
+        "spikeObservation": "Spike: PoincareProjection.toView(disk) → (0.2000,0.1000)."
+      },
+      {
+        "name": "floating origin",
+        "coupledToHierarchy": true,
+        "evidenceFiles": [
+          "src/navigation/origin.ts",
+          "src/layout/layout-types.ts"
+        ],
+        "symbols": [
+          "setOrigin",
+          "showNode",
+          "originOf",
+          "BergeLayout.origin"
+        ],
+        "spikeObservation": "After gotoNode: layout.origin=root, requires N parent chain (origin.ts)."
+      },
+      {
+        "name": "focus navigation",
+        "coupledToHierarchy": true,
+        "evidenceFiles": [
+          "src/tree/animation.ts",
+          "src/navigation/origin.ts"
+        ],
+        "symbols": [
+          "animateToNode",
+          "updateLayoutPath_",
+          "layoutChain"
+        ],
+        "spikeObservation": "gotoNode uses animateToNode → showNode(leaf) (tree/animation.ts); path layout via layoutChain(ht, n, λ)."
+      },
+      {
+        "name": "path-based coordinate calculations",
+        "coupledToHierarchy": true,
+        "evidenceFiles": [
+          "src/navigation/tree-path.ts",
+          "src/data/children-order.ts"
+        ],
+        "symbols": [
+          "treePath",
+          "alongPath",
+          "pathOf",
+          "nodeAt"
+        ],
+        "spikeObservation": "api.view().path=[0,0,0] — child indices from pathOf(n) in children-order.ts."
+      },
+      {
+        "name": "focus transition animation",
+        "coupledToHierarchy": true,
+        "evidenceFiles": [
+          "src/tree/animation.ts",
+          "src/interaction/animation.ts"
+        ],
+        "symbols": [
+          "animateToView",
+          "Transition",
+          "animateToNode"
+        ],
+        "spikeObservation": "isAnimationRunning=false after goto; uses Hypertree + hierarchy nodes."
+      }
+    ],
+    "mathOnlyDemo": {
+      "distance": 0.8767836982789307,
+      "transformOk": true
+    }
+  },
+  "exp4": {
+    "vertexCount": 40,
+    "edgeCount": 50,
+    "projectionNotes": [
+      "undirected traversal against arrow e21 to reach cfg",
+      "cycle/back-edge: feat-b↔lib-x via e24 (not in tree)",
+      "cycle/back-edge: users↔db via e9 (not in tree)",
+      "cycle/back-edge: billing↔db via e10 (not in tree)",
+      "undirected traversal against arrow e30 to reach hub",
+      "cycle/back-edge: ext-1↔lib-x via e27 (not in tree)",
+      "cycle/back-edge: ext-2↔lib-y via e28 (not in tree)",
+      "cycle/back-edge: lib-x↔feat-b via e24 (not in tree)",
+      "cycle/back-edge: lib-x↔ext-1 via e27 (not in tree)",
+      "cycle/back-edge: feat-c↔lib-y via e26 (not in tree)",
+      "cycle/back-edge: lib-y↔feat-c via e26 (not in tree)",
+      "cycle/back-edge: lib-y↔ext-2 via e28 (not in tree)",
+      "cycle/back-edge: db↔users via e9 (not in tree)",
+      "cycle/back-edge: db↔billing via e10 (not in tree)",
+      "cycle/back-edge: hub↔worker via e29 (not in tree)",
+      "cycle/back-edge: hub↔worker via e31 (not in tree)",
+      "cycle/back-edge: worker↔queue via e13 (not in tree)",
+      "cycle/back-edge: worker↔search via e14 (not in tree)",
+      "cycle/back-edge: worker↔hub via e29 (not in tree)",
+      "cycle/back-edge: worker↔hub via e31 (not in tree)",
+      "cycle/back-edge: search↔worker via e14 (not in tree)",
+      "cycle/back-edge: in2↔sink via e37 (not in tree)",
+      "cycle/back-edge: sink↔in2 via e37 (not in tree)",
+      "undirected traversal against arrow e38 to reach in3",
+      "unreachable from focus app: a",
+      "unreachable from focus app: b",
+      "unreachable from focus app: c",
+      "unreachable from focus app: d",
+      "unreachable from focus app: src",
+      "unreachable from focus app: mid",
+      "unreachable from focus app: leaf1",
+      "unreachable from focus app: leaf2",
+      "vertex api has 2 incoming graph edges; tree keeps one parent",
+      "vertex db has 4 incoming graph edges; tree keeps one parent",
+      "vertex worker has 3 incoming graph edges; tree keeps one parent",
+      "vertex notify has 2 incoming graph edges; tree keeps one parent",
+      "vertex lib-x has 2 incoming graph edges; tree keeps one parent",
+      "vertex lib-y has 2 incoming graph edges; tree keeps one parent",
+      "vertex ext-1 has 2 incoming graph edges; tree keeps one parent",
+      "vertex ext-2 has 2 incoming graph edges; tree keeps one parent",
+      "vertex hub has 3 incoming graph edges; tree keeps one parent",
+      "vertex sink has 3 incoming graph edges; tree keeps one parent",
+      "vertex mid has 2 incoming graph edges; tree keeps one parent"
+    ],
+    "rebuildFocusFrom": "app",
+    "rebuildFocusTo": "worker",
+    "records": [
+      {
+        "graphId": "api",
+        "mergeIdBefore": 2,
+        "pathBefore": [
+          0
+        ],
+        "mergeIdAfter": 6,
+        "pathAfter": [
+          0,
+          0
+        ],
+        "sameMergeId": false,
+        "samePath": false
+      },
+      {
+        "graphId": "worker",
+        "mergeIdBefore": 18,
+        "pathBefore": [
+          0,
+          3,
+          0
+        ],
+        "mergeIdAfter": 1,
+        "pathAfter": [],
+        "sameMergeId": false,
+        "samePath": false
+      },
+      {
+        "graphId": "queue",
+        "mergeIdBefore": 25,
+        "pathBefore": [
+          0,
+          3,
+          0,
+          0
+        ],
+        "mergeIdAfter": 4,
+        "pathAfter": [
+          2
+        ],
+        "sameMergeId": false,
+        "samePath": false
+      },
+      {
+        "graphId": "hub",
+        "mergeIdBefore": 19,
+        "pathBefore": [
+          0,
+          6,
+          0
+        ],
+        "mergeIdAfter": 3,
+        "pathAfter": [
+          1
+        ],
+        "sameMergeId": false,
+        "samePath": false
+      },
+      {
+        "graphId": "sink",
+        "mergeIdBefore": 28,
+        "pathBefore": [
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        "mergeIdAfter": 15,
+        "pathAfter": [
+          1,
+          0,
+          0
+        ],
+        "sameMergeId": false,
+        "samePath": false
+      }
+    ],
+    "transitionAfterRebuildMs": 236.89999999990687,
+    "smoothTransition": true,
+    "graphPayloadSeparate": true
+  },
+  "exp5": {
+    "scenarios": [
+      {
+        "target": 50,
+        "visibleEdges": 42,
+        "transformFrameMs": 0.8999999999068677
+      },
+      {
+        "target": 100,
+        "visibleEdges": 84,
+        "transformFrameMs": 0.6999999997206032
+      },
+      {
+        "target": 200,
+        "visibleEdges": 168,
+        "transformFrameMs": 0.8999999999068677
+      },
+      {
+        "target": 500,
+        "visibleEdges": 420,
+        "transformFrameMs": 1.900000000372529
+      }
+    ],
+    "selectionWorks": true,
+    "highlightWorks": true,
+    "typesDistinct": true,
+    "transitionFrameMs": 811.6999999997206
+  }
+}

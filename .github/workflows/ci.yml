@@ -31,6 +31,12 @@ jobs:
       - name: Build (fails on type errors)
         run: npm run build
 
+      - name: Build FishEye spike harness
+        run: npm run spike:build
+
+      - name: Build FishEye spike3 harness
+        run: npm run spike3:build
+
       - name: Install test dependencies
         working-directory: test
         run: npm ci
