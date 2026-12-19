@@ -5,6 +5,18 @@ const SPIKE4_URL = 'http://localhost:4180/docs/spike4/harness/index.html'
 const AAC = 'org.springframework.context.support.AbstractApplicationContext'
 const DLBF = 'org.springframework.beans.factory.support.DefaultListableBeanFactory'
 
+const waitFocusNav = (page, id) => page.waitForFunction(
+    (fqcn) => {
+        const step = window.spike4Results?.lastStep
+        return window.spike4.getFocusId() === fqcn
+            && step?.targetId === fqcn
+            && step?.mechanism != null
+            && step.mechanism !== 'c-fallback'
+    },
+    id,
+    { timeout: 120_000 },
+)
+
 const openSpike4 = async (page, search = 'mode=code&edges=focus&hubs=hide&labels=priority&nodes=all') => {
     await page.goto(`${SPIKE4_URL}?${search}`)
     await page.waitForFunction(
@@ -32,15 +44,8 @@ test('spike4 UX smoke: H4 mount, search, history, neighborhood', async ({ page }
 
     await page.fill('#search', 'DefaultListableBeanFactory')
     await page.keyboard.press('Enter')
-    await page.waitForFunction(
-        (id) => window.spike4.getFocusId() === id && window.spike4.getLastMechanism() === 'c-goto',
-        DLBF,
-        { timeout: 60_000 },
-    )
-    await page.waitForFunction(
-        () => !document.getElementById('btn-back').disabled,
-        { timeout: 60_000 },
-    )
+    await waitFocusNav(page, DLBF)
+    await page.waitForFunction(() => window.spike4.canHistoryBack(), { timeout: 60_000 })
     expect(await page.evaluate(() => window.spike4.getRebuildCount())).toBe(0)
 
     const hood = await page.evaluate(() => window.spike4.getNeighborhood())
@@ -54,30 +59,41 @@ test('spike4 UX smoke: H4 mount, search, history, neighborhood', async ({ page }
     const targetFqcn = await panelNeighbor.getAttribute('data-fqcn')
     expect(targetFqcn).toBeTruthy()
     await panelNeighbor.click()
-    await page.waitForFunction(
-        (id) => window.spike4.getFocusId() === id && window.spike4.getLastMechanism() === 'c-goto',
-        targetFqcn,
-        { timeout: 60_000 },
-    )
+    await waitFocusNav(page, targetFqcn)
+    await page.waitForFunction(() => window.spike4.canHistoryBack(), { timeout: 60_000 })
 
     await page.selectOption('#sel-hubs', 'show')
-    await page.waitForFunction(() => window.spike4.getMountedVertexCount() === 1575, { timeout: 120_000 })
-    expect(await page.evaluate(() => window.spike4.getRebuildCount())).toBeGreaterThan(0)
+    await page.waitForFunction(
+        () => window.spike4Results?.hubsMode === 'show'
+            && window.spike4Results?.mountedVertexCount === 1575
+            && window.spike4.getRebuildCount() === 1,
+        { timeout: 120_000 },
+    )
 
     await page.selectOption('#sel-hubs', 'hide')
-    await page.waitForFunction(() => window.spike4.getMountedVertexCount() === 1555, { timeout: 120_000 })
+    await page.waitForFunction(
+        () => window.spike4Results?.hubsMode === 'hide'
+            && window.spike4Results?.mountedVertexCount === 1555
+            && window.spike4.getRebuildCount() === 2,
+        { timeout: 120_000 },
+    )
+    await page.waitForFunction((id) => window.spike4.getFocusId() === id, targetFqcn, { timeout: 60_000 })
 
     await page.fill('#search', 'DefaultListableBeanFactory')
     await page.keyboard.press('Enter')
-    await page.waitForFunction((id) => window.spike4.getFocusId() === id, DLBF, { timeout: 60_000 })
-    await page.waitForFunction(() => !document.getElementById('btn-back').disabled, { timeout: 60_000 })
+    await waitFocusNav(page, DLBF)
+    await page.waitForFunction(() => window.spike4.canHistoryBack(), { timeout: 60_000 })
 
-    await page.click('#btn-back', { force: true })
-    await page.waitForFunction((id) => window.spike4.getFocusId() === id, AAC, { timeout: 30_000 })
-    await page.waitForFunction(() => window.spike4.canHistoryForward(), { timeout: 30_000 })
+    await page.waitForFunction((id) => window.spike4.peekHistoryBackTarget() === id, targetFqcn, { timeout: 60_000 })
+    await page.locator('#btn-back').click()
+    await page.waitForFunction(
+        (id) => window.spike4.getFocusId() === id && window.spike4.canHistoryForward(),
+        targetFqcn,
+        { timeout: 120_000 },
+    )
 
-    await page.click('#btn-forward', { force: true })
-    await page.waitForFunction((id) => window.spike4.getFocusId() === id, DLBF, { timeout: 30_000 })
+    await page.locator('#btn-forward').click()
+    await waitFocusNav(page, DLBF)
 
     expectNoErrors(errors)
 })

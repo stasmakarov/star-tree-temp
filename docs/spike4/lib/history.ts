@@ -21,6 +21,12 @@ export class FocusHistory {
         return this.forward.length > 0
     }
 
+    /** FQCN `back` would restore without mutating stacks. */
+    peekBackTarget(): string | null {
+        if (!this.back.length) return null
+        return this.back[this.back.length - 1]!
+    }
+
     push(next: string): void {
         if (next === this.current) return
         this.back.push(this.current)

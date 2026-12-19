@@ -40,6 +40,8 @@ let app = null;
 let searchIndex = null;
 let focusHistory = null;
 let navigatingHistory = false;
+let navigateToChain = Promise.resolve();
+const awaitNavIdle = () => navigateToChain;
 const treeParent = document.getElementById('tree');
 function syncUrl() {
     if (!app)
@@ -123,10 +125,10 @@ function renderNeighborhood() {
     renderList('list-both', hood.both);
     renderList('list-hidden-hubs', hood.hiddenHubs);
 }
-async function navigateTo(id, recordHistory = true) {
+async function navigateToImpl(id, recordHistory = true) {
     if (!app || !focusHistory)
         throw new Error('app not ready');
-    const beforeRebuild = app.bundle.getRebuildCount();
+    void app.bundle.getRebuildCount();
     const sample = await app.bundle.gotoPersistentC(id);
     lastMechanism = sample.mechanism;
     lastSample = {
@@ -141,11 +143,16 @@ async function navigateTo(id, recordHistory = true) {
     if (recordHistory && !navigatingHistory && sample.mechanism !== 'c-fallback') {
         focusHistory.push(id);
     }
-    void beforeRebuild;
     updateHistoryButtons();
     refreshIndicators();
     renderNeighborhood();
     return lastSample;
+}
+function navigateTo(id, recordHistory = true) {
+    const run = () => navigateToImpl(id, recordHistory);
+    const next = navigateToChain.then(run, run);
+    navigateToChain = next.catch(() => { });
+    return next;
 }
 function updateHistoryButtons() {
     const b = document.getElementById('btn-back');
@@ -302,6 +309,7 @@ function wireControls() {
     document.getElementById('sel-hubs')?.addEventListener('change', async () => {
         if (!app)
             return;
+        await awaitNavIdle();
         const mode = document.getElementById('sel-hubs').value;
         await app.bundle.setHubsMode(mode);
         syncUrl();
@@ -491,6 +499,7 @@ async function main() {
         getNeighborhood: () => buildFocusNeighborhood(app.fullGraph, app.bundle.getFocusId(), app.bundle.getHubsMode(), app.getMountedSet()),
         canHistoryBack: () => focusHistory?.canBack() ?? false,
         canHistoryForward: () => focusHistory?.canForward() ?? false,
+        peekHistoryBackTarget: () => focusHistory?.peekBackTarget() ?? null,
         resolveSearchQuery: (query) => resolveSearchQueryToFqcn(query),
         findPeripheralNeighborUnder2px: (minTreeDepth = 3) => findPeripheralNeighborUnder2px(minTreeDepth),
         findPeripheralNeighborTarget: (minTreeDepth = 3, maxDiskPx = 2) => findPeripheralNeighborTarget(minTreeDepth, maxDiskPx),

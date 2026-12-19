@@ -56,6 +56,7 @@ declare global {
             getNeighborhood: () => ReturnType<typeof buildFocusNeighborhood>
             canHistoryBack: () => boolean
             canHistoryForward: () => boolean
+            peekHistoryBackTarget: () => string | null
             resolveSearchQuery: (query: string) => string | null
             findPeripheralNeighborUnder2px: (minTreeDepth?: number) => string | null
             findPeripheralNeighborTarget: (minTreeDepth?: number, maxDiskPx?: number) => {
@@ -102,6 +103,9 @@ let app: Awaited<ReturnType<typeof initUxApp>> | null = null
 let searchIndex: ClassSearchIndex | null = null
 let focusHistory: FocusHistory | null = null
 let navigatingHistory = false
+let navigateToChain: Promise<unknown> = Promise.resolve()
+
+const awaitNavIdle = () => navigateToChain
 
 const treeParent = document.getElementById('tree')!
 
@@ -190,9 +194,9 @@ function renderNeighborhood() {
     renderList('list-hidden-hubs', hood.hiddenHubs)
 }
 
-async function navigateTo(id: string, recordHistory = true) {
+async function navigateToImpl(id: string, recordHistory = true) {
     if (!app || !focusHistory) throw new Error('app not ready')
-    const beforeRebuild = app.bundle.getRebuildCount()
+    void app.bundle.getRebuildCount()
     const sample = await app.bundle.gotoPersistentC(id)
     lastMechanism = sample.mechanism
     lastSample = {
@@ -207,11 +211,17 @@ async function navigateTo(id: string, recordHistory = true) {
     if (recordHistory && !navigatingHistory && sample.mechanism !== 'c-fallback') {
         focusHistory!.push(id)
     }
-    void beforeRebuild
     updateHistoryButtons()
     refreshIndicators()
     renderNeighborhood()
     return lastSample
+}
+
+function navigateTo(id: string, recordHistory = true) {
+    const run = () => navigateToImpl(id, recordHistory)
+    const next = navigateToChain.then(run, run)
+    navigateToChain = next.catch(() => {})
+    return next
 }
 
 function updateHistoryButtons() {
@@ -369,6 +379,7 @@ function wireControls() {
 
     document.getElementById('sel-hubs')?.addEventListener('change', async () => {
         if (!app) return
+        await awaitNavIdle()
         const mode = (document.getElementById('sel-hubs') as HTMLSelectElement).value as HubsMode
         await app.bundle.setHubsMode(mode)
         syncUrl()
@@ -557,6 +568,7 @@ async function main() {
         ),
         canHistoryBack: () => focusHistory?.canBack() ?? false,
         canHistoryForward: () => focusHistory?.canForward() ?? false,
+        peekHistoryBackTarget: () => focusHistory?.peekBackTarget() ?? null,
         resolveSearchQuery: (query: string) => resolveSearchQueryToFqcn(query),
         findPeripheralNeighborUnder2px: (minTreeDepth = 3) => findPeripheralNeighborUnder2px(minTreeDepth),
         findPeripheralNeighborTarget: (minTreeDepth = 3, maxDiskPx = 2) =>
