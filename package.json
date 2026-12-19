@@ -44,6 +44,7 @@
     "spike:build": "tsc -p docs/spike/tsconfig.json",
     "spike2:build": "tsc -p docs/spike2/tsconfig.json",
     "spike3:build": "tsc -p docs/spike3/tsconfig.json",
+    "spike4:build": "tsc -p docs/spike4/tsconfig.json",
     "spike:serve": "node test/serve.mjs 4180"
   },
   "dependencies": {

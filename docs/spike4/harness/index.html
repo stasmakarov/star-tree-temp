@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>Spike 4 — навигация без хабов</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../../dist/d3-hypertree-light.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            font-size: 14px;
+            color: #222;
+            background: #f4f4f4;
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #fff;
+            border-bottom: 1px solid #ccc;
+            position: relative;
+            z-index: 40;
+        }
+        header label { margin-right: 4px; }
+        header select, header input, header button {
+            font: inherit;
+            padding: 4px 8px;
+        }
+        #search-wrap { position: relative; min-width: 280px; }
+        #search { width: 100%; }
+        #search-dropdown {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            max-height: 240px;
+            overflow: auto;
+            background: #fff;
+            border: 1px solid #888;
+            z-index: 20;
+            display: none;
+        }
+        #search-dropdown.open { display: block; }
+        #search-dropdown button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: none;
+            padding: 6px 8px;
+            cursor: pointer;
+        }
+        #search-dropdown button:hover { background: #eef; }
+        #search-dropdown .status { color: #666; font-size: 12px; }
+        main {
+            display: grid;
+            grid-template-columns: 900px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 52px);
+        }
+        #tree-wrap {
+            width: 900px;
+            height: 900px;
+            background: #fafafa;
+            border-right: 1px solid #ccc;
+        }
+        #tree { width: 100%; height: 100%; }
+        #panel {
+            padding: 12px 16px;
+            overflow: auto;
+            background: #fff;
+        }
+        #panel h2 { margin: 0 0 8px; font-size: 16px; }
+        #panel h3 { margin: 14px 0 6px; font-size: 13px; color: #444; }
+        #panel ul { list-style: none; margin: 0; padding: 0; }
+        #panel li button {
+            width: 100%;
+            text-align: left;
+            border: none;
+            background: none;
+            padding: 3px 0;
+            cursor: pointer;
+            font: inherit;
+        }
+        #panel li button:hover { color: #06c; }
+        #panel li.hidden-hub { color: #a50; }
+        #panel li.disconnected { color: #888; }
+        .indicators { font-size: 12px; color: #555; }
+        .indicators strong { color: #111; }
+        #tree :is(#stem-path, #stem-link) { display: none !important; }
+        #tree #graph-edges path { stroke-width: 0.008 !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="search-wrap">
+            <input id="search" type="search" placeholder="Поиск класса (FQN или simple name)…" autocomplete="off" />
+            <div id="search-dropdown"></div>
+        </div>
+        <button type="button" id="btn-back" disabled>← Назад</button>
+        <button type="button" id="btn-forward" disabled>Вперёд →</button>
+        <label>edges <select id="sel-edges">
+            <option value="focus">focus</option>
+            <option value="tree">tree</option>
+            <option value="none">none</option>
+            <option value="all">all</option>
+        </select></label>
+        <label>hubs <select id="sel-hubs">
+            <option value="hide">hide (H4)</option>
+            <option value="hide-plus">hide-plus (H4+)</option>
+            <option value="show">show</option>
+        </select></label>
+        <label>labels <select id="sel-labels">
+            <option value="priority">priority</option>
+            <option value="default">default</option>
+            <option value="off">off</option>
+        </select></label>
+        <label>nodes <select id="sel-nodes">
+            <option value="all">all</option>
+            <option value="culled">culled</option>
+        </select></label>
+        <span class="indicators" id="live-indicators"></span>
+    </header>
+    <main>
+        <div id="tree-wrap"><div id="tree"></div></div>
+        <aside id="panel">
+            <h2>Окрестность фокуса</h2>
+            <div id="focus-summary"></div>
+            <h3>Callers (←)</h3>
+            <ul id="list-callers"></ul>
+            <h3>Callees (→)</h3>
+            <ul id="list-callees"></ul>
+            <h3>Both (↔)</h3>
+            <ul id="list-both"></ul>
+            <h3>Скрытые хабы, связанные с фокусом</h3>
+            <ul id="list-hidden-hubs"></ul>
+        </aside>
+    </main>
+    <script type="importmap">
+    {
+        "imports": {
+            "@spike/graph-edge-layer": "/docs/spike/dist/layers/graph-edge-layer.js",
+            "d3-hypertree": "/dist/d3-hypertree.mjs",
+            "d3-hypertree/meta": "/dist/d3-hypertree-meta.mjs",
+            "d3-hypertree/math": "/dist/d3-hypertree-math.mjs",
+            "d3": "/node_modules/d3/src/index.js"
+        }
+    }
+    </script>
+    <script type="module" src="/docs/spike4/dist/harness/main.js"></script>
+</body>
+</html>
